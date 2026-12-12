@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#001C32">
+  <meta name="description" content="المحاضرة الرابعة من مقرر أمن وتطوير ويب: التحقق من بيانات النماذج والتعبيرات العادية وPHP وCookies وSessions وإعادة التوجيه.">
+  <title>المحاضرة الرابعة: Form Validation, Cookies & Sessions | أمن وتطوير الويب | SECOD</title>
+  <!-- Favicon Suite -->
+  <link rel="icon" type="image/x-icon" href="../assets/brand/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/brand/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/favicon/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#001C32;--navy-2:#08283f;--navy-3:#103950;--cyan:#00F6E4;--blue:#2563EB;
+      --bg:#f2f6fa;--surface:#ffffff;--surface-2:#f7fafc;--text:#172b3b;--muted:#65798a;
+      --border:#dce6ed;--soft-cyan:#e4fbf9;--soft-blue:#eaf1ff;--soft-green:#e8f8ef;
+      --soft-amber:#fff6df;--soft-red:#fff0ef;--shadow:0 14px 38px rgba(0,28,50,.08);
+      --radius:18px;--reading-scale:0px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic","Cairo",sans-serif;line-height:1.9;font-size:16px;transition:background .25s,color .25s}
+    body[data-theme="dark"]{--bg:#071521;--surface:#0d2232;--surface-2:#102b3d;--text:#e7f0f6;--muted:#a7bac8;--border:#234154;--soft-cyan:#0c3437;--soft-blue:#142b4d;--soft-green:#103324;--soft-amber:#3b3017;--soft-red:#3b2022;--shadow:0 14px 38px rgba(0,0,0,.22)}
+    button,a{font:inherit} button{cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    .secod-lecture-experience{background:linear-gradient(180deg,var(--navy) 0%,#06263b 100%);color:#f3fbff;position:relative;overflow:visible}
+    .secod-platform-nav-spacer{height:68px}
+    .secod-platform-nav{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(0,20,36,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,246,228,.18);box-shadow:0 8px 25px rgba(0,0,0,.12)}
+    .secod-platform-nav-inner{max-width:1440px;margin:auto;min-height:68px;padding:10px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .secod-nav-identity{display:flex;align-items:center;gap:12px;min-width:0;white-space:nowrap}
+    .secod-nav-brand{display:flex;align-items:center;gap:9px;font-family:Inter,sans-serif;font-weight:800;letter-spacing:1.4px;color:#fff;font-size:1.03rem}
+    .secod-nav-logo{width:30px;height:30px;border:1px solid rgba(0,246,228,.8);border-radius:9px;display:grid;place-items:center;color:var(--cyan);font-size:17px;background:rgba(0,246,228,.08)}
+    .secod-nav-sep{color:#5e8195}.secod-nav-breadcrumbs{display:flex;align-items:center;gap:9px;font-size:.84rem;color:#b9d0dc}.secod-nav-course-link{display:flex;gap:7px;align-items:center}.secod-nav-current{color:var(--cyan);font-weight:700}
+    .secod-nav-sticky-title{display:none;color:#eafcff;font-size:.82rem;font-weight:600;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+    .secod-nav-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+    .secod-nav-btn,.theme-toggle-btn{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.055);color:#e8f6fa;border-radius:10px;padding:7px 10px;display:flex;align-items:center;gap:6px;font-size:.77rem;transition:.2s}
+    .secod-nav-btn:hover,.theme-toggle-btn:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,246,228,.08)}
+    .secod-nav-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .secod-nav-btn.is-active{color:var(--cyan);border-color:var(--cyan)}
+    .secod-reading-progress-track{height:3px;background:rgba(255,255,255,.08);width:100%}.secod-reading-progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .1s linear}
+    .secod-lecture-hero{position:relative;padding:58px 28px 66px;overflow:hidden;isolation:isolate}
+    .secod-lecture-hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(0,246,228,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,246,228,.045) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 85%,transparent)}
+    .secod-lecture-hero:after{content:"";position:absolute;width:600px;height:600px;border-radius:50%;left:-180px;top:-300px;background:radial-gradient(circle,rgba(37,99,235,.2),transparent 66%);z-index:-1}
+    .secod-hero-container{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr);align-items:center;gap:48px;position:relative}
+    .secod-hero-info{position:relative;z-index:2}.secod-hero-watermark{position:absolute;left:7%;top:-70px;font-family:Inter,sans-serif;font-size:clamp(11rem,24vw,21rem);font-weight:800;line-height:1;color:rgba(255,255,255,.025);pointer-events:none;z-index:-1}
+    .secod-hero-badges{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}.secod-hero-badges span{font:700 .7rem Inter,sans-serif;letter-spacing:.55px;border:1px solid rgba(0,246,228,.25);padding:6px 11px;border-radius:999px;color:#c6fdfa;background:rgba(0,246,228,.07)}.secod-hero-badges .secod-badge-verified{font-family:inherit;letter-spacing:0;color:#d6e9ff;border-color:rgba(37,99,235,.5);background:rgba(37,99,235,.13)}
+    .secod-hero-title-ar{font-size:clamp(2rem,4.4vw,3.45rem);line-height:1.35;margin:0 0 12px;color:#fff;font-weight:800;max-width:850px}.secod-hero-title-en{font:600 clamp(.95rem,1.8vw,1.18rem)/1.6 Inter,sans-serif;color:var(--cyan);direction:ltr;text-align:right;letter-spacing:.2px;margin-bottom:17px}.secod-hero-desc{color:#bdd2de;max-width:810px;margin:0 0 24px;font-size:1rem}
+    .secod-academic-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}.secod-meta-card{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;padding:12px 13px;border:1px solid rgba(255,255,255,.1);border-radius:13px;background:rgba(255,255,255,.045);font-size:.79rem}.secod-meta-icon{font-size:1rem}.secod-meta-label{color:#8eaebe}.secod-meta-value{width:100%;font-weight:600;color:#edf8fc}
+    .secod-key-concept-container{margin-top:22px}.secod-key-concept-card{border:1px solid rgba(0,246,228,.4);border-radius:14px;background:rgba(0,246,228,.07);overflow:hidden}.secod-key-concept-header{width:100%;text-align:right;display:flex;align-items:center;gap:12px;padding:13px 16px;border:0;background:transparent;color:#eaffff}.secod-key-concept-badge{font:700 .65rem Inter,sans-serif;letter-spacing:1px;color:var(--cyan);white-space:nowrap}.secod-key-concept-title{font-weight:700;font-size:.89rem;flex:1}.secod-key-concept-trigger{display:flex;align-items:center;gap:5px;color:#a9d4d8;font-size:.75rem;white-space:nowrap}.secod-key-concept-trigger svg{width:17px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}.secod-key-concept-header[aria-expanded="true"] .secod-key-concept-trigger svg{transform:rotate(180deg)}.secod-key-concept-body{display:none;padding:0 18px 17px;color:#d0e5e8;font-size:.88rem}.secod-key-concept-body.open{display:block}
+    .secod-cyber-visual-col{min-width:0}.secod-cyber-card{position:relative;max-width:480px;margin:auto;padding:18px 12px;border:1px solid rgba(0,246,228,.2);border-radius:26px;background:linear-gradient(145deg,rgba(8,40,63,.9),rgba(2,19,33,.9));box-shadow:0 25px 70px rgba(0,0,0,.28);overflow:hidden}.secod-cyber-ambient-glow{position:absolute;width:270px;height:270px;left:50%;top:45%;transform:translate(-50%,-50%);border-radius:50%;background:rgba(0,246,228,.13);filter:blur(70px)}.secod-cyber-svg{position:relative;width:100%;height:auto;display:block}.secod-visual-status-pill{position:relative;width:max-content;max-width:100%;margin:0 auto;padding:7px 12px;border:1px solid rgba(0,246,228,.26);border-radius:99px;color:#b9d8e0;background:rgba(0,15,27,.6);font:600 .62rem Inter,sans-serif;letter-spacing:.6px;direction:ltr}.secod-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;margin-right:6px}
+    .secod-lecture-nav-strip{background:#071b2a;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(0,246,228,.15)}.secod-lecture-nav-inner{max-width:1320px;margin:auto;padding:12px 28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.secod-nav-step-link{color:#b6ccd7;font-size:.83rem;padding:4px 8px;border-radius:8px}.secod-nav-step-link:hover{background:rgba(0,246,228,.08);color:var(--cyan)}
+    .container{max-width:1440px;margin:34px auto 70px;padding:0 28px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start}
+    .sidebar{position:sticky;top:90px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 16px;box-shadow:var(--shadow);max-height:calc(100vh - 112px);overflow:auto}.sidebar h3{margin:0 0 13px;font-size:1rem;color:var(--text);padding:0 7px 11px;border-bottom:1px solid var(--border)}.sidebar ul{list-style:none;margin:0;padding:0}.sidebar li{margin:3px 0}.sidebar a{display:block;padding:8px 10px;border-radius:9px;color:var(--muted);font-size:.81rem;line-height:1.6;transition:.18s}.sidebar a:hover,.sidebar a.active{background:var(--soft-cyan);color:var(--navy);font-weight:700}.sidebar a.active{border-right:3px solid #00a99d}
+    .content-area{min-width:0}.content-area section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:30px clamp(18px,3vw,38px);margin-bottom:25px;box-shadow:var(--shadow);scroll-margin-top:90px;font-size:calc(1rem + var(--reading-scale))}.section-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--soft-cyan);color:#007f79;font-size:.72rem;font-weight:800;margin-bottom:8px}.content-area h2{font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.5;color:var(--text);margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--border)}.content-area h3{font-size:1.18rem;color:var(--text);margin:27px 0 10px}.content-area h4{font-size:1rem;color:var(--text);margin:0 0 7px}.content-area p{margin:10px 0 15px}.content-area strong{color:var(--text)}.content-area code,.term-en{font-family:Inter,"JetBrains Mono",monospace;direction:ltr;unicode-bidi:embed;color:#0b817d;font-size:.92em}.term-en{font-weight:600}.content-list{padding-right:22px;margin:10px 0 17px}.content-list li{padding:3px 0}.content-list li::marker{color:#00a99d}
+    .scenario-card{position:relative;border:1px solid #c5e9e5;background:linear-gradient(135deg,var(--soft-cyan),var(--surface-2));border-radius:16px;padding:22px;margin:19px 0}.scenario-badge{display:inline-block;font-size:.74rem;font-weight:800;color:#007c75;background:rgba(0,246,228,.16);border-radius:999px;padding:4px 10px;margin-bottom:8px}.scenario-card h4{font-size:1.08rem}.scenario-card p:last-child{margin-bottom:0}
+    .cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:17px 0}.feature-card{border:1px solid var(--border);border-top:3px solid var(--cyan);background:var(--surface-2);border-radius:14px;padding:17px;min-width:0}.feature-card h4{margin:7px 0 6px}.feature-card p{font-size:.89rem;color:var(--muted);margin:0}.card-badge-num{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--soft-blue);color:#2563eb;font:800 .85rem Inter,sans-serif}
+    .info-box{background:var(--soft-blue);border-right:4px solid #3b82f6;padding:17px 19px;border-radius:12px;margin:17px 0}.info-box h4{margin-bottom:6px}.info-box p:last-child{margin-bottom:0}.success-box{background:var(--soft-green);border-color:#16a34a}.warning-box{background:var(--soft-amber);border-color:#d69b23}.danger-box{background:var(--soft-red);border-color:#dc5757}.security-box{background:var(--soft-cyan);border-color:#00a99d}.info-box .content-list:last-child{margin-bottom:0}
+    .academic-table{width:100%;border-collapse:separate;border-spacing:0;margin:17px 0 20px;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:.88rem}.academic-table th{background:#d9f5f1;color:#103344;padding:12px;text-align:right;font-weight:800;border-bottom:1px solid #b7ded9}.academic-table td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top}.academic-table tr:last-child td{border-bottom:0}.academic-table tbody tr:nth-child(even){background:var(--surface-2)}.academic-table td code{font-size:.84rem;white-space:nowrap}.table-wrap{overflow-x:auto}
+    .diagram-container{padding:20px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(135deg,var(--surface-2),var(--soft-blue));margin:20px 0}.diagram-container h4{color:var(--text)}.flow-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}.flow-node{min-width:130px;max-width:220px;text-align:center;padding:12px 15px;background:var(--surface);border:1px solid var(--border);border-radius:12px;font-weight:700}.flow-node small{display:block;color:var(--muted);font-size:.74rem;font-weight:500}.flow-arrow{font-size:1.35rem;color:#00a99d;font-weight:800}
+    .code-shell{border-radius:13px;overflow:hidden;border:1px solid #24495d;margin:17px 0 22px;background:#071a2b;direction:ltr}.code-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 13px;background:#102b3e;color:#c1d7df;font:600 .7rem Inter,sans-serif}.code-toolbar button{border:1px solid #456477;background:transparent;color:#e3f7fa;border-radius:7px;padding:4px 9px;font-size:.68rem}.code-toolbar button:hover{border-color:var(--cyan);color:var(--cyan)}pre{margin:0;padding:18px;overflow:auto;color:#e5eff5;font:500 .82rem/1.75 "JetBrains Mono",Consolas,monospace;tab-size:4;text-align:left;direction:ltr;white-space:pre}.code-note{font-size:.79rem;color:var(--muted);margin-top:-10px}
+    .inline-chip{display:inline-block;padding:1px 7px;background:var(--soft-cyan);color:#007a73;border-radius:6px;font:600 .78rem Inter,sans-serif;direction:ltr}
+    .comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.comparison-panel{padding:17px;border:1px solid var(--border);border-radius:13px;background:var(--surface-2)}.comparison-panel h4{margin-bottom:7px}
+    details.answer{border:1px solid var(--border);border-radius:11px;margin:10px 0;background:var(--surface-2);overflow:hidden}details.answer summary{cursor:pointer;padding:12px 15px;font-weight:700;color:var(--text)}details.answer .answer-body{padding:0 16px 14px;color:var(--muted);font-size:.9rem}details.answer[open] summary{color:#008c83;background:var(--soft-cyan)}
+    .flashcards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:17px}.flashcard{min-height:150px;perspective:1000px;cursor:pointer;width:100%;padding:0;border:0;background:transparent;text-align:inherit;appearance:none}.flashcard-inner{width:100%;height:100%;min-height:150px;position:relative;transform-style:preserve-3d;transition:transform .55s}.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}.flashcard-front,.flashcard-back{position:absolute;inset:0;min-height:150px;border-radius:14px;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;backface-visibility:hidden}.flashcard-front{background:linear-gradient(145deg,#06273d,#0c3a50);color:#eaffff;font:700 .94rem/1.6 Inter,"IBM Plex Sans Arabic",sans-serif}.flashcard-front small{font:500 .72rem "IBM Plex Sans Arabic",sans-serif;color:#95c5cc;margin-top:9px}.flashcard-back{transform:rotateY(180deg);background:var(--soft-cyan);color:var(--text);font-size:.85rem}
+    .quiz-container{border:1px solid var(--border);border-radius:16px;padding:20px;background:var(--surface-2)}.quiz-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.82rem;margin-bottom:15px}.quiz-progress{height:7px;border-radius:99px;background:var(--border);overflow:hidden;margin:10px 0 20px}.quiz-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#00b7aa,#2563eb);transition:width .3s}.quiz-question{font-weight:800;font-size:1.05rem;margin:0 0 14px}.quiz-options{display:grid;gap:9px}.quiz-option{width:100%;text-align:right;padding:11px 13px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:.15s}.quiz-option:hover:not(:disabled){border-color:#00b7aa;background:var(--soft-cyan)}.quiz-option.correct{border-color:#16a34a;background:var(--soft-green)}.quiz-option.wrong{border-color:#dc5757;background:var(--soft-red)}.quiz-feedback{margin-top:13px;padding:12px;border-radius:10px;font-size:.86rem;display:none}.quiz-feedback.show{display:block}.quiz-controls{display:flex;justify-content:space-between;gap:10px;margin-top:18px}.action-btn{border:0;border-radius:9px;padding:9px 16px;background:#007f79;color:#fff;font-weight:700;font-size:.84rem}.action-btn:disabled{opacity:.4;cursor:not-allowed}.action-btn.secondary{background:var(--navy-2)}.quiz-result{text-align:center;padding:22px}.quiz-result strong{font:800 2.3rem Inter,sans-serif;color:#00a99d;display:block}
+    .summary-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.summary-item{border-right:3px solid var(--cyan);padding:8px 13px;background:var(--surface-2);border-radius:9px;font-size:.88rem}
+    .site-footer,footer.site-footer{text-align:right;direction:rtl;background:var(--surface,#fff);border-top:1px solid var(--border,#dce6ed);color:var(--muted,#65798a);margin-top:auto;font-size:.875rem;width:100%}
+    .footer-inner{max-width:1200px;margin:0 auto;padding:2.5rem 1.5rem 1.5rem}
+    .footer-academic-grid{display:grid;grid-template-columns:2fr 1fr 1.25fr;gap:2rem;align-items:start}
+    .footer-col-header{display:flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:700;color:var(--text,#172b3b);margin:0 0 .75rem}
+    .footer-brand-title{font-size:1.35rem;font-weight:800;color:var(--text,#172b3b);margin:0;line-height:1.1}
+    .footer-brand-tagline{font-size:.78rem;color:var(--blue,#2563eb);font-weight:700;font-family:'Inter',sans-serif;margin-top:.2rem;display:block}
+    .footer-desc-text{font-size:.88rem;color:var(--muted,#65798a);line-height:1.75;margin:.75rem 0 0;max-width:480px}
+    .footer-nav-list,.footer-institutional-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem}
+    .footer-nav-list li a{color:var(--text,#172b3b);text-decoration:none;font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;gap:.4rem;transition:color .15s,transform .15s}
+    .footer-nav-list li a:hover{color:var(--blue,#2563eb);transform:translateX(-3px)}
+    .footer-institutional-list li{font-size:.88rem;color:var(--muted,#65798a);line-height:1.6;display:flex;align-items:center;gap:.45rem}
+    .footer-institutional-list li strong{color:var(--text,#172b3b);font-weight:700}
+    .footer-bottom-bar{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--border,#dce6ed);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;font-size:.82rem;color:var(--muted,#65798a)}
+    .footer-bottom-bar p{margin:0}
+    @media(max-width:900px){.footer-academic-grid{grid-template-columns:1fr 1fr}.footer-identity-col{grid-column:1 / -1}}
+    @media(max-width:600px){.footer-academic-grid{grid-template-columns:1fr}.footer-inner{padding:2rem 1rem 1.25rem}.footer-bottom-bar{flex-direction:column;text-align:center;justify-content:center}}
+    body.reading-mode .sidebar,body.reading-mode .secod-nav-actions,body.reading-mode .secod-lecture-nav-strip{display:none}body.reading-mode .container{grid-template-columns:minmax(0,900px);justify-content:center}body.reading-mode .content-area section{box-shadow:none}
+    @media(max-width:1100px){.container{grid-template-columns:250px minmax(0,1fr);gap:18px}.secod-hero-container{gap:25px}.secod-academic-strip{grid-template-columns:1fr}.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:820px){.secod-platform-nav-inner{padding:9px 16px}.secod-nav-breadcrumbs,.secod-nav-sep{display:none}.secod-nav-sticky-title{display:block}.secod-nav-btn span,.theme-toggle-btn span:not(#themeIcon){display:none}.secod-nav-btn,.theme-toggle-btn{padding:8px}.secod-lecture-hero{padding:42px 18px}.secod-hero-container{grid-template-columns:1fr}.secod-cyber-visual-col{max-width:440px;width:100%;margin:5px auto 0}.secod-lecture-nav-inner{padding:10px 16px}.container{display:block;padding:0 15px;margin-top:17px}.sidebar{position:relative;top:auto;max-height:none;margin-bottom:18px}.sidebar ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.content-area section{padding:23px 18px}.flashcards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){body{font-size:15px}.secod-platform-nav-inner{gap:7px}.secod-nav-brand span{display:none}.secod-nav-sticky-title{max-width:145px;font-size:.72rem}.secod-nav-actions{gap:3px}.secod-hero-title-ar{font-size:1.85rem}.secod-hero-title-en{text-align:right;font-size:.86rem}.secod-hero-desc{font-size:.9rem}.secod-academic-strip{gap:7px}.secod-meta-card{padding:9px}.sidebar ul{grid-template-columns:1fr}.cards-grid,.comparison-grid,.summary-strip{grid-template-columns:1fr}.academic-table{font-size:.78rem}.academic-table th,.academic-table td{padding:8px}.flashcards-grid{grid-template-columns:1fr 1fr;gap:8px}.flashcard-front,.flashcard-back,.flashcard-inner{min-height:145px;padding:10px;font-size:.78rem}.quiz-container{padding:14px}.content-area h2{font-size:1.25rem}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body data-course="web-security-and-development" data-theme="light">
+  <div class="secod-lecture-experience" id="secodLectureExperience">
+    <div class="secod-platform-nav-spacer" id="secodNavSpacer"></div>
+    <nav class="secod-platform-nav" id="secodPlatformNav" aria-label="شريط تنقل المنصة والمحاضرة">
+      <div class="secod-platform-nav-inner">
+        <div class="secod-nav-identity">
+          <a href="../index.html" class="secod-nav-brand" title="الرئيسية | SECOD Platform"><img src="../assets/brand/logo/secod-logo-dark.png" alt="SECOD Logo" style="width:30px;height:30px;border-radius:8px;border:1px solid rgba(0,246,228,.35);background:#001C32;object-fit:contain;padding:2px;"><span>SECOD</span></a>
+          <span class="secod-nav-sep">/</span>
+          <div class="secod-nav-breadcrumbs">
+            <a href="../courses.html" class="secod-nav-course-link">📚 المقررات</a>
+            <span class="secod-nav-sep">/</span>
+            <a href="index.html" class="secod-nav-course-link"><span>🌐</span><span>أمن وتطوير الويب</span></a>
+            <span class="secod-nav-sep">/</span><span class="secod-nav-current">المحاضرة 04</span>
+          </div>
+          <span class="secod-nav-sticky-title">المحاضرة الرابعة: التحقق من النماذج وCookies وSessions</span>
+        </div>
+        <div class="secod-nav-actions" aria-label="أدوات عرض المحاضرة">
+          <button type="button" class="secod-nav-btn" id="secodBookmarkBtn" aria-label="حفظ المحاضرة" title="حفظ المحاضرة"><svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg><span>حفظ</span></button>
+          <button type="button" class="secod-nav-btn" id="secodShareBtn" aria-label="مشاركة المحاضرة" title="مشاركة"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7a3 3 0 0 0 0-1.4l7.05-4.11A3 3 0 1 0 15 5c0 .24.04.47.09.7L8.04 9.81A3 3 0 1 0 9 12c0-.24-.04-.47-.09-.7l7.12 4.16c-.05.21-.08.43-.08.65a3 3 0 1 0 3-3z"/></svg><span>مشاركة</span></button>
+          <button type="button" class="secod-nav-btn" id="secodFontBtn" aria-label="تغيير حجم الخط" title="تكبير الخط"><svg viewBox="0 0 24 24"><path d="M2.5 4v3h5v12h3V7h5V4h-13zm19 5h-9v3h3v7h3v-7h3V9z"/></svg><span>الخط</span></button>
+          <button type="button" class="secod-nav-btn" id="secodReadingBtn" aria-label="وضع القراءة" title="وضع القراءة"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg><span>قراءة</span></button>
+          <button type="button" class="secod-nav-btn" id="secodFullscreenBtn" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button>
+          <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="تبديل المظهر"><span id="themeIcon">🌙</span><span id="themeText">الوضع الليلي</span></button>
+        </div>
+      </div>
+      <div class="secod-reading-progress-track" aria-hidden="true"><div class="secod-reading-progress-fill" id="secodReadingProgressFill"></div></div>
+    </nav>
+
+    <header class="secod-lecture-hero" id="top">
+      <div class="secod-hero-watermark" aria-hidden="true">04</div>
+      <div class="secod-hero-container">
+        <div class="secod-hero-info">
+          <div class="secod-hero-badges">
+            <span class="secod-badge-course">WEB DEVELOPMENT &amp; SECURITY</span>
+            <span class="secod-badge-lecture-num">LECTURE 04</span>
+            <span class="secod-badge-verified">🛡️ SECOD • LEARNING MATERIAL</span>
+          </div>
+          <h1 class="secod-hero-title-ar">المحاضرة الرابعة: التحقق من بيانات النماذج وإدارة حالة المستخدم</h1>
+          <div class="secod-hero-title-en">Form Validation, Regular Expressions, Cookies, Sessions &amp; Redirects</div>
+          <p class="secod-hero-desc">شرح مترابط لآليات التحقق من مدخلات نماذج HTML باستخدام PHP والتعبيرات العادية، ثم فهم كيفية المحافظة على حالة المستخدم عبر Cookies وSessions، وأخيراً التحكم في انتقاله بين صفحات التطبيق.</p>
+          <div class="secod-academic-strip">
+            <div class="secod-meta-card"><span class="secod-meta-icon">👩‍🏫</span><span class="secod-meta-label">مدرس المقرر:</span><span class="secod-meta-value">أ. سبأ زمام</span></div>
+            <div class="secod-meta-card"><span class="secod-meta-icon">👥</span><span class="secod-meta-label">القسم:</span><span class="secod-meta-value">القسمان: الأمن السيبراني وتكنولوجيا المعلومات</span></div>
+            <div class="secod-meta-card"><span class="secod-meta-icon">📘</span><span class="secod-meta-label">المقرر:</span><span class="secod-meta-value">أمن وتطوير ويب (Web Development and Security)</span></div>
+          </div>
+          <div class="secod-key-concept-container">
+            <div class="secod-key-concept-card">
+              <button type="button" class="secod-key-concept-header" aria-expanded="false" aria-controls="keyConceptBody-04">
+                <span class="secod-key-concept-badge">⚡ KEY CONCEPT</span>
+                <span class="secod-key-concept-title">النموذج يرسل بيانات غير موثوقة؛ الخادم يتحقق منها، والكوكيز والجلسات تحفظان الحالة بين الطلبات.</span>
+                <span class="secod-key-concept-trigger"><span>تفاصيل</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></span>
+              </button>
+              <div class="secod-key-concept-body" id="keyConceptBody-04">التحقق (Validation) يجيب عن سؤال: هل المدخل مقبول وفق قواعد التطبيق؟ أما Cookies وSessions فتجيبان عن سؤال مختلف: كيف يتذكر التطبيق المستخدم أو بياناته عبر طلبات HTTP المنفصلة؟ لا تُغني أي واحدة من هذه الآليات عن الأخرى، ولا يجوز الاعتماد على تحقق المتصفح وحده لاتخاذ قرار أمني.</div>
+            </div>
+          </div>
+        </div>
+        <div class="secod-cyber-visual-col">
+          <div class="secod-cyber-card" id="secodCyberCard">
+            <div class="secod-cyber-ambient-glow" aria-hidden="true"></div>
+            <svg class="secod-cyber-svg" viewBox="0 0 460 340" role="img" aria-label="رسم توضيحي لمسار النموذج بين المتصفح والخادم وقاعدة البيانات">
+              <defs><radialGradient id="glow04"><stop offset="0" stop-color="#00F6E4" stop-opacity=".24"/><stop offset="1" stop-color="#00F6E4" stop-opacity="0"/></radialGradient><linearGradient id="line04" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00F6E4"/><stop offset="1" stop-color="#2563EB"/></linearGradient></defs>
+              <g opacity=".16" stroke="#00F6E4" stroke-dasharray="4 7"><path d="M40 0v340M120 0v340M200 0v340M280 0v340M360 0v340M430 0v340M0 60h460M0 130h460M0 200h460M0 270h460"/></g>
+              <circle cx="230" cy="164" r="135" fill="url(#glow04)"/>
+              <path d="M80 255h90l38-38h44l38 38h90" stroke="#00F6E4" stroke-opacity=".45" stroke-width="2" fill="none"/>
+              <rect x="40" y="95" width="112" height="94" rx="12" fill="#08283f" stroke="#00F6E4" stroke-width="1.7"/>
+              <rect x="57" y="112" width="78" height="48" rx="5" fill="#001C32" stroke="#2563EB"/><path d="M66 125h58M66 137h44M66 149h28" stroke="#8bd8d6" stroke-width="3" stroke-linecap="round"/><text x="96" y="178" text-anchor="middle" fill="#d8faff" font-size="10" font-family="Inter">CLIENT</text>
+              <rect x="184" y="70" width="92" height="126" rx="13" fill="#092c43" stroke="url(#line04)" stroke-width="2"/><path d="M203 100h54M203 117h54M203 134h43M203 151h54" stroke="#8bd8d6" stroke-width="4" stroke-linecap="round"/><circle cx="258" cy="170" r="5" fill="#00F6E4"/><text x="230" y="59" text-anchor="middle" fill="#00F6E4" font-size="10" font-family="Inter" font-weight="700">PHP SERVER</text>
+              <rect x="308" y="95" width="112" height="94" rx="12" fill="#08283f" stroke="#2563EB" stroke-width="1.7"/><ellipse cx="364" cy="119" rx="32" ry="11" fill="#0e4057" stroke="#00F6E4"/><path d="M332 119v39c0 7 14 12 32 12s32-5 32-12v-39M332 138c0 7 14 12 32 12s32-5 32-12" fill="none" stroke="#00F6E4" stroke-width="1.6"/><text x="364" y="178" text-anchor="middle" fill="#d8faff" font-size="10" font-family="Inter">STATE / DATA</text>
+              <path d="M152 142h32m92 0h32" stroke="#00F6E4" stroke-width="2" stroke-dasharray="5 4"/><path d="M176 135l8 7-8 7m104-14 8 7-8 7" stroke="#00F6E4" stroke-width="2" fill="none"/>
+              <rect x="135" y="246" width="190" height="30" rx="7" fill="#061b2b" stroke="#00F6E4" stroke-opacity=".5"/><text x="230" y="265" text-anchor="middle" fill="#00F6E4" font-size="10" font-family="Inter" font-weight="700" letter-spacing="1">VALIDATE • REMEMBER • REDIRECT</text>
+            </svg>
+            <div class="secod-visual-status-pill"><span class="secod-live-dot"></span>REQUEST FLOW // CLIENT → SERVER → STATE</div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="secod-lecture-nav-strip"><div class="secod-lecture-nav-inner"><a href="Lecture-03.html" class="secod-nav-step-link">→ المحاضرة السابقة (03)</a><a href="index.html" class="secod-nav-step-link">📚 فهرس مقرر أمن وتطوير الويب</a><span class="secod-nav-step-link disabled" aria-disabled="true">المحاضرة التالية ←</span></div></div>
+  </div>
+
+  <div class="container">
+    <aside class="sidebar" aria-label="فهرس المحاضرة">
+      <h3>📑 محتويات المحاضرة</h3>
+      <ul>
+        <li><a href="#intro" class="active">🚀 0. المقدمة ومخرجات التعلم</a></li>
+        <li><a href="#validation">🧾 1. مفهوم Form Validation</a></li>
+        <li><a href="#regex">🔎 2. أساسيات Regular Expressions</a></li>
+        <li><a href="#matching">⚙️ 3. مطابقة الأنماط في PHP</a></li>
+        <li><a href="#form-lab">🧪 4. التطبيق العملي للنموذج</a></li>
+        <li><a href="#cookies">🍪 5. Cookies</a></li>
+        <li><a href="#sessions">🗂️ 6. Sessions</a></li>
+        <li><a href="#redirect">↪️ 7. إعادة توجيه المستخدم</a></li>
+        <li><a href="#comparisons">⚖️ 8. المقارنات والتنبيهات</a></li>
+        <li><a href="#exam-bank">🎯 9. بنك الأسئلة والإجابات</a></li>
+        <li><a href="#flashcards">🗃️ 10. بطاقات الاستذكار</a></li>
+        <li><a href="#interactive-quiz">🏆 11. الاختبار التفاعلي</a></li>
+        <li><a href="#summary">✅ 12. الملخص الختامي</a></li>
+      </ul>
+    </aside>
+
+    <main class="content-area">
+      <section id="intro">
+        <span class="section-tag">مدخل المحاضرة</span>
+        <h2>🚀 0. المقدمة، سيناريو الانطلاق، ومخرجات التعلم</h2>
+        <div class="scenario-card">
+          <span class="scenario-badge">🎓 سيناريو تطبيقي: بوابة تسجيل جامعية</span>
+          <h4>ماذا يحدث عندما يرسل الطالب نموذج التسجيل؟</h4>
+          <p>تخيّل بوابة جامعية تطلب من الطالب الاسم، واسم المستخدم، وكلمة المرور، والبريد الإلكتروني، ورقم الهاتف، والجنس، والبلد، والموافقة على شروط التسجيل. لا يكفي أن تكون الحقول ظاهرة في الصفحة؛ فقد يترك الطالب حقلاً فارغاً، أو يكتب بريداً غير صحيح، أو يرسل قيمة غير متوقعة، أو يتلاعب بطلب HTTP خارج واجهة النموذج.</p>
+          <ul class="content-list">
+            <li><strong>المتصفح (Client):</strong> يستطيع عرض تنبيه فوري قبل الإرسال باستخدام JavaScript أو خصائص HTML.</li>
+            <li><strong>الخادم (Server):</strong> يستقبل الطلب ويعيد فحص القيم في PHP قبل قبولها أو تخزينها؛ لأن بيانات العميل غير موثوقة.</li>
+            <li><strong>استمرارية الاستخدام:</strong> بعد تسجيل الدخول، يحتاج الموقع إلى تذكر المستخدم أو سلة مشترياته عبر طلبات HTTP؛ وهنا يأتي دور Cookies أو Sessions.</li>
+            <li><strong>التحكم في المسار:</strong> إذا لم يكن المستخدم مسجلاً للدخول، يمكن توجيهه إلى صفحة الدخول بدلاً من إظهار صفحة محمية.</li>
+          </ul>
+          <p><strong>الهدف العام:</strong> فهم دورة البيانات من لحظة إدخالها والتحقق منها، إلى المحافظة على حالة المستخدم، ثم تنظيم انتقاله بين صفحات التطبيق.</p>
+        </div>
+        <h3>🎯 مخرجات التعلم المستهدفة (Learning Outcomes)</h3>
+        <div class="cards-grid">
+          <div class="feature-card"><span class="card-badge-num">1</span><h4>التحقق من المدخلات</h4><p>تفسير ضرورة التحقق من بيانات النماذج والتمييز بين Client-side وServer-side validation.</p></div>
+          <div class="feature-card"><span class="card-badge-num">2</span><h4>قراءة Regex</h4><p>فهم الرموز الخاصة، والمحددات، ومجموعات الأحرف، والتكرار، والبدائل في التعبيرات العادية.</p></div>
+          <div class="feature-card"><span class="card-badge-num">3</span><h4>تطبيق PHP</h4><p>استخدام preg_match وempty وstrlen والمصفوفات لتجميع أخطاء التحقق ومعالجتها.</p></div>
+          <div class="feature-card"><span class="card-badge-num">4</span><h4>إدارة Cookies</h4><p>إنشاء ملفات الارتباط وقراءتها وحذفها وفهم خصائصها ومخاطر تخزين البيانات الحساسة فيها.</p></div>
+          <div class="feature-card"><span class="card-badge-num">5</span><h4>إدارة Sessions</h4><p>بدء الجلسة، وإنشاء متغيراتها، وحذف متغير أو جلسة، وفهم مهلة انتهاء الجلسة.</p></div>
+          <div class="feature-card"><span class="card-badge-num">6</span><h4>إعادة التوجيه</h4><p>استخدام دالة PHP header أو JavaScript مع معرفة الفرق والتوقيت الصحيح لكل أسلوب.</p></div>
+        </div>
+      </section>
+
+      <section id="validation">
+        <span class="section-tag">المحور الأول • أمن المدخلات</span>
+        <h2>🧾 1. التحقق من بيانات النماذج (Form Validation)</h2>
+        <p>عندما نستخدم نماذج <span class="term-en">HTML Forms</span> لاستقبال بيانات من المستخدم، يجب فحص هذه البيانات قبل تنفيذ أي عملية عليها. السبب أن التطبيق لا يستطيع افتراض صحة المدخلات؛ فقد تكون خاطئة بسبب سهو المستخدم، أو غير متوافقة مع قواعد العمل، أو معدّلة عمداً لمحاولة التأثير في التطبيق.</p>
+        <div class="info-box warning-box"><h4>⚠️ المبدأ الأمني: لا تثق بمدخلات المستخدم (Never Trust User Input)</h4><p>كل قيمة تصل من المتصفح تُعامل على أنها بيانات غير موثوقة، سواء جاءت من حقل ظاهر أو من طلب HTTP أُنشئ يدوياً. غياب التحقق قد يؤدي إلى نتائج غير متوقعة أو إدخال بيانات لا يستطيع النظام التعامل معها لاحقاً.</p></div>
+        <h3>1.1 أين تتم عملية التحقق؟</h3>
+        <div class="comparison-grid">
+          <div class="comparison-panel"><h4>🖥️ جهة العميل (Client-side)</h4><p>يتم الفحص داخل المتصفح باستخدام JavaScript أو خصائص HTML مثل required وtype وminlength.</p><ul class="content-list"><li>يعطي المستخدم تغذية راجعة سريعة.</li><li>يقلل الطلبات غير المكتملة إلى الخادم.</li><li>يمكن تجاوزه بتعطيل JavaScript أو إرسال طلب مباشر؛ لذلك لا يكفي وحده أمنياً.</li></ul></div>
+          <div class="comparison-panel"><h4>🗄️ جهة الخادم (Server-side)</h4><p>يتم الفحص في التطبيق الخلفي باستخدام PHP قبل تنفيذ الإجراء أو حفظ البيانات.</p><ul class="content-list"><li>هو نقطة القرار الموثوقة في التطبيق.</li><li>يعيد التحقق حتى لو سبق فحص المتصفح.</li><li>يمنع قبول البيانات المخالفة لقواعد العمل من خلال مسار الطلب المباشر.</li></ul></div>
+        </div>
+        <div class="diagram-container"><h4>مسار تحقق سليم للنموذج</h4><div class="flow-row"><div class="flow-node">إدخال البيانات<small>HTML Form</small></div><span class="flow-arrow">←</span><div class="flow-node">فحص مبدئي<small>Browser / JavaScript</small></div><span class="flow-arrow">←</span><div class="flow-node">إرسال الطلب<small>HTTP POST</small></div><span class="flow-arrow">←</span><div class="flow-node">فحص حاسم<small>PHP Server-side</small></div><span class="flow-arrow">←</span><div class="flow-node">قبول أو رفض<small>Errors / Success</small></div></div></div>
+        <h3>1.2 ما الذي يجب التحقق منه؟</h3>
+        <table class="academic-table"><thead><tr><th>نوع التحقق</th><th>ما الذي نفحصه؟</th><th>مثال</th></tr></thead><tbody>
+          <tr><td>الحقول الفارغة (Required)</td><td>وجود قيمة في الحقول الإلزامية.</td><td><code>empty($_POST['name'])</code></td></tr>
+          <tr><td>البريد الإلكتروني (Email)</td><td>توافق القيمة مع صيغة بريد إلكتروني مقبولة.</td><td><code>student@example.com</code></td></tr>
+          <tr><td>طول البيانات (Length)</td><td>الحد الأدنى والأقصى لطول كلمة المرور أو الاسم.</td><td><code>strlen($password) &gt;= 6</code></td></tr>
+          <tr><td>أرقام فقط (Digits)</td><td>السماح بالأرقام ضمن حقل رقمي مثل الهاتف.</td><td><code>^[0-9]+$</code></td></tr>
+          <tr><td>حروف فقط (Letters)</td><td>السماح بالحروف وفق مجموعة الأحرف المعتمدة.</td><td><code>^[A-Za-z]+$</code></td></tr>
+          <tr><td>حروف وأرقام (Alphanumeric)</td><td>السماح بالأحرف والأرقام وربما الشرطة السفلية.</td><td><code>^[A-Za-z0-9_]+$</code></td></tr>
+          <tr><td>وسوم HTML</td><td>منع إدخال وسوم غير مطلوبة أو التعامل معها بأمان عند العرض.</td><td><code>&lt;script&gt;...&lt;/script&gt;</code></td></tr>
+        </tbody></table>
+        <div class="info-box security-box"><h4>تمييز مهم: Validation وSanitization وOutput Encoding</h4><p><strong>Validation:</strong> يقرر هل القيمة مقبولة أم لا. <strong>Sanitization:</strong> يزيل أو يطبع أجزاء وفق سياسة محددة عند الحاجة. <strong>Output Encoding:</strong> يحوّل الرموز الخاصة قبل عرض البيانات داخل HTML حتى لا تُفسّر كتعليمات. إزالة الوسوم ليست بديلاً عن التحقق أو ترميز المخرجات.</p></div>
+      </section>
+
+      <section id="regex">
+        <span class="section-tag">المحور الثاني • تحليل الأنماط</span>
+        <h2>🔎 2. أساسيات التعبيرات العادية (Regular Expressions)</h2>
+        <p>التعبير العادي هو وصف لنمط (Pattern) نريد البحث عنه داخل نص (String) أو اختبار ما إذا كانت قيمة ما تطابقه. أغلب الحروف العادية تطابق نفسها؛ فالنمط <code>foo</code> يطابق الأحرف المتتابعة <code>foo</code> داخل النص <code>John plays football</code>.</p>
+        <p>تظهر القوة الحقيقية للتعبيرات العادية عند استخدام الرموز الخاصة (Special Characters)، إذ يمكنها تحديد موضع النمط أو عدد مرات ظهوره أو مجموعة الأحرف المسموح بها.</p>
+        <h3>2.1 رموز تحديد الموضع والتكرار</h3>
+        <table class="academic-table"><thead><tr><th>الرمز</th><th>المعنى</th><th>مثال توضيحي</th></tr></thead><tbody>
+          <tr><td><code>^</code></td><td>يطابق بداية النص (Start of string).</td><td><code>^foo</code> يبدأ النص بـ foo.</td></tr>
+          <tr><td><code>$</code></td><td>يطابق نهاية النص (End of string).</td><td><code>foo$</code> ينتهي النص بـ foo.</td></tr>
+          <tr><td><code>.</code></td><td>يطابق أي حرف واحد، عدا السطر الجديد في الوضع المعتاد.</td><td><code>a.c</code> مثل abc أو a7c.</td></tr>
+          <tr><td><code>*</code></td><td>صفر أو أكثر من تكرار العنصر السابق.</td><td><code>ab*c</code> يطابق ac وabc وabbc.</td></tr>
+          <tr><td><code>+</code></td><td>واحد أو أكثر من تكرار العنصر السابق.</td><td><code>ab+c</code> يطابق abc وabbc ولا يطابق ac.</td></tr>
+          <tr><td><code>?</code></td><td>صفر أو مرة واحدة من العنصر السابق.</td><td><code>colou?r</code> يطابق color وcolour.</td></tr>
+          <tr><td><code>{n}</code></td><td>تكرار العنصر السابق n مرات بالضبط.</td><td><code>[0-9]{4}</code> أربعة أرقام.</td></tr>
+          <tr><td><code>{n,m}</code></td><td>من n إلى m مرات (شاملاً الحدين).</td><td><code>[0-9]{10,12}</code> من 10 إلى 12 رقماً.</td></tr>
+        </tbody></table>
+        <h3>2.2 مجموعات الأحرف والبدائل</h3>
+        <table class="academic-table"><thead><tr><th>التركيب</th><th>المعنى</th><th>التفسير</th></tr></thead><tbody>
+          <tr><td><code>[abc]</code></td><td>مجموعة أحرف (Character Set).</td><td>حرف واحد من a أو b أو c.</td></tr>
+          <tr><td><code>[a-z]</code></td><td>نطاق أحرف (Range).</td><td>أي حرف إنجليزي صغير من a إلى z.</td></tr>
+          <tr><td><code>[A-Z]</code></td><td>نطاق أحرف كبيرة.</td><td>أي حرف إنجليزي كبير.</td></tr>
+          <tr><td><code>[^A-Za-z0-9]</code></td><td>مجموعة مستثناة (Negated Set).</td><td>أي محرف ليس حرفاً إنجليزياً ولا رقماً.</td></tr>
+          <tr><td><code>(gif|jpeg)</code></td><td>بدائل (Alternation).</td><td>إما gif أو jpeg.</td></tr>
+          <tr><td><code>\.</code> و <code>\-</code></td><td>تهريب (Escaping).</td><td>التعامل مع النقطة والشرطة كرمزين حرفيين.</td></tr>
+          <tr><td><code>( ... )</code></td><td>مجموعة (Group).</td><td>تجميع عناصر النمط لتطبيق التكرار أو البدائل عليها.</td></tr>
+        </tbody></table>
+        <h3>2.3 أمثلة الأنماط الواردة في المحاضرة</h3>
+        <div class="table-wrap"><table class="academic-table"><thead><tr><th>التعبير العادي (Regular Expression)</th><th>ما الذي يطابقه؟</th></tr></thead><tbody>
+          <tr><td><code>foo</code></td><td>ظهور الكلمة foo داخل النص.</td></tr>
+          <tr><td><code>^foo</code></td><td>الكلمة foo في بداية النص.</td></tr>
+          <tr><td><code>foo$</code></td><td>الكلمة foo في نهاية النص.</td></tr>
+          <tr><td><code>^foo$</code></td><td>أن يكون النص كله هو foo ولا يحتوي على شيء آخر.</td></tr>
+          <tr><td><code>[abc]</code></td><td>حرف واحد هو a أو b أو c.</td></tr>
+          <tr><td><code>[a-z]</code></td><td>أي حرف إنجليزي صغير.</td></tr>
+          <tr><td><code>(gif|jpeg)</code></td><td>إما gif أو jpeg.</td></tr>
+          <tr><td><code>[a-z]+</code></td><td>حرف صغير واحد أو أكثر.</td></tr>
+          <tr><td><code>[0-9\.\-]</code></td><td>رقم أو نقطة أو إشارة سالب.</td></tr>
+          <tr><td><code>^[a-zA-Z0-9_]{1,}$</code></td><td>نص كامل من حرف أو رقم أو شرطة سفلية، بطول لا يقل عن واحد.</td></tr>
+          <tr><td><code>[^A-Za-z0-9]</code></td><td>محرف واحد ليس حرفاً إنجليزياً أو رقماً.</td></tr>
+          <tr><td><code>([A-Z]{3}|[0-9]{4})</code></td><td>ثلاثة أحرف كبيرة أو أربعة أرقام.</td></tr>
+        </tbody></table></div>
+        <div class="info-box warning-box"><h4>لماذا نستخدم ^ و$ معاً؟</h4><p>عند اختبار قيمة حقل، غالباً نريد أن تطابق القيمة كلها النمط لا مجرد جزء منها. لذلك <code>foo</code> قد ينجح مع نص أطول يحتوي الكلمة، بينما <code>^foo$</code> يشترط أن يكون النص بأكمله هو foo.</p></div>
+        <p>عند استعمال الأنماط في PHP، توضع عادة بين محددات (Delimiters) مثل الشرطتين المائلتين: <code>/pattern/</code>. وتُستخدم الشرطة العكسية <code>\</code> لتهريب الرمز الخاص عندما نريد التعامل معه كحرف عادي.</p>
+      </section>
+
+      <section id="matching">
+        <span class="section-tag">المحور الثالث • PHP</span>
+        <h2>⚙️ 3. مطابقة الأنماط في PHP باستخدام preg_match()</h2>
+        <p>تستخدم PHP الدالة <code>preg_match()</code> لاختبار وجود النمط داخل النص. تستقبل الدالة النمط (Pattern) والنص (Subject/String)، وتعيد <code>1</code> عند العثور على مطابقة، و<code>0</code> عند عدم العثور عليها. وفي حال حدوث خطأ في التعبير العادي قد تعيد <code>false</code>؛ لذلك لا ينبغي الخلط بين نتيجة عدم المطابقة والخطأ البرمجي.</p>
+        <div class="info-box"><h4>الصيغة العامة</h4><p style="direction:ltr;text-align:left;margin:0;font-family:'JetBrains Mono',monospace">preg_match($pattern, $subject);</p></div>
+        <h3>3.1 المثال الأول: النمط في بداية النص</h3>
+        <div class="code-shell"><div class="code-toolbar"><span>PHP • example 01</span><button type="button" class="copy-code">نسخ الكود</button></div><pre><code>&lt;?php
+$string  = "abcdef";
+$pattern = '/^def/';
+echo preg_match($pattern, $string);
+?&gt;</code></pre></div>
+        <p><strong>الناتج:</strong> <span class="inline-chip">0</span> لأن النص يبدأ بالحروف abc وليس def؛ فالرمز <code>^</code> يفرض أن تظهر def عند البداية.</p>
+        <h3>3.2 المثال الثاني: النص يبدأ بالنمط</h3>
+        <div class="code-shell"><div class="code-toolbar"><span>PHP • example 02</span><button type="button" class="copy-code">نسخ الكود</button></div><pre><code>&lt;?php
+$string  = "defabc";
+$pattern = '/^def/';
+echo preg_match($pattern, $string);
+?&gt;</code></pre></div>
+        <p><strong>الناتج:</strong> <span class="inline-chip">1</span> لأن النص يبدأ فعلاً بـ def.</p>
+        <div class="diagram-container"><h4>كيف نقرأ نتيجة preg_match؟</h4><div class="flow-row"><div class="flow-node">Pattern + String<small>مدخلات الدالة</small></div><span class="flow-arrow">←</span><div class="flow-node">preg_match()<small>اختبار النمط</small></div><span class="flow-arrow">←</span><div class="flow-node">1 / 0 / false<small>مطابقة / لا مطابقة / خطأ</small></div></div></div>
+      </section>
+
+      <section id="form-lab">
+        <span class="section-tag">تطبيق عملي • نموذج تسجيل</span>
+        <h2>🧪 4. بناء نموذج تسجيل والتحقق من بياناته</h2>
+        <p>تطبيق المحاضرة يصمم نموذج تسجيل مستخدم جديد. لا ينجح التسجيل إلا بعد تعبئة الحقول المطلوبة واجتياز قواعد التحقق. عند وجود أخطاء تُجمع الرسائل في مصفوفة <code>$errors</code> ثم تُعرض للمستخدم، وعند خلوها من الأخطاء تظهر رسالة نجاح.</p>
+        <h3>4.1 الحقول وقواعد التحقق</h3>
+        <table class="academic-table"><thead><tr><th>الحقل</th><th>قاعدة التحقق في المثال</th><th>الدالة أو النمط</th></tr></thead><tbody>
+          <tr><td>الاسم الكامل (name)</td><td>مطلوب، مع رفض رموز خاصة؛ يوضح النص السماح بالحروف والأرقام والمسافة.</td><td><code>empty()</code> وRegex لمنع الرموز.</td></tr>
+          <tr><td>اسم المستخدم (username)</td><td>يبدأ بحرف إنجليزي، ثم أحرف أو أرقام أو شرطة سفلية.</td><td><code>/^[A-Za-z][A-Za-z0-9_]+$/</code></td></tr>
+          <tr><td>كلمة المرور (password)</td><td>تحتوي حرفاً كبيراً واحداً على الأقل، وتتكون من أحرف وأرقام وشرطة سفلية، ولا تقل عن 6 خانات.</td><td><code>/^[A-Za-z0-9_]*[A-Z][A-Za-z0-9_]*$/</code> و <code>strlen()</code>.</td></tr>
+          <tr><td>تأكيد كلمة المرور</td><td>يجب أن يطابق كلمة المرور تماماً.</td><td><code>!==</code> للمقارنة.</td></tr>
+          <tr><td>البريد الإلكتروني (email)</td><td>مطلوب ويجب أن يكون بصيغة بريد مقبولة.</td><td>Regex أو أداة تحقق مخصصة للبريد.</td></tr>
+          <tr><td>رقم الهاتف (phone)</td><td>أرقام فقط، من 10 إلى 12 رقماً.</td><td><code>/^[0-9]{10,12}$/</code></td></tr>
+          <tr><td>الجنس (gender)</td><td>اختيار قيمة من خيارات radio.</td><td><code>empty()</code> مع التحقق من القيمة المسموح بها.</td></tr>
+          <tr><td>البلد (from)</td><td>اختيار بلد من القائمة.</td><td><code>empty()</code> مع قائمة قيم مسموحة.</td></tr>
+          <tr><td>الموافقة (agreement)</td><td>تحديد مربع الموافقة على شروط التسجيل.</td><td><code>isset()</code> أو فحص وجود القيمة.</td></tr>
+        </tbody></table>
+        <h3>4.2 خطوات تنفيذ التطبيق كما تعرضها المحاضرة</h3>
+        <ol class="content-list">
+          <li>فتح محرر نصوص مثل Notepad++ وإنشاء مساحة عمل جديدة.</li>
+          <li>كتابة بنية HTML للنموذج مع حقول الاسم واسم المستخدم وكلمة المرور وتأكيدها والبريد والهاتف والجنس والبلد والموافقة.</li>
+          <li>إضافة منطق PHP في بداية معالجة طلب POST لإنشاء مصفوفة <code>$errors</code> واختبار كل حقل.</li>
+          <li>استخدام <code>array_push()</code> لإضافة رسالة مناسبة عند كل مخالفة.</li>
+          <li>إذا كانت المصفوفة تحتوي أخطاء، تُطبع في قائمة مرتبة؛ وإذا كانت فارغة، تظهر رسالة نجاح.</li>
+          <li>حفظ الملف باسم <code>form.php</code> داخل مجلد <code>C:\xampp\htdocs</code> ثم تشغيل Apache وفتح <code>http://localhost/form.php</code>.</li>
+        </ol>
+        <h3>4.3 هيكل نموذج HTML المستخدم في التطبيق</h3>
+        <p>تتكون واجهة النموذج من حقول نصية وكلمات مرور، وخياري جنس من نوع radio، وقائمة بلد من نوع select، ومربع موافقة من نوع checkbox، وزر إرسال. لكل حقل اسم (name) حتى يمكن الوصول إلى قيمته من خلال <code>$_POST</code> في PHP.</p>
+        <div class="code-shell"><div class="code-toolbar"><span>HTML • registration form structure</span><button type="button" class="copy-code">نسخ الكود</button></div><pre><code>&lt;form action="" method="post"&gt;
+  &lt;label for="name"&gt;الاسم الكامل&lt;/label&gt;
+  &lt;input name="name" id="name" type="text" maxlength="20"&gt;
+
+  &lt;label for="username"&gt;اسم المستخدم&lt;/label&gt;
+  &lt;input name="username" id="username" type="text" maxlength="20"&gt;
+
+  &lt;label for="password"&gt;كلمة المرور&lt;/label&gt;
+  &lt;input name="password" id="password" type="password" maxlength="15"&gt;
+
+  &lt;label for="password2"&gt;تأكيد كلمة المرور&lt;/label&gt;
+  &lt;input name="password2" id="password2" type="password" maxlength="15"&gt;
+
+  &lt;label for="email"&gt;البريد الإلكتروني&lt;/label&gt;
+  &lt;input name="email" id="email" type="text" maxlength="30"&gt;
+
+  &lt;label for="phone"&gt;رقم الهاتف&lt;/label&gt;
+  &lt;input name="phone" id="phone" type="text" maxlength="15"&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;الجنس&lt;/legend&gt;
+    &lt;label&gt;&lt;input name="gender" type="radio" value="male"&gt; ذكر&lt;/label&gt;
+    &lt;label&gt;&lt;input name="gender" type="radio" value="female"&gt; أنثى&lt;/label&gt;
+  &lt;/fieldset&gt;
+
+  &lt;label for="from"&gt;البلد&lt;/label&gt;
+  &lt;select name="from" id="from"&gt;
+    &lt;option value="" selected&gt;اختر البلد&lt;/option&gt;
+    &lt;option value="Yemen"&gt;اليمن&lt;/option&gt;
+    &lt;option value="Saudi Arabia"&gt;السعودية&lt;/option&gt;
+    &lt;option value="Kuwait"&gt;الكويت&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label&gt;&lt;input name="agreement" type="checkbox" value="1"&gt;
+    أوافق على شروط التسجيل&lt;/label&gt;
+  &lt;button type="submit" name="register" value="1"&gt;تسجيل&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+        <div class="info-box"><h4>كيف ترتبط الواجهة بالتحقق؟</h4><p>قيمة الخاصية <code>name</code> هي المفتاح الذي يظهر في <code>$_POST</code>. أما نوع الحقل مثل <code>password</code> أو <code>radio</code> فيحدد طريقة الإدخال في الواجهة، لكنه لا يعفي PHP من فحص القيمة المستلمة والتحقق من أنها ضمن الخيارات المتوقعة.</p></div>
+        <h3>4.4 نموذج كود PHP منظم لقواعد التحقق</h3>
+        <p>المقطع التالي يعرض منطقاً عملياً واضحاً للقواعد نفسها. روعي فيه التحقق في الخادم، واستخدام قيم مسموحة صراحةً للحقول الاختيارية. ويستخدم نمطاً مبسطاً للبريد؛ فالنمط المنشور في النسخة المطبوعة للمحاضرة يبدو أن فيه خللاً تنضيدياً، لذلك لا أعيد استخدامه دون اختبار.</p>
+        <div class="code-shell"><div class="code-toolbar"><span>PHP • validation logic</span><button type="button" class="copy-code">نسخ الكود</button></div><pre><code>&lt;?php
+$errors = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $name       = trim($_POST['name'] ?? '');
+    $username   = trim($_POST['username'] ?? '');
+    $password   = $_POST['password'] ?? '';
+    $password2  = $_POST['password2'] ?? '';
+    $email      = trim($_POST['email'] ?? '');
+    $phone      = trim($_POST['phone'] ?? '');
+    $gender     = $_POST['gender'] ?? '';
+    $country    = $_POST['from'] ?? '';
+    $agreement  = isset($_POST['agreement']);
+
+    // الاسم: حروف Unicode وأرقام ومسافات فقط
+    if ($name === '') {
+        $errors[] = 'الرجاء إدخال الاسم.';
+    } elseif (!preg_match('/^[\p{L}\p{M}0-9 ]+$/u', $name)) {
+        $errors[] = 'الاسم يحتوي على رموز غير مسموحة.';
+    }
+
+    // اسم المستخدم: يبدأ بحرف إنجليزي
+    if ($username === '') {
+        $errors[] = 'الرجاء إدخال اسم المستخدم.';
+    } elseif (!preg_match('/^[A-Za-z][A-Za-z0-9_]{0,19}$/', $username)) {
+        $errors[] = 'اسم المستخدم غير صالح.';
+    }
+
+    // كلمة المرور: 6 إلى 15 خانة وحرف كبير على الأقل
+    if ($password === '') {
+        $errors[] = 'الرجاء إدخال كلمة المرور.';
+    } elseif (strlen($password) &lt; 6 || strlen($password) &gt; 15) {
+        $errors[] = 'يجب أن يكون طول كلمة المرور بين 6 و15 خانة.';
+    } elseif (!preg_match('/^[A-Za-z0-9_]*[A-Z][A-Za-z0-9_]*$/', $password)) {
+        $errors[] = 'يجب أن تحتوي كلمة المرور على حرف إنجليزي كبير على الأقل.';
+    }
+
+    if ($password2 !== $password) {
+        $errors[] = 'تأكيد كلمة المرور لا يطابق كلمة المرور.';
+    }
+
+    // تحقق شكلي أولي من البريد الإلكتروني
+    if ($email === '') {
+        $errors[] = 'الرجاء إدخال البريد الإلكتروني.';
+    } elseif (!preg_match('/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/', $email)) {
+        $errors[] = 'صيغة البريد الإلكتروني غير مقبولة.';
+    }
+
+    if (!preg_match('/^[0-9]{10,12}$/', $phone)) {
+        $errors[] = 'يجب أن يتكون الهاتف من 10 إلى 12 رقماً.';
+    }
+
+    if (!in_array($gender, ['male', 'female'], true)) {
+        $errors[] = 'الرجاء تحديد الجنس.';
+    }
+
+    $allowedCountries = ['Yemen', 'Saudi Arabia', 'Kuwait'];
+    if (!in_array($country, $allowedCountries, true)) {
+        $errors[] = 'الرجاء تحديد البلد من القائمة.';
+    }
+
+    if (!$agreement) {
+        $errors[] = 'يجب الموافقة على شروط التسجيل.';
+    }
+
+    if ($errors) {
+        foreach ($errors as $error) {
+            echo '&lt;p&gt;' . htmlspecialchars($error, ENT_QUOTES, 'UTF-8') . '&lt;/p&gt;';
+        }
+    } else {
+        echo 'تم اجتياز التحقق الأولي بنجاح.';
+        // تابع هنا تنفيذ عملية التسجيل بعد تطبيق ضوابط التخزين والأمان.
+    }
+}
+?&gt;</code></pre></div>
+        <div class="info-box warning-box"><h4>ملاحظة على نموذج المحاضرة الأصلي</h4><p>تشرح المحاضرة استخدام <code>empty()</code> للحقول الفارغة، و<code>array_push()</code> لتجميع رسائل الأخطاء، و<code>foreach</code> لعرضها. كما تُظهر الاحتفاظ ببعض القيم المرسلة داخل الحقول باستخدام <code>value="&lt;?php echo @$_POST['name'] ?&gt;"</code>. في التطبيق الحديث استخدم <code>htmlspecialchars()</code> عند إعادة عرض قيمة أدخلها المستخدم، ولا تعتمد على عامل إخفاء الأخطاء <code>@</code> لمعالجة المشكلة.</p></div>
+        <h3>مثال: تجميع رسائل الأخطاء بالأسلوب الوارد في المحاضرة</h3>
+        <div class="code-shell"><div class="code-toolbar"><span>PHP • error array and foreach</span><button type="button" class="copy-code">نسخ الكود</button></div><pre><code>&lt;?php
+$errors = array();
+
+if (empty($_POST['name'])) {
+    array_push($errors, 'الرجاء إدخال قيمة الاسم.');
+}
+
+if (empty($_POST['username'])) {
+    array_push($errors, 'الرجاء إدخال اسم المستخدم.');
+}
+
+if ($errors) {
+    echo '&lt;ol class="errorMessage"&gt;';
+    foreach ($errors as $value) {
+        echo '&lt;li&gt;' . htmlspecialchars($value, ENT_QUOTES, 'UTF-8') . '&lt;/li&gt;';
+    }
+    echo '&lt;/ol&gt;';
+} else {
+    echo 'تم اجتياز التحقق الأولي بنجاح.';
+}
+?&gt;</code></pre></div>
+        <h3>4.5 تفسير وظائف PHP المستخدمة</h3>
+        <table class="academic-table"><thead><tr><th>الدالة / البنية</th><th>وظيفتها داخل التطبيق</th></tr></thead><tbody>
+          <tr><td><code>empty($value)</code></td><td>تختبر أن القيمة غير موجودة أو تُعد فارغة وفق قواعد PHP؛ وتعيد قيمة منطقية.</td></tr>
+          <tr><td><code>preg_match($pattern, $value)</code></td><td>تفحص هل يطابق النص التعبير العادي.</td></tr>
+          <tr><td><code>strlen($password)</code></td><td>تعيد طول السلسلة بالبايت؛ وهو مناسب عادةً لمثال كلمة مرور من ASCII كما في المحاضرة.</td></tr>
+          <tr><td><code>array_push($errors, $message)</code></td><td>تضيف رسالة خطأ إلى نهاية المصفوفة.</td></tr>
+          <tr><td><code>foreach ($errors as $value)</code></td><td>تمر على الرسائل وتعرض كل خطأ.</td></tr>
+          <tr><td><code>!==</code></td><td>مقارنة صارمة؛ تستخدم للتأكد من تطابق كلمة المرور والتأكيد.</td></tr>
+          <tr><td><code>$_POST</code></td><td>مصفوفة القيم المرسلة إلى الخادم باستخدام طريقة POST.</td></tr>
+        </tbody></table>
+        <div class="info-box danger-box"><h4>تنبيه أمني مكمل للتطبيق</h4><p>التحقق من صحة الحقول لا يحمي قاعدة البيانات وحده. قبل إدخال البيانات استخدم استعلامات مهيأة (Prepared Statements)، واحمِ النماذج من CSRF، وطبّق حدوداً للمحاولات عند الحاجة، وشفّر المخرجات عند عرضها. لا تخزن كلمات المرور كنص صريح؛ استخدم آلية تجزئة كلمات المرور المخصصة مثل <code>password_hash()</code>.</p></div>
+      </section>
+
+      <section id="cookies">
+        <span class="section-tag">الفصل التاسع • حفظ الحالة</span>
+        <h2>🍪 5. التعامل مع ملفات الارتباط (Cookies)</h2>
+        <h3>5.1 لماذا نحتاج إلى حفظ الحالة؟</h3>
+        <p>بروتوكول HTTP من النوع عديم الحالة (Stateless): يتعامل مع كل طلب (Request) بصورة مستقلة، ولا يتذكر تلقائياً ما حدث في الطلب السابق. تخيل متجر تسوق إلكتروني يضيف المستخدم منتجاً إلى سلته، ثم ينتقل إلى صفحة منتج آخر؛ من دون آلية لحفظ الحالة لن يعرف الطلب الجديد بالضرورة ما اختاره المستخدم في الطلب السابق.</p>
+        <div class="diagram-container"><h4>طلبات HTTP المستقلة</h4><div class="flow-row"><div class="flow-node">Request 1<small>إضافة المنتج A</small></div><span class="flow-arrow">→</span><div class="flow-node">HTTP Stateless<small>لا يتذكر السياق تلقائياً</small></div><span class="flow-arrow">→</span><div class="flow-node">Request 2<small>فتح المنتج B</small></div></div><p style="text-align:center;color:var(--muted);font-size:.84rem;margin:12px 0 0">تحتاج التطبيقات إلى آلية تحفظ معرفاً أو بيانات حالة بين الطلبات؛ ومن أمثلتها Cookies وSessions.</p></div>
+        <h3>5.2 ما هي Cookie؟</h3>
+        <p>ملف الارتباط (Cookie) عبارة عن بيانات صغيرة يخزنها الموقع في متصفح المستخدم، ثم يرسلها المتصفح لاحقاً إلى الموقع وفق نطاقها ومسارها وصلاحيتها. المثال الذي تعرضه المحاضرة هو خيار «تذكرني» في صفحة الدخول؛ حيث يمكن للموقع استخدام Cookie للتعرف على المتصفح في زيارة لاحقة.</p>
+        <div class="info-box warning-box"><h4>الملفات النصية ليست مكاناً لكلمات المرور</h4><p>يمكن للمستخدم الوصول إلى ملفات Cookies من خلال متصفحه أو إعداداته، وقد تتعرض للسرقة أو سوء الاستخدام. لذلك لا تحفظ كلمة المرور داخل Cookie. في أنظمة الدخول، خزّن معرف جلسة عشوائياً أو رمزاً مضبوطاً وآمناً، ولا تجعل قيمة Cookie هي كلمة المرور نفسها.</p></div>
+        <h3>5.3 الخصائص والقيود التي تذكرها المحاضرة</h3>
+        <ul class="content-list"><li>تُرسل Cookies إلى الموقع الذي أنشأها وفق قواعد النطاق والمسار.</li><li>يمكن تعطيل دعم Cookies من إعدادات المتصفح، وعندها قد لا تعمل وظائف تعتمد عليها.</li><li>تورد المحاضرة قيماً تعليمية تاريخية: حتى 20 Cookie للموقع، وحجم 4 كيلوبايت للملف الواحد، و300 Cookie على جهاز المستخدم.</li></ul>
+        <div class="info-box warning-box"><h4>حدود الأرقام المذكورة</h4><p>الأرقام (20 لكل موقع و4KB و300 على الجهاز) واردة في المادة المطبوعة، لكنها ليست ضماناً عاماً يمكن افتراضه في كل متصفح حديث؛ تختلف الحدود والتطبيقات. افهم الفكرة التعليمية ولا تبنِ تصميم نظامك على هذه الأرقام بوصفها مواصفة ثابتة.</p></div>
+        <h3>5.4 إنشاء Cookie باستخدام setcookie()</h3>
+        <p>تستخدم PHP الدالة <code>setcookie()</code> لإرسال ترويسة HTTP تطلب من المتصفح إنشاء Cookie أو تحديثها. توضح المعاملات التالية الوظائف التي تعرضها المحاضرة:</p>
+        <table class="academic-table"><thead><tr><th>المعامل</th><th>وظيفته</th></tr></thead><tbody>
+          <tr><td><code>name</code></td><td>اسم ملف الارتباط (إجباري).</td></tr><tr><td><code>value</code></td><td>القيمة التي ستخزنها Cookie.</td></tr><tr><td><code>expires</code></td><td>وقت انتهاء الصلاحية؛ ويُمثّل عادة بطابع زمني.</td></tr><tr><td><code>domain</code></td><td>النطاق الذي تكون Cookie متاحة له.</td></tr><tr><td><code>path</code></td><td>المسار الذي تكون Cookie متاحة تحته؛ القيمة <code>/</code> تجعلها متاحة على مستوى الموقع.</td></tr><tr><td><code>secure</code></td><td>يجعل إرسال Cookie مقصوراً على الاتصال الآمن HTTPS.</td></tr><tr><td><code>httponly</code></td><td>يمنع الوصول إلى Cookie من JavaScript عبر واجهة المتصفح، ويتيحها لبروتوكول HTTP(S).</td></tr>
+        </tbody></table>
+        <div class="info-box danger-box"><h4>ترتيب التنفيذ مهم</h4><p>لأن <code>setcookie()</code> ترسل HTTP headers، يجب استدعاؤها قبل أي مخرجات إلى المتصفح، بما في ذلك الطباعة أو وسوم HTML؛ وإلا فقد يظهر خطأ «headers already sent».</p></div>
+        <div class="code-shell"><div class="code-toolbar"><span>PHP • set cookie</span><button type="button" class="copy-code">نسخ الكود</button></div><pre><code>&lt;?php
+// صلاحية ساعة واحدة (3600 ثانية)
+setcookie("username", "Ahmad Ali", time() + 3600, "/", "", false, true);
+setcookie("language", "ar",        time() + 3600, "/", "", false, true);
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;body&gt;
+  &lt;p&gt;تم إرسال تعليمات إنشاء ملفات الارتباط.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+        <h3>5.5 قراءة Cookie عبر $_COOKIE</h3>
+        <p>تتيح PHP المصفوفة العامة <code>$_COOKIE</code> لقراءة Cookies التي أرسلها المتصفح مع الطلب الحالي. وقد لا تظهر Cookie التي أنشأتها للتو ضمن <code>$_COOKIE</code> إلا في الطلب التالي، لأن المتصفح يحتاج أولاً إلى استلام الترويسة ثم إرسالها مرة أخرى.</p>
+        <div class="code-shell"><div class="code-toolbar"><span>PHP • read cookie</span><button type="button" class="copy-code">نسخ الكود</button></div><pre><code>&lt;?php
+if (array_key_exists('username', $_COOKIE)) {
+    echo htmlspecialchars($_COOKIE['username'], ENT_QUOTES, 'UTF-8') . '&lt;br&gt;';
+    echo htmlspecialchars($_COOKIE['language'] ?? '', ENT_QUOTES, 'UTF-8');
+} else {
+    echo 'No cookie';
+}
+?&gt;</code></pre></div>
+        <h3>5.6 حذف Cookie</h3>
+        <p>لا يُحذف ملف الارتباط بمجرد إزالة متغير PHP محلي؛ بل تُرسل Cookie جديدة بالاسم والمسار والنطاق نفسيهما مع قيمة فارغة ووقت انتهاء في الماضي، حتى يعرف المتصفح أن عليه حذفها.</p>
+        <div class="code-shell"><div class="code-toolbar"><span>PHP • delete cookie</span><button type="button" class="copy-code">نسخ الكود</button></div><pre><code>&lt;?php
+setcookie("username", "", time() - 3600, "/", "", false, true);
+setcookie("language", "", time() - 3600, "/", "", false, true);
+?&gt;</code></pre></div>
+        <div class="info-box security-box"><h4>إعدادات أمنية ينبغي فهمها</h4><p><code>Secure</code> يقيّد الإرسال باتصال HTTPS، و<code>HttpOnly</code> يقلل إمكانية سرقة قيمة Cookie عبر JavaScript عند حدوث XSS، لكنه لا يمنع كل صور الهجوم. وفي التطبيقات الحديثة ينبغي أيضاً ضبط <code>SameSite</code> بما يلائم تدفق تسجيل الدخول والطلبات عبر المواقع، مع استخدام حماية CSRF مناسبة.</p></div>
+      </section>
+
+      <section id="sessions">
+        <span class="section-tag">الفصل التاسع • إدارة الجلسات</span>
+        <h2>🗂️ 6. العمل مع الجلسات (Sessions)</h2>
+        <h3>6.1 مفهوم Session</h3>
+        <p>الجلسة (Session) آلية لحفظ حالة المستخدم بين طلبات متعددة. وفق شرح المحاضرة، تُخزّن متغيرات الجلسة وقيمها على الخادم (Web Server) في مساحة تخزين مؤقتة بدلاً من وضع البيانات نفسها داخل ملف على جهاز العميل؛ لذلك تكون مناسبة لحفظ حالة تسجيل الدخول والبيانات المرتبطة به. وتشير المادة إلى أن الجلسة تنتهي عند إغلاق المتصفح؛ أما عملياً فإن استمرارها أو انتهاؤها يتأثر بإعدادات Cookie الخاصة بمعرّف الجلسة وسياسة انتهاء الجلسة على الخادم.</p>
+        <div class="info-box"><h4>تمييز تقني مهم</h4><p>بيانات Session تكون عادة على الخادم، لكن المتصفح يحمل غالباً معرّف الجلسة (Session ID) في Cookie حتى يستطيع الخادم ربط الطلب الجديد بالجلسة الصحيحة. لذلك لا يعني استخدام Session أن المتصفح لا يحمل أي Cookie.</p></div>
+        <h3>6.2 بدء الجلسة (session_start)</h3>
+        <p>يجب استدعاء <code>session_start()</code> في كل صفحة تريد قراءة متغيرات الجلسة أو تعديلها، مرة واحدة في الصفحة، وقبل إرسال أي مخرجات أو وسوم HTML.</p>
+        <div class="code-shell"><div class="code-toolbar"><span>PHP • start session</span><button type="button" class="copy-code">نسخ الكود</button></div><pre><code>&lt;?php
+session_start();
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+  &lt;body&gt;
+    &lt;p&gt;الجلسة أصبحت متاحة لهذه الصفحة.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+        <h3>6.3 إنشاء متغيرات الجلسة (Session Variables)</h3>
+        <p>المصفوفة <code>$_SESSION</code> مصفوفة ترابطية (Associative Array). يمكن تخزين اسم المستخدم أو معرّف حسابه بعد التحقق من بيانات الدخول، ثم استعمال القيمة في الصفحات التي تبدأ الجلسة.</p>
+        <div class="code-shell"><div class="code-toolbar"><span>PHP • session variable</span><button type="button" class="copy-code">نسخ الكود</button></div><pre><code>&lt;?php
+session_start();
+$_SESSION['name'] = $_POST['name'];
+echo 'مرحباً ' . htmlspecialchars($_SESSION['name'], ENT_QUOTES, 'UTF-8');
+?&gt;</code></pre></div>
+        <div class="info-box warning-box"><h4>لا تنشئ جلسة موثوقة قبل التحقق من تسجيل الدخول</h4><p>السطر أعلاه يشرح تخزين قيمة نموذج فقط. في تطبيق فعلي، لا تضع اسم المستخدم أو صلاحياته في الجلسة اعتماداً على POST مباشرة؛ يجب أولاً التحقق من بيانات الاعتماد لدى الخادم، ثم تخزين هوية المستخدم الموثقة، ومن الأفضل تجديد معرّف الجلسة بعد تسجيل الدخول.</p></div>
+        <h3>6.4 حذف متغير واحد مقابل تدمير الجلسة</h3>
+        <div class="comparison-grid">
+          <div class="comparison-panel"><h4><span class="term-en">unset()</span> • حذف متغير</h4><p>يحذف عنصراً محدداً من مصفوفة الجلسة، مثل الاسم، مع بقاء بقية متغيرات الجلسة الأخرى.</p><div class="code-shell"><div class="code-toolbar"><span>PHP</span><button type="button" class="copy-code">نسخ الكود</button></div><pre><code>unset($_SESSION['name']);</code></pre></div></div>
+          <div class="comparison-panel"><h4><span class="term-en">session_destroy()</span> • تدمير الجلسة</h4><p>ينهي بيانات الجلسة الحالية على الخادم، ولا يقتصر على مفتاح واحد. عند تسجيل الخروج الكامل، عالج أيضاً مصفوفة الجلسة وCookie معرّف الجلسة.</p><div class="code-shell"><div class="code-toolbar"><span>PHP</span><button type="button" class="copy-code">نسخ الكود</button></div><pre><code>$_SESSION = [];
+session_destroy();</code></pre></div></div>
+        </div>
+        <h3>6.5 انتهاء الجلسة بعد فترة خمول (Session Timeout)</h3>
+        <p>قد يترك المستخدم صفحة حسابه مفتوحة في جهاز عام أو مقهى إنترنت. لذلك تستخدم الأنظمة مهلة خمول (Inactive Timeout): إذا لم يحدث نشاط خلال الفترة المحددة، تنتهي الجلسة ويُطلب من المستخدم تسجيل الدخول مجدداً.</p>
+        <div class="code-shell"><div class="code-toolbar"><span>PHP • idle timeout example</span><button type="button" class="copy-code">نسخ الكود</button></div><pre><code>&lt;?php
+session_start();
+
+$inactive = 300; // 300 ثانية = 5 دقائق
+
+if (isset($_SESSION['timeout'])) {
+    $sessionTTL = time() - $_SESSION['timeout'];
+
+    if ($sessionTTL &gt; $inactive) {
+        $_SESSION = [];
+        session_destroy();
+        header('Location: login.php?expired=1');
+        exit;
+    }
+}
+
+$_SESSION['timeout'] = time();
+?&gt;</code></pre></div>
+        <p class="code-note">المحاضرة تعرض نموذجاً تعليمياً بقيمة <code>$inactive = 5</code> وتستخدم <code>time()</code> لحساب الزمن المنقضي. المثال أعلاه يحوّل المهلة إلى 300 ثانية لتوضيح مهلة خمس دقائق، ويضيف إعادة توجيه وإنهاء تنفيذ الصفحة.</p>
+        <div class="info-box danger-box"><h4>تنبيه: انتهاء المهلة لا يعوض ضوابط الجلسة</h4><p>يجب أن تكون إدارة الجلسات مصحوبة بمعرّفات عشوائية قوية، وCookie آمنة، وتجديد المعرّف بعد تسجيل الدخول أو تغير الصلاحيات، والتحقق من الصلاحيات في كل طلب محمي. مجرد إخفاء رابط الصفحة لا يمنع الوصول المباشر إليها.</p></div>
+      </section>
+
+      <section id="redirect">
+        <span class="section-tag">الفصل التاسع • تدفق الصفحات</span>
+        <h2>↪️ 7. إعادة توجيه المستخدم (Redirecting User)</h2>
+        <p>قد يحتاج التطبيق إلى إرسال المستخدم إلى صفحة أخرى؛ مثال ذلك منع مستخدم غير مسجل من الوصول إلى صفحة خاصة. يوضح الفصل طريقتين: إرسال ترويسة HTTP باستخدام PHP <code>header()</code>، أو إصدار أمر تنقل عبر JavaScript داخل الصفحة.</p>
+        <h3>7.1 إعادة التوجيه باستخدام PHP header()</h3>
+        <p>تُرسل الدالة ترويسة <code>Location</code> إلى المتصفح ليطلب الصفحة المحددة. يجب تنفيذها قبل أي إخراج HTML أو نص؛ ومن الممارسات الجيدة إنهاء تنفيذ الصفحة بـ <code>exit</code> حتى لا يستمر تشغيل المحتوى المحمي بعد إرسال إعادة التوجيه.</p>
+        <div class="code-shell"><div class="code-toolbar"><span>PHP • HTTP redirect</span><button type="button" class="copy-code">نسخ الكود</button></div><pre><code>&lt;?php
+session_start();
+if (!isset($_SESSION['user_id'])) {
+    header('Location: login.php');
+    exit;
+}
+?&gt;</code></pre></div>
+        <h3>7.2 إعادة التوجيه باستخدام JavaScript</h3>
+        <p>يمكن أيضاً إرسال تعليمات إلى المتصفح لتغيير الصفحة الحالية باستخدام <code>window.location</code>. هذه الطريقة تعمل بعد وصول الصفحة إلى المتصفح، ولذلك لا تعادل حماية الخادم ولا ينبغي استخدامها وحدها لمنع الوصول إلى مورد سري.</p>
+        <div class="code-shell"><div class="code-toolbar"><span>PHP + JavaScript • client redirect</span><button type="button" class="copy-code">نسخ الكود</button></div><pre><code>&lt;?php
+if (!isset($_SESSION['user_id'])) {
+    echo '&lt;script&gt;window.location = "login.php";&lt;/script&gt;';
+    exit;
+}
+?&gt;</code></pre></div>
+        <table class="academic-table"><thead><tr><th>وجه المقارنة</th><th><code>header('Location: ...')</code></th><th><code>window.location</code></th></tr></thead><tbody>
+          <tr><td>مكان التنفيذ</td><td>على الخادم قبل إرسال الصفحة.</td><td>في المتصفح بعد استلام HTML/JavaScript.</td></tr>
+          <tr><td>التوقيت</td><td>قبل أي إخراج أو وسوم HTML.</td><td>ضمن كود JavaScript المرسل للمتصفح.</td></tr>
+          <tr><td>الاستخدام الأنسب</td><td>إعادة توجيه تدفق HTTP والتحكم في الوصول على الخادم مع فحص الصلاحية.</td><td>توجيه واجهة المستخدم بعد تحميل الصفحة أو عند تفاعلها.</td></tr>
+          <tr><td>الاعتبار الأمني</td><td>لا بد من إيقاف التنفيذ بعد التوجيه، والتحقق من الصلاحيات قبل إخراج المحتوى.</td><td>ليس حاجزاً أمنياً؛ يستطيع المستخدم تجاوز JavaScript أو الوصول إلى URL مباشرة.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="comparisons">
+        <span class="section-tag">ترسيخ الفهم</span>
+        <h2>⚖️ 8. المقارنات والتنبيهات المهمة</h2>
+        <h3>8.1 Client-side Validation مقابل Server-side Validation</h3>
+        <table class="academic-table"><thead><tr><th>المعيار</th><th>Client-side</th><th>Server-side</th></tr></thead><tbody>
+          <tr><td>أين يعمل؟</td><td>في المتصفح.</td><td>على الخادم.</td></tr><tr><td>الاستجابة</td><td>فورية للمستخدم.</td><td>بعد إرسال الطلب.</td></tr><tr><td>سهولة التجاوز</td><td>يمكن تجاوزها أو تعديلها.</td><td>لا يمكن تجاوز تنفيذها على الخادم عند بناء التطبيق بشكل صحيح.</td></tr><tr><td>الدور</td><td>تحسين تجربة الاستخدام وتقليل الأخطاء.</td><td>فرض قواعد القبول وحماية منطق التطبيق.</td></tr><tr><td>التوصية</td><td>مفيدة كطبقة مساعدة.</td><td>ضرورية في كل مسار يعالج بيانات غير موثوقة.</td></tr>
+        </tbody></table>
+        <h3>8.2 Cookie مقابل Session</h3>
+        <table class="academic-table"><thead><tr><th>المعيار</th><th>Cookie</th><th>Session</th></tr></thead><tbody>
+          <tr><td>مكان تخزين البيانات</td><td>في متصفح المستخدم.</td><td>في الخادم؛ ويحمل العميل غالباً Session ID.</td></tr><tr><td>ما الذي يرسله المتصفح؟</td><td>قيمة Cookie المطابقة للنطاق والمسار.</td><td>معرّف الجلسة غالباً عبر Cookie.</td></tr><tr><td>التحكم</td><td>يمكن للمستخدم حذفها أو تعطيلها من المتصفح.</td><td>يدير الخادم بيانات الجلسة وصلاحيتها.</td></tr><tr><td>حساسية البيانات</td><td>لا تضع فيها كلمات مرور أو أسراراً مباشرة.</td><td>أنسب لحفظ بيانات الجلسة الحساسة نسبياً مع ضوابط سليمة.</td></tr><tr><td>الانتهاء</td><td>حسب وقت الصلاحية وإعدادات المتصفح.</td><td>حسب إعدادات الخادم أو منطق انتهاء الجلسة.</td></tr>
+        </tbody></table>
+        <h3>8.3 أخطاء شائعة في التطبيق والامتحان</h3>
+        <div class="cards-grid">
+          <div class="feature-card" style="border-top-color:#dc5757"><h4>❌ الاكتفاء بفحص JavaScript</h4><p>التصحيح: أعد التحقق في PHP؛ المتصفح ليس حدّاً أمنياً.</p></div>
+          <div class="feature-card" style="border-top-color:#dc5757"><h4>❌ الخلط بين ^ و$</h4><p>التصحيح: ^ بداية النص و$ نهايته؛ واستخدمهما معاً لفحص النص بالكامل.</p></div>
+          <div class="feature-card" style="border-top-color:#dc5757"><h4>❌ نسيان ترتيب setcookie</h4><p>التصحيح: استدعها قبل أي إخراج؛ فهي تعتمد على HTTP headers.</p></div>
+          <div class="feature-card" style="border-top-color:#dc5757"><h4>❌ نسيان session_start</h4><p>التصحيح: ابدأ الجلسة في كل صفحة تحتاج إلى متغيراتها، قبل المخرجات.</p></div>
+          <div class="feature-card" style="border-top-color:#dc5757"><h4>❌ اعتبار unset وsession_destroy متطابقين</h4><p>التصحيح: الأول يحذف متغيراً محدداً؛ الثاني ينهي الجلسة.</p></div>
+          <div class="feature-card" style="border-top-color:#dc5757"><h4>❌ استخدام JavaScript كحماية</h4><p>التصحيح: إعادة التوجيه من جهة العميل لا تمنع الوصول المباشر؛ افحص الصلاحية في الخادم.</p></div>
+        </div>
+      </section>
+
+      <section id="exam-bank">
+        <span class="section-tag">المراجعة الأكاديمية</span>
+        <h2>🎯 9. بنك أسئلة نهاية الفصل مع إجابات نموذجية</h2>
+        <p>الأسئلة التالية تجمع أسئلة نهاية الفصل الثامن والتاسع كما تظهر في ملف المحاضرة، وتضيف إجابات تفسيرية تساعد على المراجعة. انقر على السؤال لإظهار الإجابة.</p>
+        <h3>9.1 أسئلة نهاية الفصل الثامن: Form Validation</h3>
+        <details class="answer"><summary>1. ما أهمية التحقق من البيانات المدخلة في النموذج؟</summary><div class="answer-body">لأن التطبيق لا يضمن صحة البيانات التي يدخلها المستخدم. التحقق يمنع قبول القيم الفارغة أو ذات التنسيق غير المقبول أو المخالفة لقواعد العمل، ويقلل النتائج غير المتوقعة والأخطاء اللاحقة. وهو أيضاً جزء من تقليل سطح الهجوم الناتج عن المدخلات غير الموثوقة.</div></details>
+        <details class="answer"><summary>2. أيهما أفضل: التحقق من جهة العميل أم جهة الخادم؟ ولماذا؟</summary><div class="answer-body">لا يُستغنى عن أي منهما إذا كان الهدف تجربة استخدام جيدة وأماناً فعلياً. تحقق العميل سريع ويعطي ملاحظات فورية، لكنه قابل للتجاوز. تحقق الخادم إلزامي لأنه يفرض القواعد قبل تنفيذ العمليات الحساسة.</div></details>
+        <details class="answer"><summary>3. هل توجد طريقة أخرى غير empty() للتحقق من الحقول الفارغة؟</summary><div class="answer-body">نعم. يمكن استخدام <code>isset()</code> لفحص وجود المفتاح، ثم <code>trim()</code> لإزالة المسافات المحيطة، ومقارنة القيمة مع سلسلة فارغة <code>''</code>. اختيار الطريقة يعتمد على معنى «فارغ» في الحقل. انتبه إلى أن <code>empty()</code> تعتبر القيمة النصية "0" فارغة وفق قواعد PHP.</div></details>
+        <details class="answer"><summary>4. هل يمكن استخدام وسوم HTML للإضرار بتطبيق الويب؟ وكيف نمنع ذلك؟</summary><div class="answer-body">يمكن أن يؤدي إدخال HTML/JavaScript غير موثوق ثم عرضه دون ترميز إلى هجمات مثل XSS. الحل ليس مجرد حذف الوسوم؛ يجب التحقق من المدخلات بحسب الحاجة، وترميز المخرجات عند العرض باستخدام <code>htmlspecialchars()</code> في سياق HTML، واستخدام سياسات مناسبة للمحتوى عند السماح بنص منسق.</div></details>
+        <details class="answer"><summary>5. كيف يمكن التغلب على مشكلة SPAM في النماذج؟</summary><div class="answer-body">باستخدام مزيج من CAPTCHA أو اختبار تحدٍّ مناسب، وتحديد معدل الطلبات (Rate Limiting)، والتحقق من سلوك الإرسال، وحقول خفية مضادة للروبوتات (Honeypot)، والتحقق من CSRF عند الحاجة، ومراجعة الطلبات المشبوهة. ينبغي ألا يعتمد النظام على CAPTCHA وحدها.</div></details>
+        <h3>9.2 أسئلة نهاية الفصل التاسع: Cookies وSessions</h3>
+        <details class="answer"><summary>1. ما الفرق بين Cookie وSession؟</summary><div class="answer-body">Cookie بيانات يخزنها المتصفح ويرسلها مع الطلبات المناسبة. Session بيانات يحتفظ بها الخادم، ويربطها غالباً بمعرّف جلسة يحمله المتصفح. لذلك تكون بيانات Session بعيدة عن التخزين المباشر في ملف العميل، لكنها تحتاج إلى حماية معرّف الجلسة.</div></details>
+        <details class="answer"><summary>2. كيف نجعل Cookie متاحة للمجلد ./foo/ فقط؟</summary><div class="answer-body">نحدد معامل المسار (Path) في <code>setcookie()</code> بالقيمة <code>/foo/</code> بدلاً من <code>/</code>، مع الانتباه إلى مطابقة المسار عند تحديث Cookie أو حذفها.</div></details>
+        <details class="answer"><summary>3. ما الفرق بين unset() وsession_destroy()؟</summary><div class="answer-body"><code>unset($_SESSION['name'])</code> يحذف متغيراً واحداً من مصفوفة الجلسة. أما <code>session_destroy()</code> فينهي بيانات الجلسة الحالية على الخادم. تسجيل الخروج الكامل قد يتطلب أيضاً تفريغ <code>$_SESSION</code> وحذف Cookie الخاصة بمعرّف الجلسة.</div></details>
+        <details class="answer"><summary>4. ما طرق إعادة توجيه المستخدم وما الفرق بينها؟</summary><div class="answer-body">الأولى عبر <code>header('Location: ...')</code> على الخادم قبل أي مخرجات، وهي الأنسب للتحكم في تدفق HTTP. والثانية عبر JavaScript مثل <code>window.location</code> على المتصفح بعد تحميل الصفحة. لا يُعتمد على الطريقة الثانية لحماية صفحة سرية.</div></details>
+      </section>
+
+      <section id="flashcards">
+        <span class="section-tag">المراجعة النشطة</span>
+        <h2>🗃️ 10. بطاقات الاستذكار السريعة (Interactive Flashcards)</h2>
+        <p>انقر على البطاقة لقلبها. جرّب الإجابة من ذاكرتك قبل قراءة الوجه الخلفي.</p>
+        <div class="flashcards-grid">
+          <button type="button" class="flashcard" aria-label="بطاقة Form Validation"><span class="flashcard-inner"><span class="flashcard-front">Form Validation<small>انقر لقلب البطاقة ↺</small></span><span class="flashcard-back">فحص بيانات النموذج وفق قواعد التطبيق قبل قبولها أو معالجتها.</span></span></button>
+          <button type="button" class="flashcard" aria-label="بطاقة Server-side"><span class="flashcard-inner"><span class="flashcard-front">Server-side<small>انقر لقلب البطاقة ↺</small></span><span class="flashcard-back">التحقق على الخادم؛ وهو ضروري حتى لو تحقق المتصفح من البيانات.</span></span></button>
+          <button type="button" class="flashcard" aria-label="بطاقة Regex"><span class="flashcard-inner"><span class="flashcard-front">Regular Expression<small>انقر لقلب البطاقة ↺</small></span><span class="flashcard-back">نمط يحدد مجموعة نصوص أو قيم يمكن مطابقتها داخل سلسلة.</span></span></button>
+          <button type="button" class="flashcard" aria-label="بطاقة preg_match"><span class="flashcard-inner"><span class="flashcard-front">preg_match()<small>انقر لقلب البطاقة ↺</small></span><span class="flashcard-back">تختبر مطابقة نمط مع نص؛ تعيد 1 عند المطابقة و0 عند عدمها.</span></span></button>
+          <button type="button" class="flashcard" aria-label="بطاقة HTTP Stateless"><span class="flashcard-inner"><span class="flashcard-front">HTTP Stateless<small>انقر لقلب البطاقة ↺</small></span><span class="flashcard-back">كل طلب مستقل ولا يحتفظ البروتوكول تلقائياً بسياق الطلب السابق.</span></span></button>
+          <button type="button" class="flashcard" aria-label="بطاقة Cookie"><span class="flashcard-inner"><span class="flashcard-front">Cookie<small>انقر لقلب البطاقة ↺</small></span><span class="flashcard-back">بيانات صغيرة يخزنها المتصفح ويرسلها للموقع وفق النطاق والمسار والصلاحية.</span></span></button>
+          <button type="button" class="flashcard" aria-label="بطاقة setcookie"><span class="flashcard-inner"><span class="flashcard-front">setcookie()<small>انقر لقلب البطاقة ↺</small></span><span class="flashcard-back">ترسل ترويسة لإنشاء Cookie أو تحديثها أو حذفها بتعيين صلاحية سابقة.</span></span></button>
+          <button type="button" class="flashcard" aria-label="بطاقة Session"><span class="flashcard-inner"><span class="flashcard-front">Session<small>انقر لقلب البطاقة ↺</small></span><span class="flashcard-back">حالة يحتفظ بها الخادم ويربطها غالباً بمعرّف جلسة لدى المتصفح.</span></span></button>
+          <button type="button" class="flashcard" aria-label="بطاقة unset"><span class="flashcard-inner"><span class="flashcard-front">unset()<small>انقر لقلب البطاقة ↺</small></span><span class="flashcard-back">تحذف متغيراً أو عنصراً محدداً من مصفوفة الجلسة.</span></span></button>
+          <button type="button" class="flashcard" aria-label="بطاقة session_destroy"><span class="flashcard-inner"><span class="flashcard-front">session_destroy()<small>انقر لقلب البطاقة ↺</small></span><span class="flashcard-back">تنهي بيانات الجلسة الحالية على الخادم.</span></span></button>
+          <button type="button" class="flashcard" aria-label="بطاقة Session Timeout"><span class="flashcard-inner"><span class="flashcard-front">Session Timeout<small>انقر لقلب البطاقة ↺</small></span><span class="flashcard-back">إنهاء الجلسة بعد تجاوز مدة خمول محددة دون نشاط.</span></span></button>
+          <button type="button" class="flashcard" aria-label="بطاقة Redirect"><span class="flashcard-inner"><span class="flashcard-front">Redirect<small>انقر لقلب البطاقة ↺</small></span><span class="flashcard-back">نقل المتصفح إلى عنوان آخر؛ header خادمية وwindow.location جهة العميل.</span></span></button>
+        </div>
+      </section>
+
+      <section id="interactive-quiz">
+        <span class="section-tag">التقييم الذاتي الفوري</span>
+        <h2>🏆 11. الاختبار التقييمي التفاعلي</h2>
+        <p>اختر الإجابة الأدق. يعرض الاختبار تفسير الإجابة بعد كل اختيار ويحسب نتيجتك النهائية.</p>
+        <div class="quiz-container" id="quiz-app" aria-live="polite"></div>
+      </section>
+
+      <section id="summary">
+        <span class="section-tag">خلاصة المحاضرة</span>
+        <h2>✅ 12. الملخص الختامي السريع</h2>
+        <div class="summary-strip">
+          <div class="summary-item"><strong>Form Validation:</strong> لا تقبل المدخلات قبل فحصها؛ تحقق المتصفح يحسن التجربة، والتحقق الخادمي ضروري.</div>
+          <div class="summary-item"><strong>Regular Expressions:</strong> <code>^</code> بداية النص، <code>$</code> نهايته، <code>*</code> صفر أو أكثر، <code>+</code> واحد أو أكثر، <code>?</code> صفر أو واحد.</div>
+          <div class="summary-item"><strong>preg_match():</strong> تختبر النمط مع النص؛ نتيجة المطابقة 1، وعدم المطابقة 0.</div>
+          <div class="summary-item"><strong>HTTP Stateless:</strong> الطلبات مستقلة؛ لذلك نحتاج آليات تحفظ حالة المستخدم بين الطلبات.</div>
+          <div class="summary-item"><strong>Cookies:</strong> بيانات في المتصفح؛ أنشئها بـ <code>setcookie()</code>، اقرأها من <code>$_COOKIE</code>، واحذفها بوقت انتهاء سابق.</div>
+          <div class="summary-item"><strong>Sessions:</strong> بيانات على الخادم؛ ابدأها بـ <code>session_start()</code>، خزّن في <code>$_SESSION</code>، واحذف متغيراً بـ <code>unset()</code> أو أنهِ الجلسة بـ <code>session_destroy()</code>.</div>
+          <div class="summary-item"><strong>Timeout:</strong> راقب وقت آخر نشاط، وأنهِ الجلسة عند تجاوز فترة الخمول.</div>
+          <div class="summary-item"><strong>Redirect:</strong> استخدم <code>header('Location: ...')</code> قبل الإخراج، أو JavaScript للتنقل على المتصفح؛ ولا تعتبر JS حماية وصول.</div>
+        </div>
+        <div class="info-box success-box"><h4>قاعدة المراجعة الذهبية</h4><p style="margin-bottom:0">تحقق من البيانات على الخادم، واحفظ حالة المستخدم بطريقة ملائمة، واحمِ معرف الجلسة وCookies، وتحقق من الصلاحية قبل إخراج أي محتوى محمي.</p></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="../components/footer.js"></script>
+
+  <script>
+    // Header actions: theme, bookmark, share, font, reading and fullscreen.
+    const body = document.body;
+    const themeToggle = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+    function safeStorageGet(key){ try { return localStorage.getItem(key); } catch (error) { return null; } }
+    function safeStorageSet(key, value){ try { localStorage.setItem(key, value); } catch (error) { /* التخزين المحلي قد يكون مقيداً في بعض السياقات */ } }
+    const savedTheme = safeStorageGet('secod-lecture-theme-04');
+    if (savedTheme === 'dark') body.dataset.theme = 'dark';
+    function syncThemeLabel(){
+      const dark = body.dataset.theme === 'dark';
+      themeIcon.textContent = dark ? '☀️' : '🌙';
+      themeText.textContent = dark ? 'الوضع النهاري' : 'الوضع الليلي';
+    }
+    syncThemeLabel();
+    themeToggle.addEventListener('click', () => {
+      body.dataset.theme = body.dataset.theme === 'dark' ? 'light' : 'dark';
+      safeStorageSet('secod-lecture-theme-04', body.dataset.theme);
+      syncThemeLabel();
+    });
+
+    const bookmarkBtn = document.getElementById('secodBookmarkBtn');
+    const bookmarkKey = 'secod-bookmark-web-security-lecture-04';
+    function syncBookmark(){
+      const active = safeStorageGet(bookmarkKey) === '1';
+      bookmarkBtn.classList.toggle('is-active', active);
+      bookmarkBtn.querySelector('span').textContent = active ? 'محفوظ' : 'حفظ';
+      bookmarkBtn.setAttribute('aria-pressed', String(active));
+    }
+    syncBookmark();
+    bookmarkBtn.addEventListener('click', () => {
+      safeStorageSet(bookmarkKey, safeStorageGet(bookmarkKey) === '1' ? '0' : '1');
+      syncBookmark();
+    });
+
+    document.getElementById('secodShareBtn').addEventListener('click', async () => {
+      const shareData = {title: document.title, text: 'المحاضرة الرابعة: أمن وتطوير ويب', url: location.href};
+      try {
+        if (navigator.share) await navigator.share(shareData);
+        else if (navigator.clipboard && location.protocol !== 'file:') { await navigator.clipboard.writeText(location.href); alert('تم نسخ رابط المحاضرة.'); }
+        else { window.prompt('انسخ مسار الصفحة:', location.href); }
+      } catch (error) { /* المستخدم قد يلغي نافذة المشاركة */ }
+    });
+
+    let fontStep = 0;
+    document.getElementById('secodFontBtn').addEventListener('click', () => {
+      fontStep = (fontStep + 1) % 4;
+      const sizes = ['0px', '1px', '2px', '3px'];
+      body.style.setProperty('--reading-scale', sizes[fontStep]);
+    });
+    document.getElementById('secodReadingBtn').addEventListener('click', (event) => {
+      body.classList.toggle('reading-mode');
+      event.currentTarget.classList.toggle('is-active', body.classList.contains('reading-mode'));
+    });
+    document.getElementById('secodFullscreenBtn').addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch (error) { alert('وضع ملء الشاشة غير مدعوم في هذا المتصفح أو السياق.'); }
+    });
+
+    // Expandable key concept.
+    document.querySelectorAll('.secod-key-concept-header').forEach(button => {
+      button.addEventListener('click', () => {
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!expanded));
+        document.getElementById(button.getAttribute('aria-controls')).classList.toggle('open', !expanded);
+      });
+    });
+
+    // Copy buttons for code samples.
+    document.querySelectorAll('.copy-code').forEach(button => {
+      button.addEventListener('click', async () => {
+        const code = button.closest('.code-shell').querySelector('pre code').innerText;
+        try {
+          await navigator.clipboard.writeText(code);
+          const original = button.textContent;
+          button.textContent = 'تم النسخ ✓';
+          setTimeout(() => button.textContent = original, 1400);
+        } catch (error) {
+          const range = document.createRange();
+          range.selectNodeContents(button.closest('.code-shell').querySelector('pre code'));
+          const selection = window.getSelection();
+          selection.removeAllRanges(); selection.addRange(range);
+          button.textContent = 'حدد النص وانسخه';
+        }
+      });
+    });
+
+    // Flashcards are keyboard-accessible buttons.
+    document.querySelectorAll('.flashcard').forEach(card => {
+      card.addEventListener('click', () => card.classList.toggle('flipped'));
+    });
+
+    // Reading progress and active table-of-contents item.
+    const progressFill = document.getElementById('secodReadingProgressFill');
+    const tocLinks = [...document.querySelectorAll('.sidebar a')];
+    const sections = tocLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    function updateReadingProgress(){
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      progressFill.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    }
+    window.addEventListener('scroll', updateReadingProgress, {passive:true});
+    window.addEventListener('resize', updateReadingProgress);
+    updateReadingProgress();
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            tocLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+          }
+        });
+      }, {rootMargin:'-20% 0px -65% 0px', threshold:0});
+      sections.forEach(section => observer.observe(section));
+    }
+
+    // Interactive quiz with immediate feedback and final score.
+    const quizData = [
+      {q:'لماذا لا يكفي التحقق من المدخلات باستخدام JavaScript فقط؟',o:['لأن JavaScript لا تعمل في المتصفح','لأنه يمكن تجاوز تحقق العميل وإرسال طلب مباشر','لأنه لا يمكنه إظهار رسائل خطأ','لأنه يمنع استخدام POST'],a:1,e:'يمكن تعطيل JavaScript أو تجاوز واجهة النموذج، لذلك يجب إعادة التحقق من البيانات على الخادم.'},
+      {q:'ما معنى الرمز ^ في التعبير العادي؟',o:['نهاية النص','بداية النص','أي رقم','تكرار صفر أو أكثر'],a:1,e:'الرمز ^ يثبت المطابقة في بداية النص.'},
+      {q:'ما النتيجة المتوقعة لـ preg_match("/^def/", "abcdef")؟',o:['1','0','true دائماً','خطأ حتمي'],a:1,e:'النص لا يبدأ بـ def، لذلك لا توجد مطابقة عند بداية النص.'},
+      {q:'أي نمط يطابق رقماً من 10 إلى 12 رقماً؟',o:['[0-9]+','^[0-9]{10,12}$','^[A-Z]{10,12}$','[0-9]{1,2}'],a:1,e:'{10,12} تحدد عدد التكرارات بين عشرة واثني عشر، مع ^ و$ لفحص القيمة كاملة.'},
+      {q:'ماذا تعني HTTP Stateless؟',o:['أن HTTP مشفر دائماً','أن الخادم لا يقبل POST','أن كل طلب مستقل ولا يتذكر تلقائياً الطلب السابق','أن ملفات Cookie ممنوعة'],a:2,e:'HTTP لا يربط الطلب الحالي بسياق سابق تلقائياً؛ تحتاج التطبيقات إلى Cookies أو Sessions أو آلية حالة أخرى.'},
+      {q:'أين تُخزن بيانات Cookie عادةً؟',o:['في متصفح المستخدم','في مصفوفة PHP فقط','في قاعدة البيانات دائماً','في ملف نظام التشغيل الخاص بالخادم فقط'],a:0,e:'Cookie بيانات يحتفظ بها المتصفح ويرسلها مع الطلبات التي تطابق نطاقها ومسارها.'},
+      {q:'متى يجب استدعاء setcookie()؟',o:['بعد إغلاق body','بعد طباعة أي شيء','قبل إرسال أي HTTP output','داخل JavaScript فقط'],a:2,e:'الدالة ترسل HTTP headers، ولذلك يجب تنفيذها قبل إخراج أي بيانات.'},
+      {q:'ما المصفوفة التي تُستخدم لقراءة Cookies في PHP؟',o:['$_POST','$_COOKIE','$_SESSION','$_SERVER'],a:1,e:'تُقرأ قيم ملفات الارتباط التي أرسلها المتصفح عبر المصفوفة $_COOKIE.'},
+      {q:'ما فائدة المعامل HttpOnly في Cookie؟',o:['يجعلها دائمة','يمنع JavaScript من قراءتها عبر واجهة المتصفح','يمنع إرسالها عبر HTTPS','يشفر قيمتها تلقائياً'],a:1,e:'HttpOnly يحد من وصول JavaScript إلى Cookie، لكنه لا يشفرها ولا يمنع كل الهجمات.'},
+      {q:'أين تُخزن بيانات Session بحسب المفهوم الأساسي؟',o:['داخل HTML','على جهاز العميل كنص مكشوف','على الخادم','داخل URL دائماً'],a:2,e:'بيانات الجلسة محفوظة على الخادم، ويحمل المتصفح عادةً Session ID لربط الطلب بالجلسة.'},
+      {q:'ما وظيفة session_start()؟',o:['إنشاء اتصال قاعدة بيانات','بدء أو استئناف الجلسة وإتاحتها للصفحة','حذف جميع Cookies','إعادة توجيه المستخدم'],a:1,e:'يجب استدعاؤها قبل المخرجات في الصفحة التي تريد استخدام متغيرات الجلسة.'},
+      {q:'ما الفرق بين unset($_SESSION["name"]) وsession_destroy()؟',o:['لا فرق بينهما','unset يحذف متغيراً محدداً، وsession_destroy ينهي الجلسة','الأول ينهي الخادم','الثاني يحذف متغيراً واحداً فقط'],a:1,e:'unset يستهدف عنصراً محدداً من المصفوفة، بينما session_destroy ينهي بيانات الجلسة.'},
+      {q:'ما المقصود بـ Session Timeout؟',o:['انتهاء صلاحية ملف CSS','إنهاء الجلسة بعد فترة خمول محددة','زيادة صلاحية Cookie','إعادة تشغيل خادم الويب'],a:1,e:'تُقارن مدة عدم النشاط بالحد المحدد، ثم تُنهى الجلسة عند تجاوزه.'},
+      {q:'أي خيار مناسب لإعادة توجيه خادمية قبل عرض الصفحة؟',o:['window.location','header("Location: login.php")','alert()','document.write()'],a:1,e:'header يرسل ترويسة Location من الخادم ويجب أن يسبق أي مخرجات.'},
+      {q:'هل إعادة التوجيه بواسطة JavaScript وحدها تحمي صفحة سرية؟',o:['نعم، دائماً','نعم إذا كان الرابط مخفياً','لا؛ يجب فحص الصلاحيات على الخادم قبل إرسال المحتوى','نعم عند استخدام CSS'],a:2,e:'العميل يستطيع تجاوز JavaScript والوصول إلى URL مباشرة؛ قرار الصلاحية يجب أن يكون خادمياً.'}
+    ];
+    const quizApp = document.getElementById('quiz-app');
+    let quizIndex = 0, quizScore = 0, quizAnswered = false, quizFinished = false;
+    function renderQuiz(){
+      if (quizFinished) {
+        const percent = Math.round((quizScore / quizData.length) * 100);
+        quizApp.innerHTML = `<div class="quiz-result"><strong>${quizScore} / ${quizData.length}</strong><h3>نتيجتك النهائية: ${percent}%</h3><p>${percent >= 80 ? 'مستوى جيد في استيعاب المحاور الأساسية.' : percent >= 60 ? 'استيعاب مقبول؛ راجع الأسئلة التي واجهت صعوبة فيها.' : 'أعد قراءة المحاور ثم حاول مرة أخرى.'}</p><button class="action-btn" id="quizRestart">إعادة الاختبار</button></div>`;
+        document.getElementById('quizRestart').addEventListener('click', () => {quizIndex=0;quizScore=0;quizAnswered=false;quizFinished=false;renderQuiz();});
+        return;
+      }
+      const item = quizData[quizIndex];
+      quizApp.innerHTML = `<div class="quiz-top"><span>السؤال ${quizIndex+1} من ${quizData.length}</span><span>النتيجة الحالية: ${quizScore}</span></div><div class="quiz-progress"><span style="width:${(quizIndex/quizData.length)*100}%"></span></div><p class="quiz-question">${item.q}</p><div class="quiz-options">${item.o.map((option,i)=>`<button type="button" class="quiz-option" data-index="${i}">${String.fromCharCode(65+i)}. ${option}</button>`).join('')}</div><div class="quiz-feedback" id="quizFeedback"></div><div class="quiz-controls"><button type="button" class="action-btn secondary" id="quizRestartSmall">إعادة من البداية</button><button type="button" class="action-btn" id="quizNext" disabled>${quizIndex === quizData.length-1 ? 'عرض النتيجة' : 'السؤال التالي'}</button></div>`;
+      quizApp.querySelectorAll('.quiz-option').forEach(button => button.addEventListener('click', () => {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        const selected = Number(button.dataset.index);
+        const buttons = [...quizApp.querySelectorAll('.quiz-option')];
+        buttons.forEach((option,index)=>{option.disabled=true;if(index===item.a)option.classList.add('correct');else if(index===selected)option.classList.add('wrong');});
+        const correct = selected === item.a;
+        if(correct) quizScore++;
+        const feedback = document.getElementById('quizFeedback');
+        feedback.classList.add('show');
+        feedback.style.background = correct ? 'var(--soft-green)' : 'var(--soft-red)';
+        feedback.innerHTML = `<strong>${correct ? 'إجابة صحيحة ✓' : 'إجابة غير صحيحة ✕'}</strong><br>${item.e}`;
+        document.getElementById('quizNext').disabled = false;
+      }));
+      document.getElementById('quizNext').addEventListener('click', () => {
+        if(!quizAnswered) return;
+        if(quizIndex === quizData.length-1) quizFinished=true;
+        else quizIndex++;
+        quizAnswered=false;
+        renderQuiz();
+      });
+      document.getElementById('quizRestartSmall').addEventListener('click', () => {quizIndex=0;quizScore=0;quizAnswered=false;quizFinished=false;renderQuiz();});
+    }
+    renderQuiz();
+  </script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أمن وتطوير الويب | SECOD — Cybersecurity & IT Learning Platform</title>
+    <!-- Favicon Suite -->
+    <link rel="icon" type="image/x-icon" href="../assets/brand/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/brand/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/favicon/apple-touch-icon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body data-course="web-security-and-development" data-course-id="websec">
+
+    <!-- ==============================================================================
+         شريط التنقل العلوي الموحد (Sticky Navigation Bar)
+         ============================================================================== -->
+    <nav class="site-navbar" id="mainNavbar">
+        <div class="site-navbar-inner">
+
+            <!-- الهوية والشعار الرسمي -->
+            <a href="../index.html" class="brand-link" title="SECOD — Cybersecurity & IT Learning Platform">
+                <img src="../assets/brand/logo/secod-logo-dark.png" alt="SECOD Logo" class="brand-logo-img">
+                <div class="brand-text-col">
+                    <div style="display:flex; align-items:center; gap:0.4rem;">
+                        <span class="brand-name">SECOD</span>
+                        <span class="brand-tagline-badge">EDU</span>
+                    </div>
+                    <span class="brand-sub">Cybersecurity & IT Platform</span>
+                </div>
+            </a>
+
+            <!-- روابط التنقل الرئيسية (سطح المكتب) -->
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">🏠 الرئيسية</a></li>
+                <li><a href="../courses.html" class="nav-link active">📚 المقررات الدراسية</a></li>
+                <li><a href="../about.html" class="nav-link">🌐 عن المنصة</a></li>
+                <li><a href="../index.html#departments" class="nav-link">🏛️ المسارات</a></li>
+                <li><a href="../index.html#founder" class="nav-link">👨‍💻 المؤسس</a></li>
+                <li><a href="../index.html#independence" class="nav-link">🛡️ الاستقلالية</a></li>
+            </ul>
+
+            <!-- إجراءات شريط التنقل -->
+            <div class="nav-actions">
+                <!-- شارة المؤسس والمطور -->
+                <div class="nav-user-badge" title="Bashar Zblh — Founder & Developer of SECOD">
+                    <div class="user-avatar-circle">ب</div>
+                    <span>Bashar Zblh</span>
+                </div>
+
+                <!-- زر الوضع الليلي / النهاري -->
+                <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="تبديل المظهر">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeText">الوضع الليلي</span>
+                </button>
+
+                <!-- زر القائمة للأجهزة الذكية (Mobile Hamburger) -->
+                <button class="mobile-toggle-btn" id="mobileMenuBtn" aria-label="فتح القائمة الرئيسية" aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- القائمة الجانبية للأجهزة الذكية (Mobile Off-canvas Drawer) -->
+    <div class="mobile-drawer-overlay" id="mobileDrawerOverlay"></div>
+    <aside class="mobile-drawer" id="mobileDrawer" aria-label="قائمة التنقل للهواتف">
+        <div class="mobile-drawer-header">
+            <div class="brand-link">
+                <img src="../assets/brand/logo/secod-logo-dark.png" alt="SECOD Logo" style="width:34px; height:34px; border-radius:6px; background:#001C32;">
+                <span style="font-weight:800; font-size:1.05rem; color:var(--primary);">SECOD</span>
+            </div>
+            <button class="mobile-drawer-close" id="mobileDrawerClose" aria-label="إغلاق القائمة">✕</button>
+        </div>
+
+        <ul class="mobile-nav-links">
+            <li><a href="../index.html"><span>🏠</span> الرئيسية</a></li>
+            <li><a href="../courses.html" class="active"><span>📚</span> دليل المقررات الدراسية</a></li>
+            <li><a href="../about.html"><span>🌐</span> عن المنصة</a></li>
+            <li><a href="../index.html#departments"><span>🏛️</span> المسارات والتخصصات</a></li>
+            <li><a href="../index.html#founder"><span>👨‍💻</span> المؤسس والمطور</a></li>
+        </ul>
+
+        <div style="margin-top:auto; padding-top:var(--space-4); border-top:1px solid var(--border-color); display:flex; flex-direction:column; gap:var(--space-3);">
+            <div class="nav-user-badge" style="justify-content:center;">
+                <div class="user-avatar-circle">ب</div>
+                <span>Bashar Zblh — Founder & Developer</span>
+            </div>
+            <p style="font-size:0.75rem; color:var(--text-muted); text-align:center; margin:0;">
+                SECOD • Understand. Learn. Apply.
+            </p>
+        </div>
+    </aside>
+
+    <!-- ==============================================================================
+         القسم الرئيسي لمعلومات المقرر (Course Hero Header)
+         ============================================================================== -->
+    <header class="course-hero-header">
+        <div class="course-hero-inner">
+
+            <!-- مسار التنقل (Breadcrumbs) -->
+            <nav class="breadcrumbs-trail" aria-label="مسار التصفح">
+                <a href="../index.html">🏠 المنصة الرئيسية</a>
+                <span class="breadcrumbs-sep">/</span>
+                <a href="../courses.html">📚 دليل المقررات</a>
+                <span class="breadcrumbs-sep">/</span>
+                <span class="breadcrumbs-current">أمن وتطوير الويب</span>
+            </nav>
+
+            <!-- شارة المنصة -->
+            <div class="course-hero-badge">
+                <span>🌐</span>
+                <span>SECOD — Cybersecurity & IT Learning Platform</span>
+            </div>
+
+            <!-- عناوين المقرر -->
+            <h1 class="course-hero-title">أمن وتطوير الويب</h1>
+            <h2 class="course-hero-subtitle">Web Security and Development</h2>
+
+            <!-- وسوم بيانات المقرر -->
+            <div class="course-hero-meta-row">
+                <div class="course-meta-pill">
+                    <span>👩‍🏫</span>
+                    <span>مدرس المقرر: <strong>أ. سبأ زمام</strong></span>
+                </div>
+                <div class="course-meta-pill">
+                    <span>🤝</span>
+                    <span>مقرر مشترك: <strong>الأمن السيبراني وتكنولوجيا المعلومات</strong></span>
+                </div>
+                <div class="course-meta-pill">
+                    <span>📚</span>
+                    <span>عدد المحاضرات: <strong>4 محاضرات متاحة</strong></span>
+                </div>
+                <div class="course-meta-pill">
+                    <span>⚡</span>
+                    <span>النمط التعليمي: <strong>شروحات تطبيقية + اختبارات تفاعلية</strong></span>
+                </div>
+            </div>
+
+            <!-- أزرار الإجراء السريع والتنقل بين المحاضرات -->
+            <div class="course-hero-actions">
+                <a href="Lecture-01.html" class="btn btn-primary" style="background:#ffffff; color:var(--course-theme-deep, #075985); font-weight:800;">
+                    <span>ابدأ دراسة المحاضرة 1</span>
+                    <span>⬅️</span>
+                </a>
+                <a href="../courses.html" class="btn btn-outline" style="border-color:rgba(255,255,255,0.4); color:#ffffff;">
+                    <span>📚 كل المقررات</span>
+                </a>
+                <div class="quick-jump-pills">
+                    <span style="font-size:var(--text-xs); color:rgba(255,255,255,0.8); font-weight:700; margin-left:var(--space-1);">الوصول السريع:</span>
+                    <a href="Lecture-01.html" class="quick-jump-pill">المحاضرة 01</a>
+                    <a href="Lecture-02.html" class="quick-jump-pill">المحاضرة 02</a>
+                    <a href="Lecture-03.html" class="quick-jump-pill">المحاضرة 03</a>
+                    <a href="Lecture-04.html" class="quick-jump-pill">المحاضرة 04</a>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ==============================================================================
+         محتوى بوابة المقرر الرئيسي
+         ============================================================================== -->
+    <main class="course-portal-container">
+
+        <!-- إحصائيات المقرر -->
+        <section class="stats-summary-grid" aria-label="إحصائيات المقرر">
+            <div class="stat-card-modern">
+                <div class="stat-icon-wrapper" style="background:rgba(2, 132, 199, 0.1); color:var(--secondary);">
+                    <span>📚</span>
+                </div>
+                <div class="stat-details">
+                    <h4>4 محاضرات</h4>
+                    <p>منشورة ومتاحة للدراسة التفاعلية</p>
+                </div>
+            </div>
+
+            <div class="stat-card-modern">
+                <div class="stat-icon-wrapper" style="background:rgba(59, 130, 246, 0.1); color:#3b82f6;">
+                    <span>🐘</span>
+                </div>
+                <div class="stat-details">
+                    <h4>PHP & Flow Control</h4>
+                    <p>أساسيات اللغة والتحكم في سير البرنامج</p>
+                </div>
+            </div>
+
+            <div class="stat-card-modern">
+                <div class="stat-icon-wrapper" style="background:rgba(245, 158, 11, 0.1); color:#f59e0b;">
+                    <span>🛡️</span>
+                </div>
+                <div class="stat-details">
+                    <h4>Forms & Validation</h4>
+                    <p>معالجة النماذج والتعبيرات العادية</p>
+                </div>
+            </div>
+
+            <div class="stat-card-modern">
+                <div class="stat-icon-wrapper" style="background:rgba(16, 185, 129, 0.1); color:#10b981;">
+                    <span>🔐</span>
+                </div>
+                <div class="stat-details">
+                    <h4>Cookies & Sessions</h4>
+                    <p>إدارة حالة المستخدم وأمن الجلسات</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- بطاقة معلومات المقرر المشترك -->
+        <div class="notice-banner-modern">
+            <div class="notice-icon">🤝</div>
+            <div>
+                <strong>مقرر مشترك بين قسمي الأمن السيبراني وتكنولوجيا المعلومات:</strong>
+                <p>يُدرَّس هذا المقرر لطلبة قسمي <strong>الأمن السيبراني (Cybersecurity)</strong> و<strong>تكنولوجيا المعلومات (Information Technology)</strong> بإشراف <strong>أ. سبأ زمام</strong>، ويركّز على بناء تطبيقات الويب بلغة PHP مع ترسيخ ممارسات التحقق من المدخلات وإدارة الحالة بأمان.</p>
+            </div>
+        </div>
+
+        <!-- أهداف ومفردات المقرر -->
+        <section class="overview-grid" aria-label="نظرة عامة على المقرر">
+            <div class="overview-box">
+                <h3><span>🎯</span> أهداف المقرر ومخرجات التعلم</h3>
+                <ul class="objectives-list">
+                    <li>فهم آلية تنفيذ لغة PHP على الخادم وتجهيز بيئة العمل وبناء الشفرة ودمجها مع HTML.</li>
+                    <li>إتقان تراكيب التحكم في سير البرنامج (الشروط والحلقات التكرارية) وتنظيم البيانات في المصفوفات والدوال.</li>
+                    <li>استقبال بيانات نماذج HTML عبر <span dir="ltr">GET</span> و<span dir="ltr">POST</span> ومعالجتها بأمان.</li>
+                    <li>تطبيق آليات التحقق من المدخلات (<span dir="ltr">Form Validation</span>) والتعبيرات العادية (<span dir="ltr">Regex</span>).</li>
+                    <li>فهم إدارة حالة المستخدم عبر <span dir="ltr">Cookies</span> و<span dir="ltr">Sessions</span> وآليات إعادة التوجيه الآمن.</li>
+                </ul>
+            </div>
+
+            <div class="overview-box">
+                <h3><span>📑</span> المحاور والمفردات الدراسية المعتمدة</h3>
+                <div class="syllabus-tags">
+                    <span class="s-tag done">✓ مدخل PHP والمتغيرات والثوابت والمعاملات</span>
+                    <span class="s-tag done">✓ التحكم في سير البرنامج (if, switch, loops)</span>
+                    <span class="s-tag done">✓ المصفوفات والدوال والتعامل مع نماذج HTML</span>
+                    <span class="s-tag done">✓ التحقق من النماذج والتعبيرات العادية Regex</span>
+                    <span class="s-tag done">✓ إدارة الحالة: Cookies & Sessions وإعادة التوجيه</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================================
+             قسم محاضرات المقرر الأساسية
+             ============================================================================== -->
+        <section class="course-lectures-section" aria-label="محاضرات المقرر">
+
+            <div class="section-header">
+                <h2>
+                    <span>📚 محاضرات المقرر</span>
+                    <span class="lecture-count-badge" id="lectureCountLabel">(4 محاضرات متوفرة)</span>
+                </h2>
+            </div>
+
+            <!-- شريط أدوات البحث وتصفية المحاضرات -->
+            <div class="lecture-toolbar">
+                <div class="lecture-search-wrapper">
+                    <input type="text" id="lectureSearch" class="lecture-search-input" placeholder="ابحث في عناوين وموضوعات المحاضرات..." aria-label="بحث في محاضرات المقرر">
+                    <span class="lecture-search-icon">🔍</span>
+                </div>
+
+                <div class="lecture-filters">
+                    <button class="lecture-filter-btn active" onclick="filterLectures('all', this)">جميع المحاضرات (4)</button>
+                    <button class="lecture-filter-btn" onclick="filterLectures('available', this)">متاحة للدراسة (4)</button>
+                </div>
+            </div>
+
+            <!-- قائمة بطاقات المحاضرات -->
+            <div class="lectures-list" id="lecturesList">
+
+                <!-- المحاضرة الأولى -->
+                <a href="Lecture-01.html" class="lecture-card available" data-status="available">
+                    <div class="lecture-info">
+                        <div class="lecture-number">01</div>
+                        <div class="lecture-details">
+                            <h3>المحاضرة الأولى: مدخل إلى PHP وأساسياتها</h3>
+                            <p>فهم آلية تنفيذ لغة PHP على الخادم وتجهيز بيئة العمل، وبناء الشفرة ودمجها مع HTML، والتعامل مع المتغيرات والثوابت وأنواع البيانات والمعاملات، مع اختبار تفاعلي.</p>
+                            <div class="lecture-topics">
+                                <span class="lecture-feature-pill">🐘 PHP Syntax</span>
+                                <span class="lecture-feature-pill">📦 المتغيرات والثوابت</span>
+                                <span class="lecture-feature-pill">📝 اختبار تفاعلي</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lecture-action">
+                        <span class="status-badge status-available">🟢 متاحة الآن للدراسة</span>
+                        <span class="lecture-enter-btn">ابدأ دراسة المحاضرة ⬅️</span>
+                    </div>
+                </a>
+
+                <!-- المحاضرة الثانية -->
+                <a href="Lecture-02.html" class="lecture-card available" data-status="available">
+                    <div class="lecture-info">
+                        <div class="lecture-number">02</div>
+                        <div class="lecture-details">
+                            <h3>المحاضرة الثانية: التحكم في سير البرنامج</h3>
+                            <p>توجيه تنفيذ البرنامج وفق الشروط (<span dir="ltr">if / switch</span>)، وتكرار الأوامر بصورة مضبوطة عبر حلقات التكرار والتحكم في مسارها (<span dir="ltr">break / continue</span>)، مع تطبيق عملي لإنشاء جدول الضرب.</p>
+                            <div class="lecture-topics">
+                                <span class="lecture-feature-pill">🔀 الجمل الشرطية</span>
+                                <span class="lecture-feature-pill">🔁 حلقات التكرار</span>
+                                <span class="lecture-feature-pill">📝 تطبيقات واختبار</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lecture-action">
+                        <span class="status-badge status-available">🟢 متاحة الآن للدراسة</span>
+                        <span class="lecture-enter-btn">ابدأ دراسة المحاضرة ⬅️</span>
+                    </div>
+                </a>
+
+                <!-- المحاضرة الثالثة -->
+                <a href="Lecture-03.html" class="lecture-card available" data-status="available">
+                    <div class="lecture-info">
+                        <div class="lecture-number">03</div>
+                        <div class="lecture-details">
+                            <h3>المحاضرة الثالثة: المصفوفات والدوال والتعامل مع النماذج في PHP</h3>
+                            <p>تنظيم البيانات داخل المصفوفات، وبناء دوال قابلة لإعادة الاستخدام، واستقبال مدخلات المستخدم ومعالجتها عبر نماذج HTML والروابط التفاعلية، مع تنبيهات أمنية مرتبطة بأمثلة المحاضرة.</p>
+                            <div class="lecture-topics">
+                                <span class="lecture-feature-pill">🗂️ Arrays & Functions</span>
+                                <span class="lecture-feature-pill">📨 HTML Forms</span>
+                                <span class="lecture-feature-pill">🛡️ تنبيهات أمنية</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lecture-action">
+                        <span class="status-badge status-available">🟢 متاحة الآن للدراسة</span>
+                        <span class="lecture-enter-btn">ابدأ دراسة المحاضرة ⬅️</span>
+                    </div>
+                </a>
+
+                <!-- المحاضرة الرابعة -->
+                <a href="Lecture-04.html" class="lecture-card available" data-status="available">
+                    <div class="lecture-info">
+                        <div class="lecture-number">04</div>
+                        <div class="lecture-details">
+                            <h3>المحاضرة الرابعة: التحقق من بيانات النماذج وإدارة حالة المستخدم</h3>
+                            <p>آليات التحقق من مدخلات نماذج HTML باستخدام PHP والتعبيرات العادية (<span dir="ltr">Regular Expressions</span>)، والمحافظة على حالة المستخدم عبر <span dir="ltr">Cookies</span> و<span dir="ltr">Sessions</span>، وإعادة التوجيه بين صفحات التطبيق.</p>
+                            <div class="lecture-topics">
+                                <span class="lecture-feature-pill">✅ Form Validation & Regex</span>
+                                <span class="lecture-feature-pill">🍪 Cookies & Sessions</span>
+                                <span class="lecture-feature-pill">↪️ Redirects</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lecture-action">
+                        <span class="status-badge status-available">🟢 متاحة الآن للدراسة</span>
+                        <span class="lecture-enter-btn">ابدأ دراسة المحاضرة ⬅️</span>
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- رسالة عند عدم وجود نتائج للبحث -->
+            <div id="noLecturesMsg" class="empty-state" style="display:none; text-align:center; padding:var(--space-8); background:var(--surface); border:1px solid var(--border-color); border-radius:var(--radius-xl); margin-top:var(--space-4);">
+                <div style="font-size:2.5rem; margin-bottom:var(--space-2);">🔍</div>
+                <h4 style="color:var(--primary); margin-bottom:var(--space-2);">لم يتم العثور على محاضرات مطابقة</h4>
+                <p style="color:var(--text-muted); font-size:var(--text-sm); margin-bottom:var(--space-4);">يرجى تجربة كلمات بحث أخرى أو الضغط على زر استعراض جميع المحاضرات.</p>
+                <button onclick="document.getElementById('lectureSearch').value=''; filterLectures('all');" class="btn btn-primary" style="font-size:var(--text-xs);">عرض كل المحاضرات</button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- التذييل الموحد المركزي -->
+    <div id="site-footer"></div>
+
+    <!-- البرمجيات المشتركة -->
+    <script src="../assets/js/main.js"></script>
+    <script src="../components/header.js"></script>
+    <script src="../components/footer.js"></script>
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/course-portal.js"></script>
+</body>
+</html>

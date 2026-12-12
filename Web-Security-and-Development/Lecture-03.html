@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="المحاضرة الثالثة في مقرر أمن وتطوير ويب: المصفوفات والدوال والتعامل مع نماذج HTML في PHP.">
+<title>المحاضرة الثالثة: المصفوفات والدوال والتعامل مع النماذج | أمن وتطوير الويب | SECOD</title>
+<!-- Favicon Suite -->
+<link rel="icon" type="image/x-icon" href="../assets/brand/favicon/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/brand/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/favicon/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#001C32;--bg-soft:#08243A;--surface:#09263D;--surface-2:#102E46;--surface-3:#153951;
+  --primary:#00F6E4;--secondary:#2563EB;--accent:#38BDF8;--success:#22C55E;--warning:#F59E0B;--danger:#F87171;
+  --text:#EAF4F8;--muted:#A9C0CD;--muted-2:#7E9BAA;--border:rgba(0,246,228,.17);--border-strong:rgba(0,246,228,.35);
+  --shadow:0 24px 70px rgba(0,0,0,.25);--radius:18px;--reading-scale:1;
+  --code-bg:#071522;--code-text:#E5F4F5;--table-head:#153950;--focus:rgba(0,246,228,.24)
+}
+html[data-theme="light"]{
+  color-scheme:light;--bg:#EEF4F7;--bg-soft:#F7FAFC;--surface:#FFFFFF;--surface-2:#F1F7FA;--surface-3:#E6F1F5;
+  --primary:#007F83;--secondary:#1D4ED8;--accent:#0369A1;--success:#15803D;--warning:#B45309;--danger:#B91C1C;
+  --text:#102A3A;--muted:#496575;--muted-2:#69818F;--border:rgba(0,95,105,.16);--border-strong:rgba(0,95,105,.34);
+  --shadow:0 20px 55px rgba(20,50,70,.10);--code-bg:#0D1C29;--code-text:#E5F4F5;--table-head:#E4F1F5;--focus:rgba(0,127,131,.16)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:radial-gradient(circle at 12% 5%,rgba(37,99,235,.13),transparent 26rem),radial-gradient(circle at 90% 25%,rgba(0,246,228,.08),transparent 30rem),var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic","Cairo",sans-serif;line-height:1.9;font-size:16px;transition:background .25s,color .25s}
+a{color:var(--primary);text-decoration:none}
+a:hover{color:var(--accent)}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+code,.ltr,.en{font-family:"JetBrains Mono","Inter",monospace;direction:ltr;unicode-bidi:isolate}
+code{color:var(--primary);font-size:.93em}
+.ltr{display:inline-block;text-align:left}
+/* SECOD navigation layer */
+.secod-platform-nav{position:sticky;top:0;z-index:1000;background:rgba(4,19,31,.91);border-bottom:1px solid rgba(0,246,228,.18);backdrop-filter:blur(18px);box-shadow:0 8px 28px rgba(0,0,0,.14)}
+html[data-theme="light"] .secod-platform-nav{background:rgba(248,252,253,.93);border-color:var(--border)}
+.secod-platform-nav-inner{max-width:1480px;margin:auto;min-height:76px;padding:10px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.secod-nav-identity{display:flex;align-items:center;gap:12px;min-width:0}
+.secod-nav-brand{display:flex;align-items:center;gap:9px;color:var(--primary);font-family:Inter,sans-serif;font-weight:800;font-size:1.2rem;letter-spacing:1.8px;white-space:nowrap}
+.secod-brand-mark{width:34px;height:34px;border:1px solid var(--primary);border-radius:10px;display:grid;place-items:center;color:var(--primary);font-size:17px;box-shadow:0 0 18px rgba(0,246,228,.15)}
+.secod-nav-sep{color:var(--muted-2)}
+.secod-nav-breadcrumbs{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.87rem;white-space:nowrap}
+.secod-nav-current{color:var(--text);font-weight:700}
+.secod-nav-sticky-title{display:none;color:var(--muted);font-size:.82rem;max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.secod-platform-nav.scrolled .secod-nav-sticky-title{display:block}
+.secod-platform-nav.scrolled .secod-nav-breadcrumbs{display:none}
+.secod-nav-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.secod-nav-btn{border:1px solid var(--border);background:rgba(255,255,255,.035);color:var(--text);border-radius:10px;padding:7px 10px;display:inline-flex;align-items:center;gap:6px;font-size:.8rem;transition:.2s}
+.secod-nav-btn:hover,.secod-nav-btn.is-active{border-color:var(--primary);color:var(--primary);background:rgba(0,246,228,.08)}
+.secod-nav-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.secod-reading-progress-track{height:3px;background:rgba(255,255,255,.06)}
+.secod-reading-progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--secondary),var(--primary));box-shadow:0 0 12px var(--primary);transition:width .08s linear}
+/* Hero */
+.secod-lecture-hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border);background:linear-gradient(120deg,rgba(8,34,52,.96),rgba(7,24,39,.97));}
+html[data-theme="light"] .secod-lecture-hero{background:linear-gradient(120deg,#E5F5F6,#F4F9FC)}
+.secod-lecture-hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,246,228,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,246,228,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 90%);pointer-events:none}
+.secod-hero-watermark{position:absolute;left:3%;top:-85px;font:900 330px/1 Inter,sans-serif;color:rgba(0,246,228,.035);pointer-events:none;user-select:none}
+.secod-hero-container{max-width:1380px;margin:auto;padding:62px 28px 54px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:48px;align-items:center;position:relative;z-index:1}
+.secod-hero-badges{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.secod-badge{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:999px;padding:5px 12px;font:700 .72rem/1.5 Inter,"Cairo",sans-serif;letter-spacing:.25px;color:var(--primary);background:rgba(0,246,228,.07)}
+.secod-badge-num{color:#C4D8FF;border-color:rgba(37,99,235,.4);background:rgba(37,99,235,.13)}
+.secod-badge-verified{color:#86EFAC;border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.09);font-family:inherit}
+.secod-hero-title-ar{font-size:clamp(2rem,4.2vw,3.55rem);line-height:1.35;margin:0 0 10px;font-weight:800;letter-spacing:-1px}
+.secod-hero-title-en{color:var(--primary);font:600 clamp(.9rem,1.6vw,1.16rem)/1.7 Inter,sans-serif;direction:ltr;text-align:right;letter-spacing:.2px;margin-bottom:16px}
+.secod-hero-desc{color:var(--muted);font-size:1.04rem;max-width:780px;margin:0 0 24px}
+.secod-academic-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
+.secod-meta-card{padding:12px 13px;border:1px solid var(--border);border-radius:13px;background:rgba(255,255,255,.035);display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:center;min-width:0}
+.secod-meta-icon{grid-row:span 2;font-size:1.2rem}
+.secod-meta-label{font-size:.7rem;color:var(--muted-2)}
+.secod-meta-value{font-size:.82rem;font-weight:700;overflow-wrap:anywhere}
+.secod-key-concept-container{margin-top:18px}
+.secod-key-concept-card{border:1px solid rgba(0,246,228,.3);border-radius:14px;background:rgba(0,246,228,.055);overflow:hidden}
+.secod-key-concept-header{width:100%;border:0;background:transparent;color:var(--text);padding:13px 16px;display:flex;align-items:center;gap:12px;text-align:right}
+.secod-key-concept-badge{font:800 .68rem Inter,sans-serif;color:var(--primary);letter-spacing:1px;white-space:nowrap}
+.secod-key-concept-title{font-size:.88rem;font-weight:700;flex:1}
+.secod-key-concept-trigger{display:flex;align-items:center;gap:5px;color:var(--primary);font-size:.76rem;white-space:nowrap}
+.secod-key-concept-trigger svg{width:16px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
+.secod-key-concept-body{display:none;padding:0 17px 15px;color:var(--muted);font-size:.9rem}
+.secod-key-concept-card.open .secod-key-concept-body{display:block}
+.secod-key-concept-card.open .secod-key-concept-trigger svg{transform:rotate(180deg)}
+/* Technical visual */
+.secod-cyber-card{min-height:330px;border:1px solid rgba(0,246,228,.2);border-radius:24px;background:radial-gradient(circle at 50% 45%,rgba(0,246,228,.13),transparent 48%),linear-gradient(145deg,rgba(13,47,68,.96),rgba(6,22,36,.98));box-shadow:0 22px 65px rgba(0,0,0,.3);position:relative;display:grid;place-items:center;overflow:hidden}
+.secod-cyber-card:before,.secod-cyber-card:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(0,246,228,.13);border-radius:50%;animation:pulse-ring 5s ease-in-out infinite}
+.secod-cyber-card:after{width:285px;height:285px;animation-delay:1.5s}
+.secod-cyber-svg{width:min(100%,420px);height:auto;position:relative;z-index:1}
+.secod-visual-status-pill{position:absolute;bottom:17px;left:17px;border:1px solid rgba(0,246,228,.24);border-radius:999px;background:rgba(0,15,27,.75);padding:6px 11px;display:flex;align-items:center;gap:8px;color:#9CEBE3;font:700 .62rem Inter,sans-serif;letter-spacing:.5px;z-index:2}
+.secod-live-dot{width:7px;height:7px;background:#22C55E;border-radius:50%;box-shadow:0 0 10px #22C55E}
+@keyframes pulse-ring{0%,100%{transform:scale(.96);opacity:.55}50%{transform:scale(1.05);opacity:.18}}
+.secod-lecture-nav-strip{border-bottom:1px solid var(--border);background:var(--surface)}
+.secod-lecture-nav-inner{max-width:1380px;margin:auto;padding:13px 28px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.secod-nav-step-link{font-size:.82rem;color:var(--muted);padding:7px 12px;border-radius:9px;border:1px solid transparent}
+.secod-nav-step-link:hover{color:var(--primary);border-color:var(--border);background:rgba(0,246,228,.04)}
+.secod-nav-step-link.disabled{opacity:.45;pointer-events:none}
+/* Main content and sticky TOC */
+.container{max-width:1480px;margin:32px auto 80px;padding:0 24px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start}
+.sidebar{position:sticky;top:96px;max-height:calc(100vh - 118px);overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 15px;box-shadow:var(--shadow)}
+.sidebar h3{font-size:1rem;margin:0 0 12px;padding:0 6px 12px;border-bottom:1px solid var(--border);color:var(--primary)}
+.sidebar ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.sidebar a{display:block;padding:8px 10px;border-radius:9px;color:var(--muted);font-size:.79rem;line-height:1.65;border-right:2px solid transparent;transition:.18s}
+.sidebar a:hover,.sidebar a.active{background:rgba(0,246,228,.075);color:var(--primary);border-right-color:var(--primary)}
+.content-area{min-width:0}
+.content-area section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(22px,3vw,38px);margin-bottom:23px;box-shadow:0 12px 35px rgba(0,0,0,.08);scroll-margin-top:100px}
+.content-area section h2{font-size:clamp(1.35rem,2.2vw,1.85rem);line-height:1.5;margin:0 0 18px;font-weight:800}
+.content-area h3{font-size:1.17rem;margin:27px 0 12px;color:var(--text)}
+.content-area h4{font-size:1rem;margin:0 0 9px}
+.content-area p{margin:10px 0;color:var(--muted);font-size:calc(1rem * var(--reading-scale))}
+.content-area strong{color:var(--text)}
+.section-tag{display:inline-block;color:var(--primary);font-size:.72rem;font-weight:800;letter-spacing:.2px;padding:4px 11px;border-radius:999px;background:rgba(0,246,228,.075);border:1px solid var(--border);margin-bottom:10px}
+.scenario-card{border:1px solid rgba(37,99,235,.38);border-right:4px solid var(--secondary);background:linear-gradient(120deg,rgba(37,99,235,.11),rgba(0,246,228,.035));padding:20px 22px;border-radius:14px;margin:18px 0 24px}
+.scenario-card h4{color:#9BC1FF}
+.concept-card{border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:18px 0;background:linear-gradient(130deg,rgba(0,246,228,.06),rgba(37,99,235,.04))}
+.concept-card h4{color:var(--primary)}
+.concept-card.success-border{border-color:rgba(34,197,94,.35);border-right:4px solid var(--success)}
+.concept-card.warning-border{border-color:rgba(245,158,11,.38);border-right:4px solid var(--warning)}
+.info-box{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid rgba(56,189,248,.27);background:rgba(56,189,248,.065);border-radius:12px;margin:17px 0;color:var(--muted)}
+.info-box .info-icon{font-size:1.3rem;line-height:1.5}
+.info-box.warning{border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.07)}
+.info-box.success{border-color:rgba(34,197,94,.28);background:rgba(34,197,94,.06)}
+.cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:16px 0}
+.card{min-width:0;border:1px solid var(--border);border-radius:14px;padding:17px 18px;background:var(--surface-2);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-2px);border-color:var(--border-strong)}
+.card-header{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.card-icon{height:39px;width:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:11px;background:rgba(0,246,228,.09);color:var(--primary);font-size:1.15rem}
+.card h4{margin:0;color:var(--text)}
+.card p{margin:0;font-size:.9rem}
+.flow-container{border:1px solid var(--border);border-radius:15px;padding:20px;margin:18px 0;background:rgba(0,0,0,.08)}
+.flow-title{color:var(--primary);font-weight:800;margin-bottom:14px}
+.flow-steps{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap}
+.flow-node{flex:1 1 135px;max-width:210px;min-height:76px;padding:12px 10px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-2);display:grid;place-content:center;text-align:center;font-weight:700;font-size:.86rem}
+.flow-node small{color:var(--muted);font-weight:400;font-size:.73rem}
+.flow-arrow{align-self:center;color:var(--primary);font-size:1.5rem;font-weight:800;padding:0 2px}
+.code-block{direction:ltr;text-align:left;position:relative;margin:14px 0 18px;border:1px solid rgba(0,246,228,.23);border-radius:13px;background:var(--code-bg);overflow:hidden;box-shadow:inset 0 1px rgba(255,255,255,.03)}
+.code-block:before{content:attr(data-label);display:block;padding:8px 14px;border-bottom:1px solid rgba(0,246,228,.14);color:#83B8C7;font:600 .67rem Inter,sans-serif;letter-spacing:.7px;text-transform:uppercase}
+.code-block pre{margin:0;padding:17px 19px;overflow:auto;color:var(--code-text);font:500 .83rem/1.72 "JetBrains Mono",monospace;tab-size:4;white-space:pre}
+.code-block pre code{color:inherit;font:inherit;unicode-bidi:normal}
+.code-note{font-size:.78rem;color:var(--muted-2);margin-top:-8px;margin-bottom:14px}
+.table-responsive{overflow:auto;margin:17px 0;border:1px solid var(--border);border-radius:12px}
+.comparison-table{width:100%;border-collapse:collapse;min-width:620px;background:var(--surface-2);font-size:.88rem}
+.comparison-table th{background:var(--table-head);color:var(--primary);font-weight:800;text-align:right}
+.comparison-table td,.comparison-table th{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:last-child td{border-bottom:0}
+.comparison-table td{color:var(--muted)}
+.comparison-table td strong{color:var(--text)}
+.pill{display:inline-flex;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700;background:rgba(0,246,228,.09);color:var(--primary);border:1px solid var(--border)}
+.bullet-list{margin:10px 0;padding-right:22px;color:var(--muted)}
+.bullet-list li{margin:7px 0;padding-right:3px}
+.accordion{display:grid;gap:9px;margin:16px 0}
+.accordion-item{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface-2)}
+.accordion-header{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:transparent;border:0;color:var(--text);font-weight:700;text-align:right}
+.accordion-header:hover{color:var(--primary)}
+.accordion-icon{color:var(--primary);transition:transform .2s}
+.accordion-body{display:none;padding:0 17px 17px;color:var(--muted);font-size:.92rem}
+.accordion-item.open .accordion-body{display:block}
+.accordion-item.open .accordion-icon{transform:rotate(180deg)}
+.flashcards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}
+.flashcard{height:180px;perspective:1000px;border:0;background:transparent;padding:0;color:inherit;text-align:inherit}
+.flashcard-inner{height:100%;width:100%;position:relative;transform-style:preserve-3d;transition:transform .55s}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);padding:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.flashcard-front{color:var(--primary);font-weight:800}
+.flashcard-front .hint{font-size:.7rem;color:var(--muted-2);font-weight:400;margin-top:12px}
+.flashcard-back{transform:rotateY(180deg);color:var(--muted);font-size:.87rem;line-height:1.7}
+.quiz-container{border:1px solid var(--border);border-radius:15px;background:var(--surface-2);padding:22px;margin-top:18px}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:.82rem;margin-bottom:12px}
+.quiz-progress{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:20px}
+.quiz-progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--secondary),var(--primary));transition:width .25s}
+.quiz-question{font-size:1.08rem;font-weight:800;color:var(--text);margin:0 0 16px}
+.quiz-options{display:grid;gap:9px}
+.quiz-option{width:100%;text-align:right;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted);padding:12px 14px;transition:.18s}
+.quiz-option:hover:not(:disabled){border-color:var(--primary);color:var(--text);transform:translateX(-2px)}
+.quiz-option.correct{border-color:var(--success);background:rgba(34,197,94,.1);color:var(--text)}
+.quiz-option.wrong{border-color:var(--danger);background:rgba(248,113,113,.09);color:var(--text)}
+.quiz-feedback{display:none;margin-top:15px;padding:13px 15px;border-radius:10px;background:rgba(0,246,228,.06);border:1px solid var(--border);color:var(--muted);font-size:.88rem}
+.quiz-feedback.show{display:block}
+.quiz-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.primary-btn,.secondary-btn{border:1px solid var(--primary);border-radius:10px;padding:9px 17px;font-weight:800;font-size:.85rem}
+.primary-btn{background:var(--primary);color:#06212A}
+.primary-btn:hover{filter:brightness(1.08)}
+.secondary-btn{background:transparent;color:var(--primary)}
+.secondary-btn:disabled{opacity:.4;cursor:not-allowed}
+.quiz-result{text-align:center;padding:18px}
+.quiz-result-score{font:800 2.8rem Inter,sans-serif;color:var(--primary);margin:10px 0}
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:16px 0}
+.summary-item{padding:13px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
+.summary-item strong{display:block;color:var(--primary);font-size:.85rem;margin-bottom:4px}
+.summary-item span{font-size:.82rem;color:var(--muted)}
+.site-footer,footer.site-footer{text-align:right;direction:rtl;background:var(--surface,#09263d);border-top:1px solid var(--border,rgba(0,246,228,.17));color:var(--muted,#a9c0cd);margin-top:auto;font-size:.875rem;width:100%}
+.footer-inner{max-width:1200px;margin:0 auto;padding:2.5rem 1.5rem 1.5rem}
+.footer-academic-grid{display:grid;grid-template-columns:2fr 1fr 1.25fr;gap:2rem;align-items:start}
+.footer-col-header{display:flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:700;color:var(--text,#eaf4f8);margin:0 0 .75rem}
+.footer-brand-title{font-size:1.35rem;font-weight:800;color:var(--text,#eaf4f8);margin:0;line-height:1.1}
+.footer-brand-tagline{font-size:.78rem;color:var(--primary,#00f6e4);font-weight:700;font-family:'Inter',sans-serif;margin-top:.2rem;display:block}
+.footer-desc-text{font-size:.88rem;color:var(--muted,#a9c0cd);line-height:1.75;margin:.75rem 0 0;max-width:480px}
+.footer-nav-list,.footer-institutional-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem}
+.footer-nav-list li a{color:var(--text,#eaf4f8);text-decoration:none;font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;gap:.4rem;transition:color .15s,transform .15s}
+.footer-nav-list li a:hover{color:var(--primary,#00f6e4);transform:translateX(-3px)}
+.footer-institutional-list li{font-size:.88rem;color:var(--muted,#a9c0cd);line-height:1.6;display:flex;align-items:center;gap:.45rem}
+.footer-institutional-list li strong{color:var(--text,#eaf4f8);font-weight:700}
+.footer-bottom-bar{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--border,rgba(0,246,228,.17));display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;font-size:.82rem;color:var(--muted,#a9c0cd)}
+.footer-bottom-bar p{margin:0}
+@media(max-width:900px){.footer-academic-grid{grid-template-columns:1fr 1fr}.footer-identity-col{grid-column:1 / -1}}
+@media(max-width:600px){.footer-academic-grid{grid-template-columns:1fr}.footer-inner{padding:2rem 1rem 1.25rem}.footer-bottom-bar{flex-direction:column;text-align:center;justify-content:center}}
+.reading-mode .content-area section{box-shadow:none;border-color:transparent;background:transparent;padding-top:25px;padding-bottom:25px}
+.reading-mode .sidebar,.reading-mode .secod-cyber-card{opacity:.55}
+.reading-mode .content-area p{line-height:2.1}
+.hidden{display:none!important}
+@media(max-width:1100px){.secod-hero-container{grid-template-columns:minmax(0,1fr) 330px;gap:25px}.container{grid-template-columns:250px minmax(0,1fr);gap:18px}.secod-academic-strip{grid-template-columns:1fr}.secod-meta-card{grid-template-columns:auto auto 1fr}.secod-meta-icon{grid-row:auto}}
+@media(max-width:850px){.secod-platform-nav-inner{align-items:flex-start;flex-direction:column;gap:10px}.secod-nav-actions{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}.secod-nav-btn{white-space:nowrap}.secod-hero-container{grid-template-columns:1fr;padding:42px 22px}.secod-cyber-visual-col{max-width:520px;width:100%;margin:auto}.secod-cyber-card{min-height:280px}.container{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.sidebar ul{grid-template-columns:repeat(2,minmax(0,1fr))}.flashcards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){body{font-size:15px}.secod-platform-nav-inner{padding:10px 14px}.secod-nav-breadcrumbs{font-size:.72rem}.secod-nav-sticky-title{display:none!important}.secod-hero-container{padding:34px 17px}.secod-hero-title-ar{font-size:1.8rem}.secod-academic-strip{grid-template-columns:1fr}.container{padding:0 12px;margin-top:18px}.content-area section{padding:20px 16px;margin-bottom:14px}.cards-grid,.flashcards-grid,.summary-grid{grid-template-columns:1fr}.flashcard{height:155px}.sidebar ul{grid-template-columns:1fr}.flow-steps{flex-direction:column;align-items:stretch}.flow-node{max-width:none;min-height:60px}.flow-arrow{transform:rotate(90deg);text-align:center;line-height:1}.quiz-container{padding:15px}.quiz-controls{align-items:stretch}.secod-lecture-nav-inner{padding:10px 14px}.secod-nav-step-link{font-size:.73rem}}
+@media print{.secod-platform-nav,.secod-lecture-nav-strip,.sidebar,.secod-cyber-visual-col,.quiz-container,.flashcards-grid,.footer{display:none!important}.container{display:block;max-width:none;margin:0;padding:0}.content-area section{break-inside:avoid;box-shadow:none;background:white;color:#111;border:1px solid #bbb}.content-area p,.content-area li{color:#222}.code-block{break-inside:avoid}.code-block pre{white-space:pre-wrap}.secod-lecture-hero{background:white;color:#111}.secod-hero-desc,.secod-meta-value{color:#333}}
+</style>
+</head>
+<body data-course="web-security-and-development">
+<div class="secod-lecture-experience" id="secodLectureExperience">
+  <nav class="secod-platform-nav" id="secodPlatformNav" aria-label="شريط تنقل المنصة والمحاضرة">
+    <div class="secod-platform-nav-inner">
+      <div class="secod-nav-identity">
+        <a class="secod-nav-brand" href="../index.html" aria-label="الرئيسية | SECOD Platform"><img src="../assets/brand/logo/secod-logo-dark.png" alt="SECOD Logo" style="width:30px;height:30px;border-radius:8px;border:1px solid rgba(0,246,228,.35);background:#001C32;object-fit:contain;padding:2px;"><span>SECOD</span></a>
+        <span class="secod-nav-sep">/</span>
+        <div class="secod-nav-breadcrumbs"><a href="../courses.html" class="secod-nav-course-link">📚 المقررات</a><span class="secod-nav-sep">/</span><a href="index.html" class="secod-nav-course-link">🌐 أمن وتطوير الويب</a><span class="secod-nav-sep">/</span><span class="secod-nav-current">المحاضرة 03</span></div>
+        <span class="secod-nav-sticky-title">المصفوفات والدوال والتعامل مع النماذج في PHP</span>
+      </div>
+      <div class="secod-nav-actions" aria-label="أدوات المحاضرة">
+        <button class="secod-nav-btn" id="bookmarkBtn" type="button" title="حفظ المحاضرة"><svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg><span>حفظ</span></button>
+        <button class="secod-nav-btn" id="shareBtn" type="button" title="مشاركة رابط المحاضرة"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7M9 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-7a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm0 14a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg><span>مشاركة</span></button>
+        <button class="secod-nav-btn" id="fontBtn" type="button" title="تغيير حجم النص"><svg viewBox="0 0 24 24"><path d="M3 20 9 4l6 16M5 15h8m3-3h6m-3-3v12"/></svg><span>الخط +</span></button>
+        <button class="secod-nav-btn" id="readingBtn" type="button" title="وضع القراءة الهادئ"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>قراءة</span></button>
+        <button class="secod-nav-btn" id="fullscreenBtn" type="button" title="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>ملء الشاشة</span></button>
+        <button class="secod-nav-btn" id="themeBtn" type="button"><span id="themeIcon">☀️</span><span id="themeText">الوضع الفاتح</span></button>
+      </div>
+    </div>
+    <div class="secod-reading-progress-track"><div class="secod-reading-progress-fill" id="readingProgress"></div></div>
+  </nav>
+
+  <header class="secod-lecture-hero" id="top">
+    <div class="secod-hero-watermark" aria-hidden="true">03</div>
+    <div class="secod-hero-container">
+      <div class="secod-hero-info">
+        <div class="secod-hero-badges">
+          <span class="secod-badge">⌘ WEB DEVELOPMENT &amp; SECURITY</span>
+          <span class="secod-badge secod-badge-num">LECTURE 03</span>
+          <span class="secod-badge secod-badge-verified">● مادة المحاضرة المرفقة</span>
+        </div>
+        <h1 class="secod-hero-title-ar">المحاضرة الثالثة: المصفوفات والدوال والتعامل مع النماذج في PHP</h1>
+        <div class="secod-hero-title-en">PHP Arrays, Functions &amp; Form Handling</div>
+        <p class="secod-hero-desc">من تنظيم البيانات داخل المصفوفات، إلى بناء دوال قابلة لإعادة الاستخدام، ثم استقبال مدخلات المستخدم ومعالجتها عبر نماذج HTML والروابط التفاعلية. شرح مفاهيمي وتطبيقي مع تنبيهات أمنية مرتبطة بأمثلة المحاضرة.</p>
+        <div class="secod-academic-strip">
+          <div class="secod-meta-card"><span class="secod-meta-icon">👩‍🏫</span><span class="secod-meta-label">مدرس المقرر</span><span class="secod-meta-value">أ. سبأ زمام</span></div>
+          <div class="secod-meta-card"><span class="secod-meta-icon">👥</span><span class="secod-meta-label">الأقسام</span><span class="secod-meta-value">الأمن السيبراني • تكنولوجيا المعلومات</span></div>
+          <div class="secod-meta-card"><span class="secod-meta-icon">📚</span><span class="secod-meta-label">نطاق المصدر</span><span class="secod-meta-value">الفصول 5 و6 و7 من ملف المحاضرة</span></div>
+        </div>
+        <div class="secod-key-concept-container">
+          <div class="secod-key-concept-card" id="keyConceptCard">
+            <button class="secod-key-concept-header" type="button" id="keyConceptToggle" aria-expanded="false">
+              <span class="secod-key-concept-badge">⚡ KEY CONCEPT</span>
+              <span class="secod-key-concept-title">البيانات ← منطق المعالجة ← مدخلات المستخدم</span>
+              <span class="secod-key-concept-trigger"><span>تفاصيل</span><svg viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></svg></span>
+            </button>
+            <div class="secod-key-concept-body">المصفوفة تنظّم مجموعة القيم في بنية واحدة، والدالة تجمع منطقاً قابلاً للاستدعاء، أما النموذج فيوفر قناة لإرسال بيانات المستخدم. وعندما تتكامل هذه العناصر، يستطيع تطبيق PHP استقبال البيانات، والتحقق منها، ثم معالجتها وعرض النتيجة.</div>
+          </div>
+        </div>
+      </div>
+      <div class="secod-cyber-visual-col">
+        <div class="secod-cyber-card">
+          <svg class="secod-cyber-svg" viewBox="0 0 460 340" role="img" aria-label="رسم توضيحي لطبقات البيانات والدوال والنماذج">
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00F6E4"/><stop offset="1" stop-color="#2563EB"/></linearGradient><radialGradient id="glow"><stop stop-color="#00F6E4" stop-opacity=".23"/><stop offset="1" stop-color="#00F6E4" stop-opacity="0"/></radialGradient></defs>
+            <g opacity=".18" stroke="#00F6E4" stroke-dasharray="4 6"><path d="M30 60H430M30 120H430M30 180H430M30 240H430M70 25V300M150 25V300M230 25V300M310 25V300M390 25V300"/></g>
+            <circle cx="230" cy="155" r="140" fill="url(#glow)"/>
+            <g stroke="url(#g1)" stroke-width="2" fill="#0B2B40"><rect x="137" y="48" width="186" height="61" rx="12"/><rect x="105" y="139" width="250" height="65" rx="12"/><rect x="137" y="233" width="186" height="57" rx="12"/></g>
+            <g fill="#E6FFFF" font-family="Inter, sans-serif" font-size="14" font-weight="700" text-anchor="middle"><text x="230" y="73">ARRAYS</text><text x="230" y="92" font-size="10" fill="#8BDCD7">key → value → collection</text><text x="230" y="164">FUNCTIONS</text><text x="230" y="184" font-size="10" fill="#8BDCD7">parameters → logic → return</text><text x="230" y="258">HTML FORMS</text><text x="230" y="278" font-size="10" fill="#8BDCD7">GET / POST → PHP</text></g>
+            <g stroke="#00F6E4" stroke-width="2" fill="none"><path d="M230 109v27m-6-7 6 7 6-7M230 204v27m-6-7 6 7 6-7"/></g>
+            <g fill="#00F6E4"><circle cx="105" cy="171" r="4"/><circle cx="355" cy="171" r="4"/><circle cx="80" cy="83" r="4"/><circle cx="380" cy="262" r="4"/></g>
+            <g stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 4" fill="none"><path d="M105 171H50V83H137M355 171h55v91h-87"/></g>
+          </svg>
+          <div class="secod-visual-status-pill"><span class="secod-live-dot"></span><span>PHP CORE // DATA • LOGIC • INPUT</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="secod-lecture-nav-strip"><div class="secod-lecture-nav-inner"><a href="Lecture-02.html" class="secod-nav-step-link">→ المحاضرة السابقة (02)</a><a href="index.html" class="secod-nav-step-link">📚 فهرس مقرر أمن وتطوير الويب</a><a href="Lecture-04.html" class="secod-nav-step-link">المحاضرة التالية (04) ←</a></div></div>
+</div>
+
+<div class="container">
+  <aside class="sidebar" aria-label="محتويات المحاضرة">
+    <h3>📑 محتويات المحاضرة</h3>
+    <ul id="tocList">
+      <li><a href="#intro" class="active">🚀 0. المقدمة وأهداف التعلم</a></li>
+      <li><a href="#array-basics">🧱 1. مفهوم المصفوفات وأنواعها</a></li>
+      <li><a href="#numeric-arrays">🔢 2. المصفوفات الرقمية</a></li>
+      <li><a href="#associative-arrays">🔑 3. المصفوفات الترابطية</a></li>
+      <li><a href="#multidimensional">🧩 4. المصفوفات متعددة الأبعاد</a></li>
+      <li><a href="#superglobals">🌐 5. المصفوفات العامة وprint_r</a></li>
+      <li><a href="#array-lab">🧪 6. تطبيق إحصاء درجات الطلاب</a></li>
+      <li><a href="#functions">⚙️ 7. الدوال في PHP</a></li>
+      <li><a href="#scope-inclusion">🧭 8. مجال المتغيرات وتضمين الملفات</a></li>
+      <li><a href="#forms-basics">📝 9. بنية النماذج وGET/POST</a></li>
+      <li><a href="#form-processing">🔄 10. قراءة البيانات ومعالجة النموذج</a></li>
+      <li><a href="#radio-protection">🛡️ 11. Radio وحماية الصفحات</a></li>
+      <li><a href="#dynamic-links">🔗 12. الروابط التفاعلية وtrim</a></li>
+      <li><a href="#registration-lab">🧰 13. تطبيق التسجيل متعدد المراحل</a></li>
+      <li><a href="#security-notes">⚠️ 14. الملاحظات الأمنية والتصحيحات</a></li>
+      <li><a href="#review">📌 15. بنك المراجعة والملخص</a></li>
+      <li><a href="#flashcards">🗂️ 16. بطاقات الاستذكار</a></li>
+      <li><a href="#quiz">📝 17. الاختبار التفاعلي</a></li>
+    </ul>
+  </aside>
+
+  <main class="content-area" id="mainReading">
+    <section id="intro">
+      <span class="section-tag">مدخل استراتيجي • Learning Outcomes</span>
+      <h2>🚀 0. المقدمة، سيناريو الانطلاق، وأهداف التعلم</h2>
+      <div class="scenario-card">
+        <h4>🎬 سيناريو: كيف تعمل صفحة تسجيل أو كشف درجات؟</h4>
+        <p>افترض أن طالباً فتح بوابة الجامعة، أدخل اسمه وبريده ورقمَه الأكاديمي، ثم ضغط زر الإرسال. يحتاج التطبيق إلى استقبال القيم التي أرسلها المتصفح، وتنظيمها، والتحقق منها، وتنفيذ بعض العمليات، ثم عرض نتيجة مفهومة.</p>
+        <p><strong>كيف تتوزع المسؤوليات؟</strong> قد يجمع التطبيق بيانات الطلاب في مصفوفة (Array)، ويضع عملية حساب المعدل أو التحقق من البيانات داخل دالة (Function)، ثم يقرأ مدخلات النموذج من المصفوفة العامة المناسبة مثل <code>$_POST</code> أو <code>$_GET</code>. هذه هي الخيوط الثلاثة التي تربط فصول المادة.</p>
+      </div>
+      <h3>🎯 مخرجات التعلم المستهدفة</h3>
+      <div class="cards-grid">
+        <article class="card"><div class="card-header"><span class="card-icon">🧱</span><h4>فهم المصفوفات</h4></div><p>تفسير مفهوم <span class="en">Array</span> وعنصري المفتاح والقيمة، والتمييز بين المصفوفة الرقمية والترابطية ومتعددة الأبعاد.</p></article>
+        <article class="card"><div class="card-header"><span class="card-icon">🔎</span><h4>التعامل مع عناصر المصفوفة</h4></div><p>إنشاء المصفوفات، واسترجاع قيمها، وتعديلها، وحساب حجمها، وعرض محتوياتها باستخدام أدوات PHP.</p></article>
+        <article class="card"><div class="card-header"><span class="card-icon">⚙️</span><h4>بناء الدوال</h4></div><p>تعريف الدالة واستدعاؤها وتمرير المعطيات وإرجاع القيم وفهم مجال رؤية المتغيرات.</p></article>
+        <article class="card"><div class="card-header"><span class="card-icon">♻️</span><h4>إعادة استخدام الشفرة</h4></div><p>التمييز بين <span class="en">include</span> و<span class="en">require</span>، وفهم سبب فصل الأجزاء المتكررة في ملفات مستقلة.</p></article>
+        <article class="card"><div class="card-header"><span class="card-icon">📝</span><h4>معالجة النماذج</h4></div><p>قراءة قيم النماذج باستخدام <code>$_POST</code> و<code>$_GET</code>، ومعرفة دور <span class="en">method</span> و<span class="en">action</span> و<span class="en">name</span>.</p></article>
+        <article class="card"><div class="card-header"><span class="card-icon">🛡️</span><h4>الوعي الأمني</h4></div><p>تمييز ما يفعله POST فعلياً، وعدم اعتبار إخفاء القيمة في الطلب أو وجود زر دخول حمايةً كافية بحد ذاته.</p></article>
+      </div>
+      <div class="concept-card"><h4>الصورة الكبيرة للمحاضرة</h4><p style="text-align:center;font-weight:800;color:var(--primary)">Array (تنظيم البيانات) + Function (منطق قابل لإعادة الاستخدام) + Form Handling (إدخال البيانات ومعالجتها)</p><p>عند إتقان هذه العناصر يصبح من الممكن كتابة تطبيق PHP منظم بدلاً من وضع جميع البيانات والعمليات في كتلة واحدة طويلة.</p></div>
+    </section>
+
+    <section id="array-basics">
+      <span class="section-tag">الفصل الخامس • صفحات المصدر 34–35</span>
+      <h2>🧱 1. مفهوم المصفوفات وأنواعها (Arrays)</h2>
+      <p><strong>المصفوفة (Array)</strong> متغير يستطيع الاحتفاظ بمجموعة من القيم بدلاً من قيمة واحدة. تتكون المصفوفة من عناصر (Elements)، ويرتبط كل عنصر بمفتاح (Key) وقيمة (Value). المفتاح يحدد موقع العنصر أو اسمه داخل المصفوفة، والقيمة هي البيانات المخزنة.</p>
+      <div class="flow-container">
+        <div class="flow-title">تمثيل العنصر داخل المصفوفة</div>
+        <div class="flow-steps">
+          <div class="flow-node"><strong>Key</strong><small>مفتاح أو فهرس</small></div><div class="flow-arrow">←</div><div class="flow-node" style="border-color:var(--primary)"><strong>Element</strong><small>عنصر المصفوفة</small></div><div class="flow-arrow">→</div><div class="flow-node"><strong>Value</strong><small>القيمة المخزنة</small></div>
+        </div>
+      </div>
+      <p>يوضح الكتاب ثلاثة أنواع أساسية من المصفوفات في PHP:</p>
+      <div class="cards-grid">
+        <article class="card"><div class="card-header"><span class="card-icon">🔢</span><h4>المصفوفة الرقمية (Numeric / Indexed Array)</h4></div><p>تُستخدم المفاتيح الرقمية للوصول إلى العناصر، وغالباً تبدأ الفهرسة من الصفر.</p></article>
+        <article class="card"><div class="card-header"><span class="card-icon">🔑</span><h4>المصفوفة الترابطية (Associative Array)</h4></div><p>تُستخدم مفاتيح نصية ذات معنى مثل <code>name</code> و<code>email</code> بدلاً من الاعتماد على أرقام المواضع.</p></article>
+        <article class="card"><div class="card-header"><span class="card-icon">🧩</span><h4>متعددة الأبعاد (Multidimensional Array)</h4></div><p>تحتوي عناصرها على مصفوفات أخرى، ويمكن استخدامها لتمثيل سجلات متعددة لكل منها خصائص.</p></article>
+      </div>
+      <div class="info-box"><span class="info-icon">💡</span><div><strong>لماذا نستخدم المصفوفة؟</strong><br>بدلاً من تعريف متغير منفصل لكل لون أو درجة أو سجل، نجمع القيم في بنية واحدة يمكن المرور على عناصرها ومعالجتها بصورة متكررة.</div></div>
+    </section>
+
+    <section id="numeric-arrays">
+      <span class="section-tag">Numeric Array • إنشاء واسترجاع وتعديل</span>
+      <h2>🔢 2. المصفوفات الرقمية (Numeric Arrays)</h2>
+      <p>في المصفوفة الرقمية يُستخدم رقم المفتاح (Key) لفهرسة كل عنصر. إذا احتوت المصفوفة على <strong>n</strong> عناصر متتابعة تبدأ من الصفر، فإن مفاتيحها تكون من <code>0</code> إلى <code>n - 1</code>. لذلك فإن المصفوفة التي تحتوي خمسة عناصر تستخدم المفاتيح من 0 إلى 4.</p>
+      <div class="table-responsive"><table class="comparison-table"><thead><tr><th>المفتاح (Key)</th><th>القيمة (Value)</th><th>طريقة الوصول</th></tr></thead><tbody>
+        <tr><td><code>0</code></td><td>أحمر</td><td><code>$colors[0]</code></td></tr><tr><td><code>1</code></td><td>أخضر</td><td><code>$colors[1]</code></td></tr><tr><td><code>2</code></td><td>أزرق</td><td><code>$colors[2]</code></td></tr><tr><td><code>3</code></td><td>أبيض</td><td><code>$colors[3]</code></td></tr><tr><td><code>4</code></td><td>أسود</td><td><code>$colors[4]</code></td></tr>
+      </tbody></table></div>
+      <h3>2.1 إنشاء المصفوفة بطريقتين</h3>
+      <p><strong>الطريقة الأولى: الإسناد المباشر.</strong> نحدد المفتاح لكل عنصر ثم نضع القيمة المناسبة له.</p>
+      <div class="code-block" data-label="PHP · Explicit numeric keys"><pre><code>&lt;?php
+$colors[0] = 'أحمر';
+$colors[1] = 'أخضر';
+$colors[2] = 'أزرق';
+$colors[3] = 'أبيض';
+$colors[4] = 'أسود';
+?&gt;</code></pre></div>
+      <p><strong>الطريقة الثانية: استخدام الدالة <code>array()</code>.</strong> لا نكتب المفاتيح هنا؛ فتُسند المفاتيح الرقمية المتتابعة تلقائياً ابتداءً من الصفر.</p>
+      <div class="code-block" data-label="PHP · array()"><pre><code>&lt;?php
+$colors = array('أحمر', 'أخضر', 'أزرق', 'أبيض', 'أسود');
+
+// الصياغة المختصرة المتاحة في PHP الحديثة:
+$colorsShort = ['أحمر', 'أخضر', 'أزرق', 'أبيض', 'أسود'];
+?&gt;</code></pre></div>
+      <h3>2.2 استرجاع العناصر باستخدام for</h3>
+      <p>تُستخدم حلقة <code>for</code> عندما نحتاج إلى التحكم في رقم الفهرس. يبدأ المتغير <code>$i</code> من صفر، ويستمر ما دام أصغر من حجم المصفوفة. الدالة <code>sizeof()</code> تحسب عدد العناصر، وهي مرادف للدالة <code>count()</code> في هذا الاستخدام.</p>
+      <div class="code-block" data-label="PHP · for loop"><pre><code>&lt;?php
+$colors = array('أحمر', 'أخضر', 'أزرق', 'أبيض', 'أسود');
+
+for ($i = 0; $i &lt; sizeof($colors); $i++) {
+    echo '&lt;h3&gt;' . $colors[$i] . '&lt;/h3&gt;';
+}
+?&gt;</code></pre></div>
+      <h3>2.3 استرجاع العناصر باستخدام foreach</h3>
+      <p>تُعد <code>foreach</code> مباشرة ومناسبة للمرور على كل عنصر دون إدارة الفهرس يدوياً. في كل دورة توضع قيمة العنصر الحالي في المتغير المؤقت <code>$value</code>.</p>
+      <div class="code-block" data-label="PHP · foreach values"><pre><code>&lt;?php
+$colors = array('أحمر', 'أخضر', 'أزرق', 'أبيض', 'أسود');
+
+foreach ($colors as $value) {
+    echo '&lt;h3&gt;' . $value . '&lt;/h3&gt;';
+}
+?&gt;</code></pre></div>
+      <div class="concept-card"><h4>ما الفرق العملي بين for وforeach؟</h4><p><code>for</code> تمنحك فهرساً رقمياً صريحاً، ولذلك تكون ملائمة عندما تحتاج إلى رقم الموضع أو التقدم بخطوات محددة. أما <code>foreach</code> فتقرأ العناصر بالتتابع دون الحاجة إلى معرفة عددها مسبقاً أو ضبط الفهرس.</p></div>
+      <h3>2.4 تغيير قيمة عنصر واسترجاع الحجم</h3>
+      <p>لتغيير قيمة عنصر نستخدم المفتاح نفسه ثم نُسند قيمة جديدة. في المثال التالي تتغير قيمة العنصر ذي المفتاح 1 من «أخضر» إلى القيمة النصية <code>#FFFFFF</code>.</p>
+      <div class="code-block" data-label="PHP · update an element"><pre><code>&lt;?php
+$colors = array('أحمر', 'أخضر', 'أزرق', 'أبيض', 'أسود');
+$colors[1] = '#FFFFFF';
+
+foreach ($colors as $value) {
+    echo '&lt;p&gt;' . htmlspecialchars($value, ENT_QUOTES, 'UTF-8') . '&lt;/p&gt;';
+}
+
+echo count($colors);  // 5
+echo sizeof($colors); // 5
+?&gt;</code></pre></div>
+      <div class="info-box"><span class="info-icon">📏</span><div><strong>الدالتان count() وsizeof()</strong><br>كلتاهما تعيدان عدد عناصر المصفوفة في الحالة المعتادة. مثال: <code>count($colors)</code> يعيد <code>5</code> إذا احتوت المصفوفة على خمسة عناصر.</div></div>
+    </section>
+
+    <section id="associative-arrays">
+      <span class="section-tag">Associative Array • Key =&gt; Value</span>
+      <h2>🔑 3. المصفوفات الترابطية (Associative Arrays)</h2>
+      <p>تؤدي المصفوفة الترابطية الوظيفة العامة نفسها، وهي تخزين عدة قيم، لكنها تستخدم مفاتيح نصية (String Keys) بدلاً من مفاتيح رقمية متتابعة. يفيد ذلك عندما يكون للمعلومة اسم معروف، مثل عنوان الكتاب أو اسم المؤلف.</p>
+      <div class="table-responsive"><table class="comparison-table"><thead><tr><th>Key</th><th>Value</th></tr></thead><tbody>
+        <tr><td><code>title</code></td><td>البرمجة باستخدام PHP</td></tr><tr><td><code>author</code></td><td>محمد عبدالله</td></tr><tr><td><code>publisher</code></td><td>دار النشر</td></tr><tr><td><code>isbn</code></td><td><span class="ltr">12-250-163</span></td></tr>
+      </tbody></table></div>
+      <h3>3.1 إنشاء مصفوفة ترابطية</h3>
+      <p>يمكن الإسناد مباشرة لكل مفتاح، أو تمرير المفتاح والقيمة إلى <code>array()</code>. الرمز <code>=&gt;</code> يفصل بين المفتاح وقيمته.</p>
+      <div class="code-block" data-label="PHP · assigning keys directly"><pre><code>&lt;?php
+$books['title'] = 'البرمجة باستخدام PHP';
+$books['author'] = 'محمد عبدالله';
+$books['publisher'] = 'دار النشر';
+$books['isbn'] = '12-250-163';
+?&gt;</code></pre></div>
+      <div class="code-block" data-label="PHP · array with associative keys"><pre><code>&lt;?php
+$books = array(
+    'title'     =&gt; 'البرمجة باستخدام PHP',
+    'author'    =&gt; 'محمد عبدالله',
+    'publisher' =&gt; 'دار النشر',
+    'isbn'      =&gt; '12-250-163'
+);
+
+// صياغة المصفوفة المختصرة:
+$booksShort = [
+    'title' =&gt; 'البرمجة باستخدام PHP',
+    'author' =&gt; 'محمد عبدالله'
+];
+?&gt;</code></pre></div>
+      <h3>3.2 استرجاع المفتاح والقيمة باستخدام foreach</h3>
+      <p>عند الحاجة إلى عرض اسم الحقل مع قيمته نكتب متغيرين مؤقتين: الأول للمفتاح والثاني للقيمة. الصيغة <code>foreach($books as $key =&gt; $value)</code> تتيح قراءة الاثنين في كل دورة.</p>
+      <div class="code-block" data-label="PHP · foreach key and value"><pre><code>&lt;?php
+foreach ($books as $key =&gt; $value) {
+    echo '&lt;p&gt;' . $key . ' =&gt; ' . $value . '&lt;/p&gt;';
+}
+?&gt;</code></pre></div>
+      <h3>3.3 تعديل عنصر أو تفريغ المصفوفة</h3>
+      <div class="code-block" data-label="PHP · update and reset"><pre><code>&lt;?php
+$books['title'] = 'Java Programming';
+echo $books['title'];
+
+// إعادة إسناد مصفوفة فارغة إلى المتغير:
+$books = array();
+?&gt;</code></pre></div>
+      <div class="info-box"><span class="info-icon">🧠</span><div><strong>تذكّر:</strong> في المصفوفة الرقمية غالباً تسأل: «ما العنصر عند الموضع 2؟». في المصفوفة الترابطية تسأل: «ما قيمة المفتاح title؟». المفتاح يعبّر عن طريقة الوصول، وليس عن القيمة نفسها.</div></div>
+    </section>
+
+    <section id="multidimensional">
+      <span class="section-tag">Nested Arrays</span>
+      <h2>🧩 4. المصفوفات متعددة الأبعاد (Multidimensional Arrays)</h2>
+      <p>يمكن أن تكون قيمة أحد عناصر المصفوفة مصفوفة أخرى. يسمى هذا التركيب مصفوفة متعددة الأبعاد. ومن التطبيقات الشائعة تمثيل قائمة كتب؛ حيث يمثل كل عنصر مصفوفة ترابطية تحتوي بيانات كتاب واحد.</p>
+      <div class="code-block" data-label="PHP · array of book records"><pre><code>&lt;?php
+$books = array(
+    array(
+        'title' =&gt; 'البرمجة باستخدام PHP',
+        'author' =&gt; 'محمد عبدالله',
+        'publisher' =&gt; 'دار النشر',
+        'isbn' =&gt; '12-250-163'
+    ),
+    array(
+        'title' =&gt; 'مقدمة في الخوارزميات',
+        'author' =&gt; 'أحمد علي',
+        'publisher' =&gt; 'دار الشروق',
+        'isbn' =&gt; '22-433-987'
+    )
+);
+
+// رقم الفهرس أولاً، ثم المفتاح داخل المصفوفة الداخلية:
+echo $books[0]['isbn']; // 12-250-163
+echo $books[1]['isbn']; // 22-433-987
+?&gt;</code></pre></div>
+      <div class="flow-container"><div class="flow-title">كيف نقرأ التعبير $books[0]['isbn']؟</div><div class="flow-steps"><div class="flow-node">$books<small>المصفوفة الخارجية</small></div><div class="flow-arrow">→</div><div class="flow-node">[0]<small>سجل الكتاب الأول</small></div><div class="flow-arrow">→</div><div class="flow-node">['isbn']<small>مفتاح رقم ISBN</small></div><div class="flow-arrow">→</div><div class="flow-node">12-250-163<small>القيمة</small></div></div></div>
+      <div class="info-box warning"><span class="info-icon">⚠️</span><div><strong>ملاحظة على المثال المطبوع في الملف:</strong> يذكر تعليق الكود أن <code>$books[1]['isbn']</code> يعيد <code>12-250-163</code>. هذا لا يتفق مع ترتيب المثال إذا كانت أول مصفوفة داخلية عند الفهرس 0؛ عندها يكون ISBN الأول في <code>$books[0]['isbn']</code>، والثاني في <code>$books[1]['isbn']</code>. تم توضيح الفهرسة هنا حتى لا يثبت لديك ناتج غير صحيح.</div></div>
+    </section>
+
+    <section id="superglobals">
+      <span class="section-tag">PHP Superglobals • Debugging</span>
+      <h2>🌐 5. المصفوفات العامة الجاهزة واستخدام print_r()</h2>
+      <p>توفر PHP مصفوفات عامة جاهزة (Superglobals) يمكن الوصول إليها من نطاقات متعددة في التطبيق. تبدأ أسماؤها بعلامة الدولار ثم الشرطة السفلية، وتُستخدم للوصول إلى معلومات الطلب أو الخادم أو الجلسة أو الملفات المرفوعة.</p>
+      <div class="table-responsive"><table class="comparison-table"><thead><tr><th>المصفوفة</th><th>الوظيفة الأساسية</th><th>مثال على الاستخدام</th></tr></thead><tbody>
+        <tr><td><code>$_POST</code></td><td>البيانات المرسلة إلى الخادم باستخدام طريقة POST.</td><td><code>$_POST['email']</code></td></tr>
+        <tr><td><code>$_GET</code></td><td>القيم المرسلة ضمن عنوان URL أو نموذج GET.</td><td><code>$_GET['page']</code></td></tr>
+        <tr><td><code>$_SERVER</code></td><td>معلومات عن الطلب والخادم وبيئة التنفيذ.</td><td><code>$_SERVER['SCRIPT_NAME']</code></td></tr>
+        <tr><td><code>$_FILES</code></td><td>بيانات الملفات المرسلة عبر نموذج رفع الملفات.</td><td><code>$_FILES['document']</code></td></tr>
+        <tr><td><code>$_SESSION</code></td><td>بيانات جلسة المستخدم بين الطلبات بعد بدء الجلسة.</td><td><code>$_SESSION['user_id']</code></td></tr>
+      </tbody></table></div>
+      <p>في المثال التعليمي، إذا كان اسم مربع النص في نموذج HTML هو <code>address</code> وكانت طريقة الإرسال <code>POST</code>، فيمكن الوصول إلى القيمة المرسلة عن طريق <code>$_POST['address']</code>.</p>
+      <div class="code-block" data-label="HTML + PHP · field name becomes array key"><pre><code>&lt;form method="post" action="receive.php"&gt;
+    &lt;label for="address"&gt;Address:&lt;/label&gt;
+    &lt;input type="text" id="address" name="address"&gt;
+    &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+$address = $_POST['address'] ?? '';
+echo htmlspecialchars($address, ENT_QUOTES, 'UTF-8');
+?&gt;</code></pre></div>
+      <div class="info-box warning"><span class="info-icon">🔤</span><div><strong>حساسية حالة الأحرف (Case Sensitive):</strong> أسماء المصفوفات العامة تكتب كما هي تماماً، مثل <code>$_POST</code> و<code>$_SERVER</code>. لا تخلط بين الأحرف الكبيرة والصغيرة. والاسم الصحيح لمصفوفة الملفات في PHP هو <code>$_FILES</code> بالجمع؛ يظهر في جدول المصدر بصيغة <code>$_FILE</code>، وهي صيغة غير صحيحة في PHP.</div></div>
+      <h3>5.1 فحص محتويات المصفوفة باستخدام print_r()</h3>
+      <p>الدالة <code>print_r()</code> تعرض تمثيلاً مقروءاً للمصفوفة، ولذلك تفيد أثناء الفحص وتصحيح الأخطاء (Debugging). يُستحسن وضع الناتج داخل وسم <code>&lt;pre&gt;</code> للمحافظة على التنسيق.</p>
+      <div class="code-block" data-label="PHP · inspect array"><pre><code>&lt;?php
+$book = [
+    'title' =&gt; 'PHP Basics',
+    'author' =&gt; 'Mohammed',
+    'isbn' =&gt; '12-250-163'
+];
+
+echo '&lt;pre&gt;';
+print_r($book);
+echo '&lt;/pre&gt;';
+?&gt;</code></pre></div>
+      <p class="code-note">تنبيه: لا تعرض جميع محتويات المصفوفات العامة في صفحة عامة؛ فقد تتضمن بيانات جلسات أو رموزاً أو معلومات طلب حساسة.</p>
+    </section>
+
+    <section id="array-lab">
+      <span class="section-tag">تطبيق عملي • Pages 41–42</span>
+      <h2>🧪 6. تطبيق عملي: إحصاء درجات الطلاب</h2>
+      <p>يعرض الملف مثالاً يخزن درجات الطلاب في مصفوفة رقمية ثم ينتج إحصائية تتضمن عدد الدرجات، ومجموعها، وعدد الناجحين والراسبين، ومتوسط الدرجات. معيار النجاح الوارد في المثال هو 60 درجة فأكثر.</p>
+      <h3>6.1 فهم منطق الحل قبل قراءة الكود</h3>
+      <div class="flow-container"><div class="flow-title">خط سير معالجة الدرجات</div><div class="flow-steps"><div class="flow-node">مصفوفة الدرجات<small>$grades</small></div><div class="flow-arrow">→</div><div class="flow-node">تهيئة العدادات<small>total / fail / success</small></div><div class="flow-arrow">→</div><div class="flow-node">foreach<small>قراءة كل درجة</small></div><div class="flow-arrow">→</div><div class="flow-node">شرط النجاح<small>&lt; 60 أو ≥ 60</small></div><div class="flow-arrow">→</div><div class="flow-node">المتوسط والإحصائية<small>round(total / count)</small></div></div></div>
+      <ul class="bullet-list"><li><code>$count</code> يحفظ عدد الدرجات.</li><li><code>$total</code> يجمع الدرجات كلها، ويبدأ من الصفر.</li><li><code>$fail</code> يحصي الدرجات الأقل من 60.</li><li><code>$success</code> يحصي الدرجات التي تساوي 60 أو تزيد عليها.</li><li><code>$avg</code> يمثل المتوسط الحسابي بعد التقريب باستخدام <code>round()</code>.</li></ul>
+      <h3>6.2 الشفرة الكاملة وفق منطق المثال</h3>
+      <div class="code-block" data-label="PHP · grades statistics"><pre><code>&lt;?php
+$grades = array(
+    25, 64, 23, 87, 56, 38, 78, 57, 98, 95,
+    81, 67, 75, 76, 74, 82, 36, 39,
+    54, 43, 49, 65, 69, 69, 78, 17, 91
+);
+
+$count = count($grades);
+$total = 0;
+$fail = 0;
+$success = 0;
+
+foreach ($grades as $grade) {
+    $total += $grade;
+
+    if ($grade &lt; 60) {
+        $fail++;
+    }
+
+    if ($grade &gt;= 60) {
+        $success++;
+    }
+}
+
+$avg = ($count &gt; 0) ? round($total / $count) : 0;
+
+echo '&lt;fieldset&gt;';
+echo '&lt;legend&gt;إحصائية الدرجات&lt;/legend&gt;';
+echo '&lt;p&gt;عدد الدرجات: ' . $count . '&lt;/p&gt;';
+echo '&lt;p&gt;مجموع الدرجات: ' . $total . '&lt;/p&gt;';
+echo '&lt;p&gt;متوسط الدرجات: ' . $avg . '&lt;/p&gt;';
+echo '&lt;p&gt;عدد الناجحين: ' . $success . '&lt;/p&gt;';
+echo '&lt;p&gt;عدد الراسبين: ' . $fail . '&lt;/p&gt;';
+echo '&lt;/fieldset&gt;';
+?&gt;</code></pre></div>
+      <div class="table-responsive"><table class="comparison-table"><thead><tr><th>المؤشر المحسوب من بيانات المثال</th><th>الناتج</th></tr></thead><tbody><tr><td>عدد الدرجات</td><td><strong>27</strong></td></tr><tr><td>مجموع الدرجات</td><td><strong>1686</strong></td></tr><tr><td>المتوسط الحسابي بعد التقريب</td><td><strong>62</strong></td></tr><tr><td>عدد الناجحين (≥ 60)</td><td><strong>16</strong></td></tr><tr><td>عدد الراسبين (&lt; 60)</td><td><strong>11</strong></td></tr></tbody></table></div>
+      <div class="info-box success"><span class="info-icon">✅</span><div><strong>فحص منطقي مهم:</strong> يجب أن يساوي مجموع عدد الناجحين والراسبين عدد العناصر: <code>16 + 11 = 27</code>. هذا فحص اتساق بسيط يساعد على اكتشاف أخطاء العد.</div></div>
+      <h3>6.3 كيف يشغّل الملف محلياً؟</h3>
+      <p>وفق خطوات الكتاب: احفظ الملف باسم <code>grades.php</code> داخل مجلد خادم الويب المحلي <code>htdocs</code> (في بيئة XAMPP)، ثم شغّله من المتصفح عبر <span class="ltr">http://localhost/grades.php</span>. يتطلب ذلك تشغيل خادم Apache ووجود PHP؛ فتح الملف مباشرة من نظام الملفات لا ينفذ PHP.</p>
+    </section>
+
+    <section id="functions">
+      <span class="section-tag">الفصل السادس • صفحات المصدر 44–47</span>
+      <h2>⚙️ 7. الدوال في PHP (Functions)</h2>
+      <p><strong>الدالة (Function)</strong> شفرة برمجية تنفذ مهمة محددة. الفائدة الأساسية هي تجميع منطق العملية في مكان واحد ثم استدعاؤه عند الحاجة، بدلاً من تكرار الشفرة في مواضع متعددة.</p>
+      <h3>7.1 أنواع الدوال</h3>
+      <div class="cards-grid"><article class="card"><div class="card-header"><span class="card-icon">🧰</span><h4>Built-in Functions</h4></div><p>دوال جاهزة توفرها PHP، مثل <code>count()</code> و<code>trim()</code> و<code>round()</code> و<code>print_r()</code>.</p></article><article class="card"><div class="card-header"><span class="card-icon">🛠️</span><h4>User-defined Functions</h4></div><p>دوال يكتبها المبرمج لتطبيق منطق خاص بالنظام، مثل حساب مجموع رقمين أو تحويل قيمة أو التحقق من شرط.</p></article></div>
+      <h3>7.2 أجزاء الدالة وبنيتها</h3>
+      <p>يعرض الملف ثلاثة عناصر مفاهيمية ينبغي الانتباه إليها: المعطيات (Parameters)، وجسم الدالة (Body)، والقيمة المرجعة (Returning Value). وقد لا تحتاج بعض الدوال إلى معطيات أو لا تعيد قيمة.</p>
+      <div class="code-block" data-label="PHP · function skeleton"><pre><code>function function_name($arg1, $arg2)
+{
+    // Body: التعليمات التي تنفذها الدالة
+    return $result; // Returning value (عند الحاجة)
+}</code></pre></div>
+      <p>يبدأ التعريف بالكلمة المحجوزة <code>function</code>، ثم اسم الدالة، ثم القوسين اللذين يحتويان المعطيات الاختيارية، ثم جسم الدالة بين الأقواس المعقوفة. تعريف الدالة وحده لا ينفذها؛ يجب استدعاؤها باسمها مع الأقواس.</p>
+      <h3>7.3 دالة من دون معطيات</h3>
+      <div class="code-block" data-label="PHP · function without parameters"><pre><code>&lt;?php
+function writeMessage()
+{
+    echo 'إنشاء دالة بدون معطيات';
+}
+
+writeMessage(); // استدعاء الدالة
+?&gt;</code></pre></div>
+      <h3>7.4 دالة تستقبل معطيات</h3>
+      <p>المعطيات تسمح باستخدام الدالة مع قيم مختلفة. في المثال التالي تستقبل الدالة رقمين، تجمعهما، ثم تعرض الناتج مباشرة.</p>
+      <div class="code-block" data-label="PHP · function with parameters"><pre><code>&lt;?php
+function add($number1, $number2)
+{
+    $result = $number1 + $number2;
+    echo 'المجموع هو: ' . $result;
+}
+
+add(10, 20); // الناتج: 30
+?&gt;</code></pre></div>
+      <h3>7.5 إرجاع قيمة باستخدام return</h3>
+      <p>عندما نستخدم <code>return</code> تتوقف الدالة عن متابعة تنفيذ ما بعدها وتعيد القيمة إلى موضع الاستدعاء. الفرق أن الناتج يصبح متاحاً ليخزّن في متغير أو يمرر إلى عملية أخرى.</p>
+      <div class="code-block" data-label="PHP · return a value"><pre><code>&lt;?php
+function add($number1, $number2)
+{
+    $result = $number1 + $number2;
+    return $result;
+}
+
+$return_value = add(10, 20);
+echo 'المجموع هو: ' . $return_value; // 30
+?&gt;</code></pre></div>
+      <div class="concept-card"><h4>echo أم return؟</h4><p><code>echo</code> يرسل النص إلى مخرجات الصفحة. أما <code>return</code> فيعيد قيمة إلى الشفرة المستدعية؛ لذلك يكون غالباً أنسب عندما تريد بناء دوال حسابية أو منطقية يمكن إعادة استخدامها واختبارها.</p></div>
+      <h3>7.6 القيم الافتراضية للمعطيات</h3>
+      <p>يمكن إسناد قيمة افتراضية (Default Value) للمعطى. إذا استدعيت الدالة من دون تمرير تلك القيمة، تستخدم الدالة القيمة الافتراضية؛ أما إذا مررت قيمة، فتستخدم القيمة المرسلة.</p>
+      <div class="code-block" data-label="PHP · default parameters"><pre><code>&lt;?php
+function add($number1 = 30, $number2 = 40)
+{
+    return $number1 + $number2;
+}
+
+$callWithoutValues = add();       // 70
+$callWithValues = add(53, 32);   // 85
+
+echo $callWithoutValues;
+echo '&lt;br&gt;';
+echo $callWithValues;
+?&gt;</code></pre></div>
+      <div class="info-box"><span class="info-icon">🧮</span><div><strong>تحليل الناتج:</strong> الاستدعاء <code>add()</code> يستخدم 30 و40 فيكون الناتج 70. والاستدعاء <code>add(53, 32)</code> يستبدل القيم الافتراضية بالقيم الصريحة فيكون الناتج 85.</div></div>
+    </section>
+
+    <section id="scope-inclusion">
+      <span class="section-tag">Variable Scope • Reusability</span>
+      <h2>🧭 8. مجال رؤية المتغيرات وتضمين الملفات</h2>
+      <h3>8.1 مجال رؤية المتغير (Variable Scope)</h3>
+      <p>المتغير الذي يُعرّف داخل الدالة يكون محلياً (Local) في نطاق تلك الدالة، ولا يمكن استخدامه مباشرة خارجها. يشرح الكتاب ذلك بمتغير <code>$result</code> الذي يتم إنشاؤه داخل دالة <code>add()</code> ثم يحاول البرنامج طباعته خارج الدالة؛ لا تكون قيمته متاحة بهذا الشكل.</p>
+      <div class="code-block" data-label="PHP · local scope"><pre><code>&lt;?php
+function add($number1, $number2)
+{
+    $result = $number1 + $number2; // متغير محلي
+}
+
+add(53, 32);
+// لا تعتمد على $result هنا؛ فهو محلي داخل الدالة.
+?&gt;</code></pre></div>
+      <p>يشرح المصدر استخدام العبارة <code>global</code> للوصول إلى متغير معرّف في النطاق العام. بعد التصريح عنه داخل الدالة يشير الاسم إلى المتغير العام نفسه.</p>
+      <div class="code-block" data-label="PHP · global keyword"><pre><code>&lt;?php
+$result = 0;
+
+function add($number1 = 30, $number2 = 40)
+{
+    global $result;
+    $result = $number1 + $number2;
+}
+
+add(53, 32);
+echo 'قيمة المتغير هي: ' . $result; // 85
+?&gt;</code></pre></div>
+      <div class="info-box warning"><span class="info-icon">⚠️</span><div><strong>ملاحظة تصميمية:</strong> المثال يوضح آلية <code>global</code>، لكنه لا يعني أن استخدامها هو الخيار الأفضل دائماً. في البرامج الأكبر، يكون تمرير القيم وإرجاع النتائج عبر المعطيات و<code>return</code> غالباً أوضح وأسهل للاختبار وأقل اعتماداً على الحالة العامة.</div></div>
+      <h3>8.2 تضمين ملف PHP آخر (PHP File Inclusion)</h3>
+      <p>تسمح PHP بإدراج شفرة ملف في ملف آخر قبل تنفيذ الصفحة. الغرض هو إعادة استخدام المكونات المتكررة (Reusability)، مثل رأس الموقع (Header)، والقائمة (Menu)، وذيل الصفحة (Footer)، بدلاً من نسخ الشفرة نفسها في كل صفحة.</p>
+      <div class="table-responsive"><table class="comparison-table"><thead><tr><th>الدالة</th><th>إذا لم يوجد الملف المطلوب</th><th>الأثر على التنفيذ</th></tr></thead><tbody><tr><td><code>include()</code></td><td>تصدر تحذيراً (Warning).</td><td>يستمر تنفيذ بقية الصفحة عادةً.</td></tr><tr><td><code>require()</code></td><td>يصدر خطأ مميتاً (Fatal Error).</td><td>يتوقف تنفيذ البرنامج.</td></tr></tbody></table></div>
+      <p>مثال فصل القائمة في <code>menu.php</code> ثم إدراجها في <code>index.php</code>:</p>
+      <div class="code-block" data-label="menu.php"><pre><code>&lt;nav&gt;
+    &lt;a href="home.php"&gt;الرئيسية&lt;/a&gt;
+    &lt;a href="services.php"&gt;الخدمات&lt;/a&gt;
+    &lt;a href="about.php"&gt;من نحن&lt;/a&gt;
+    &lt;a href="contact.php"&gt;اتصل بنا&lt;/a&gt;
+&lt;/nav&gt;</code></pre></div>
+      <div class="code-block" data-label="index.php"><pre><code>&lt;?php require 'header.php'; ?&gt;
+&lt;?php include 'menu.php'; ?&gt;
+
+&lt;main&gt;
+    &lt;h1&gt;مرحباً بك في الموقع&lt;/h1&gt;
+    &lt;p&gt;محتوى الصفحة الرئيسية.&lt;/p&gt;
+&lt;/main&gt;
+
+&lt;?php require 'footer.php'; ?&gt;</code></pre></div>
+      <p>عند تعديل القائمة في ملف واحد، ينعكس التعديل في الصفحات التي تتضمنه. هذا يقلل التكرار ويسهّل الصيانة. ويستخدم المصدر التطبيق ذاته لفصل رأس الصفحة وذيلها في ملفين مستقلين.</p>
+    </section>
+
+    <section id="forms-basics">
+      <span class="section-tag">الفصل السابع • صفحات المصدر 54–56</span>
+      <h2>📝 9. بنية النماذج (HTML Forms) وطرائق الإرسال</h2>
+      <p>مع زيادة تعقيد تطبيقات PHP يصبح من الضروري استقبال بيانات يدخلها المستخدم. النماذج (HTML Forms) وسيلة شائعة لجمع هذه المدخلات وإرسالها إلى صفحة PHP لمعالجتها.</p>
+      <h3>9.1 المكونات الأساسية للنموذج</h3>
+      <div class="cards-grid"><article class="card"><div class="card-header"><span class="card-icon">🧭</span><h4>action</h4></div><p>تحدد الصفحة أو المسار الذي يستقبل البيانات عند إرسال النموذج.</p></article><article class="card"><div class="card-header"><span class="card-icon">🔀</span><h4>method</h4></div><p>تحدد طريقة إرسال البيانات، وأشهر القيم التعليمية هنا <code>get</code> و<code>post</code>.</p></article><article class="card"><div class="card-header"><span class="card-icon">🏷️</span><h4>name</h4></div><p>اسم الحقل الذي يستخدمه الخادم كمفتاح للوصول إلى القيمة المرسلة.</p></article><article class="card"><div class="card-header"><span class="card-icon">📨</span><h4>submit / reset</h4></div><p>زر submit لإرسال النموذج، وزر reset لإرجاع الحقول إلى قيمها الابتدائية.</p></article></div>
+      <h3>9.2 مثال نموذج اتصال</h3>
+      <div class="code-block" data-label="HTML · contact form"><pre><code>&lt;form name="contact" method="post" action="contact.php"&gt;
+    &lt;p&gt;
+        &lt;label for="name"&gt;الاسم:&lt;/label&gt;
+        &lt;input type="text" id="name" name="name"&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+        &lt;label for="email"&gt;البريد الإلكتروني:&lt;/label&gt;
+        &lt;input type="email" id="email" name="email"&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+        &lt;label for="message"&gt;الرسالة:&lt;/label&gt;
+        &lt;textarea id="message" name="message" cols="45" rows="5"&gt;&lt;/textarea&gt;
+    &lt;/p&gt;
+    &lt;button type="submit" name="send" value="1"&gt;إرسال&lt;/button&gt;
+    &lt;button type="reset"&gt;مسح&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+      <p>يتضمن المثال حقلاً نصياً للاسم، وحقل بريد إلكتروني، ومساحة نصية للرسالة، وزري الإرسال والمسح. لا يكفي أن يظهر الحقل للمستخدم؛ يجب إعطاؤه خاصية <code>name</code> حتى يمكن الوصول إلى قيمته ضمن بيانات الطلب.</p>
+      <h3>9.3 المقارنة بين GET وPOST</h3>
+      <div class="table-responsive"><table class="comparison-table"><thead><tr><th>وجه المقارنة</th><th>GET</th><th>POST</th></tr></thead><tbody>
+        <tr><td>مكان البيانات</td><td>تظهر عادةً ضمن عنوان URL كمعاملات Query Parameters.</td><td>ترسل عادةً في جسم الطلب (Request Body)، ولا تظهر في شريط العنوان.</td></tr>
+        <tr><td>السجل والمشاركة</td><td>يمكن حفظ الرابط أو وضعه في المفضلة أو مشاركته بما يتضمنه من معاملات.</td><td>لا يتحول محتوى الجسم عادةً إلى رابط قابل للمشاركة؛ وقد يعرض المتصفح تحذيراً عند إعادة إرسال النموذج.</td></tr>
+        <tr><td>طول البيانات</td><td>محدود عملياً بطول URL الذي تسمح به المتصفحات والخوادم.</td><td>قد يناسب أجسام طلب أكبر، لكن الحجم يخضع لإعدادات الخادم والتطبيق.</td></tr>
+        <tr><td>الاستخدام المعتاد</td><td>طلب بيانات أو تحديد صفحة/بحث/مرشح لا يغير حالة الخادم.</td><td>إرسال بيانات لمعالجتها أو إنشاء مورد أو تنفيذ عملية تغير حالة التطبيق.</td></tr>
+        <tr><td>الظهور في URL</td><td>القيم جزء من URL، ولذلك قد تظهر في السجل وسجلات الخادم أو الإحالات.</td><td>القيم ليست في URL، لكنها ليست سرية تلقائياً؛ قد تسجلها الأنظمة أو تكشفها ثغرات التطبيق.</td></tr>
+        <tr><td>التشفير</td><td>لا يشفّر GET البيانات بذاته.</td><td>لا يشفّر POST البيانات بذاته أيضاً؛ يستخدم HTTPS/TLS لحماية النقل.</td></tr>
+      </tbody></table></div>
+      <div class="info-box warning"><span class="info-icon">🔐</span><div><strong>تصحيح أمني أساسي مقارنة بعبارة الكتاب:</strong> يربط المصدر POST بالبيانات المشفرة ويصفه بأنه أصعب في العبث. الصحيح أن POST يضع البيانات عادة في جسم الطلب ولا يخفيها بعنوان URL، لكنه لا يشفرها ولا يثبت سلامتها من تلقاء نفسه. التشفير أثناء النقل يوفره HTTPS/TLS. كما أن اختيار POST لا يعوض التحقق من المدخلات، أو التفويض، أو الحماية من CSRF.</div></div>
+    </section>
+
+    <section id="form-processing">
+      <span class="section-tag">Request Processing • Same-page Forms</span>
+      <h2>🔄 10. قراءة بيانات النموذج ومعالجتها</h2>
+      <p>تحدد قيمة الخاصية <code>method</code> المصفوفة العامة التي تستقبل القيم: إذا كانت <code>post</code> نقرأ من <code>$_POST</code>، وإذا كانت <code>get</code> نقرأ من <code>$_GET</code>. اسم المفتاح داخل المصفوفة هو قيمة الخاصية <code>name</code> للحقل في HTML.</p>
+      <div class="flow-container"><div class="flow-title">من عنصر HTML إلى مفتاح PHP</div><div class="flow-steps"><div class="flow-node">input name="email"<small>في HTML Form</small></div><div class="flow-arrow">→</div><div class="flow-node">method="post"<small>تحديد نوع الطلب</small></div><div class="flow-arrow">→</div><div class="flow-node">$_POST['email']<small>قراءة القيمة في PHP</small></div><div class="flow-arrow">→</div><div class="flow-node">Validation / Processing<small>التحقق والمعالجة</small></div></div></div>
+      <h3>10.1 إرسال البيانات إلى صفحة مستقلة</h3>
+      <p>في مثال الكتاب، يحتوي <code>contact.html</code> على النموذج، ويحدد <code>action="contact.php"</code> الصفحة التي ستستقبل البيانات. تستخرج الصفحة المستقبلة الاسم والبريد والرسالة من <code>$_POST</code>.</p>
+      <div class="code-block" data-label="contact.php · receive submitted data"><pre><code>&lt;?php
+$name = $_POST['name'] ?? '';
+$email = $_POST['email'] ?? '';
+$message = $_POST['message'] ?? '';
+
+// عند عرض مدخلات المستخدم، اهربها لتقليل خطر HTML injection / XSS.
+echo '&lt;p&gt;الاسم: ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '&lt;/p&gt;';
+echo '&lt;p&gt;البريد: ' . htmlspecialchars($email, ENT_QUOTES, 'UTF-8') . '&lt;/p&gt;';
+echo '&lt;p&gt;الرسالة: ' . nl2br(htmlspecialchars($message, ENT_QUOTES, 'UTF-8')) . '&lt;/p&gt;';
+?&gt;</code></pre></div>
+      <h3>10.2 إرسال النموذج إلى الصفحة نفسها</h3>
+      <p>قد يكون من المفيد أن تعالج الصفحة النموذج نفسه الذي يعرضه المستخدم؛ لأن ذلك يسمح بإعادة عرض النموذج والاحتفاظ بالقيم عند حدوث خطأ. يوضح المصدر استخدام <code>$_SERVER['SCRIPT_NAME']</code> داخل خاصية <code>action</code> للإشارة إلى الصفحة الحالية.</p>
+      <div class="code-block" data-label="PHP + HTML · self-processing form"><pre><code>&lt;?php
+$errors = [];
+$name = '';
+$email = '';
+$message = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' &amp;&amp; array_key_exists('send', $_POST)) {
+    $name = trim($_POST['name'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $message = trim($_POST['message'] ?? '');
+
+    if ($name === '') {
+        $errors[] = 'الاسم مطلوب.';
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = 'البريد الإلكتروني غير صالح.';
+    }
+
+    if (!$errors) {
+        echo '&lt;p&gt;تم استلام النموذج بنجاح.&lt;/p&gt;';
+    }
+}
+?&gt;
+
+&lt;form method="post"
+      action="&lt;?= htmlspecialchars($_SERVER['SCRIPT_NAME'], ENT_QUOTES, 'UTF-8') ?&gt;"&gt;
+    &lt;label&gt;الاسم
+        &lt;input type="text" name="name"
+               value="&lt;?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?&gt;"&gt;
+    &lt;/label&gt;
+    &lt;label&gt;البريد الإلكتروني
+        &lt;input type="email" name="email"
+               value="&lt;?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?&gt;"&gt;
+    &lt;/label&gt;
+    &lt;label&gt;الرسالة
+        &lt;textarea name="message"&gt;&lt;?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?&gt;&lt;/textarea&gt;
+    &lt;/label&gt;
+    &lt;button type="submit" name="send" value="1"&gt;إرسال&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+      <p>الشرط يتحقق من أن الطلب الحالي POST وأن مفتاح <code>send</code> موجود في <code>$_POST</code>. بهذه الطريقة لا ينفذ منطق المعالجة عند فتح الصفحة لأول مرة دون إرسال النموذج.</p>
+      <h3>10.3 وظيفة array_key_exists()</h3>
+      <p>تستقبل الدالة معطيين: مفتاحاً، ثم مصفوفة. تعيد <code>true</code> إذا كان المفتاح موجوداً في المصفوفة حتى لو كانت قيمته <code>null</code>، وتعيد <code>false</code> إذا لم يكن موجوداً. في مثال الكتاب المفتاح هو <code>send</code> والمصفوفة هي <code>$_POST</code>.</p>
+      <div class="code-block" data-label="PHP · array_key_exists"><pre><code>&lt;?php
+if (array_key_exists('send', $_POST)) {
+    // المستخدم أرسل النموذج الذي يحمل زر send
+}
+?&gt;</code></pre></div>
+    </section>
+
+    <section id="radio-protection">
+      <span class="section-tag">Radio Inputs • Access Control</span>
+      <h2>🛡️ 11. أزرار الاختيار (Radio) ومفهوم حماية الصفحة</h2>
+      <h3>11.1 التعامل مع عناصر Radio</h3>
+      <p>تستخدم أزرار الاختيار عندما يجب على المستخدم اختيار قيمة واحدة من مجموعة خيارات مترابطة، مثل اختيار نوع الحساب أو تحديد خيار واحد. يجب أن تحمل الخيارات التابعة للمجموعة نفسها قيمة <code>name</code> واحدة، بينما تختلف قيمة <code>value</code> لكل خيار. يمكن تحديد خيار افتراضي باستخدام الخاصية <code>checked</code>.</p>
+      <div class="code-block" data-label="HTML · radio group"><pre><code>&lt;form method="post" action="profile.php"&gt;
+    &lt;label&gt;
+        &lt;input type="radio" name="account_type" value="student" checked&gt;
+        طالب
+    &lt;/label&gt;
+    &lt;label&gt;
+        &lt;input type="radio" name="account_type" value="staff"&gt;
+        موظف
+    &lt;/label&gt;
+    &lt;button type="submit"&gt;إرسال&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+$accountType = $_POST['account_type'] ?? null;
+?&gt;</code></pre></div>
+      <div class="info-box"><span class="info-icon">📌</span><div><strong>النقطة المحورية:</strong> توحيد <code>name</code> يجعل الخيارات مجموعة واحدة، أما <code>value</code> فهي القيمة التي يستقبلها PHP. ويحدد <code>checked</code> اختياراً افتراضياً قبل تفاعل المستخدم.</div></div>
+      <h3>11.2 حماية صفحة ويب من الوصول المباشر</h3>
+      <p>يعرض المصدر سيناريو صفحتي <code>login.php</code> و<code>admin.php</code>: يفترض أن يصل المستخدم إلى صفحة الإدارة بعد المرور بصفحة الدخول، وألا ينجح فتح صفحة الإدارة بمجرد كتابة عنوانها مباشرة. ويستخدم المثال <code>array_key_exists('login', $_POST)</code> للتمييز بين إرسال نموذج الدخول وفتح الصفحة دون إرسال.</p>
+      <div class="flow-container"><div class="flow-title">التسلسل الذي يوضحه المثال التعليمي</div><div class="flow-steps"><div class="flow-node">login.php<small>نموذج اسم المستخدم وكلمة المرور</small></div><div class="flow-arrow">→</div><div class="flow-node">POST<small>إرسال النموذج</small></div><div class="flow-arrow">→</div><div class="flow-node">admin.php<small>استقبال محاولة الدخول</small></div></div></div>
+      <div class="code-block" data-label="PHP · conceptual check from the lecture"><pre><code>&lt;?php
+if (array_key_exists('login', $_POST)) {
+    echo 'تم إرسال نموذج الدخول؛ نفّذ التحقق من بيانات الاعتماد.';
+} else {
+    echo 'يجب إرسال نموذج الدخول أولاً.';
+}
+?&gt;</code></pre></div>
+      <div class="info-box warning"><span class="info-icon">🚨</span><div><strong>هذا الفحص ليس نظام مصادقة أو تفويض حقيقياً.</strong> وجود مفتاح <code>login</code> في الطلب لا يثبت هوية المستخدم ولا يثبت صلاحياته؛ يستطيع المهاجم إرسال طلب مصطنع. الحماية الفعلية تتطلب التحقق من اسم المستخدم وكلمة المرور على الخادم، ثم إنشاء جلسة موثوقة، والتحقق من صلاحية المستخدم في كل طلب إلى الصفحة المحمية.</div></div>
+      <h3>الكود التعليمي لصفحة الدخول والصفحة الإدارية</h3>
+      <p>هذا تمثيل للآلية الواردة في الكتاب: نموذج الدخول يرسل إلى <code>admin.php</code>، وتفحص الصفحة وجود مفتاح زر الدخول. وهو يوضح شرط الإرسال فقط، ولا يغني عن التحقق من بيانات الاعتماد.</p>
+      <div class="code-block" data-label="login.php · login form"><pre><code>&lt;form method="post" action="admin.php"&gt;
+    &lt;p&gt;
+        &lt;label for="user_name"&gt;اسم المستخدم&lt;/label&gt;
+        &lt;input type="text" name="user_name" id="user_name"&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+        &lt;label for="password"&gt;كلمة المرور&lt;/label&gt;
+        &lt;input type="password" name="password" id="password"&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+        &lt;input type="checkbox" name="remember_me" id="remember_me"&gt;
+        &lt;label for="remember_me"&gt;تذكرني&lt;/label&gt;
+    &lt;/p&gt;
+    &lt;button type="submit" name="login" value="1"&gt;دخول&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+      <div class="code-block" data-label="admin.php · lecture's key check"><pre><code>&lt;?php
+if (array_key_exists('login', $_POST)) {
+    echo '&lt;h1&gt;تم إرسال نموذج الدخول&lt;/h1&gt;';
+} else {
+    echo 'يجب الدخول من خلال النموذج أولاً.';
+}
+?&gt;</code></pre></div>
+      <h3>مثال أقوى للتحقق من جلسة وصلاحية</h3>
+      <div class="code-block" data-label="PHP · server-side authorization pattern"><pre><code>&lt;?php
+session_start();
+
+if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'admin') {
+    http_response_code(403);
+    exit('غير مصرح بالوصول.');
+}
+
+// تابع عرض صفحة الإدارة بعد التحقق من الجلسة والدور.
+?&gt;</code></pre></div>
+    </section>
+
+    <section id="dynamic-links">
+      <span class="section-tag">Query String • String Functions</span>
+      <h2>🔗 12. الروابط التفاعلية (Dynamic Links) والدالة trim()</h2>
+      <h3>12.1 إرسال قيم من خلال رابط تشعبي</h3>
+      <p>يمكن تمرير معلومات إلى صفحة PHP عبر رابط HTML من خلال سلسلة الاستعلام (Query String). يبدأ الجزء الذي يحمل المعاملات بعلامة الاستفهام <code>?</code>، وتفصل علامة يساوي بين المفتاح والقيمة، بينما تفصل علامة <code>&amp;</code> بين المعاملات المتعددة. تصل هذه القيم عادةً إلى <code>$_GET</code>.</p>
+      <div class="code-block" data-label="HTML · dynamic link"><pre><code>&lt;a href="dynamicLinks.php?firstName=Ahmad&amp;lastName=Ali"&gt;
+    عرض بيانات المستخدم
+&lt;/a&gt;</code></pre></div>
+      <div class="code-block" data-label="PHP · read GET parameters"><pre><code>&lt;?php
+if (array_key_exists('firstName', $_GET)
+    &amp;&amp; array_key_exists('lastName', $_GET)) {
+
+    $firstName = $_GET['firstName'];
+    $lastName = $_GET['lastName'];
+
+    echo '&lt;h2&gt;مرحباً ' .
+         htmlspecialchars($firstName . ' ' . $lastName, ENT_QUOTES, 'UTF-8') .
+         '&lt;/h2&gt;';
+}
+?&gt;</code></pre></div>
+      <p>عند فتح الرابط السابق تكون المفاتيح <code>firstName</code> و<code>lastName</code> متاحة داخل <code>$_GET</code> بقيمتيهما. يجب ترميز القيم عند بناء URL باستخدام <code>urlencode()</code> أو <code>http_build_query()</code> عند التعامل مع بيانات قد تتضمن مسافات أو محارف خاصة.</p>
+      <div class="info-box warning"><span class="info-icon">🔒</span><div><strong>لا تمرر كلمات المرور أو الرموز السرية في Query String.</strong> قد تظهر القيم في سجل المتصفح، وسجلات الخادم، وسجلات الوسائط الوسيطة أو في رابط تمت مشاركته. استخدم POST للبيانات المرسلة في جسم الطلب عند الحاجة، مع HTTPS وبقية ضوابط الحماية.</div></div>
+      <h3>12.2 الدالة trim()</h3>
+      <p>الدالة <code>trim()</code> من الدوال المضمنة في PHP، وتزيل محارف المسافة البيضاء من بداية النص ونهايته. تستخدم كثيراً لتنظيف مدخلات المستخدم قبل التحقق منها أو مقارنتها أو حفظها. لا تزيل المسافات الموجودة بين الكلمات.</p>
+      <div class="code-block" data-label="PHP · trim"><pre><code>&lt;?php
+$str = '   a b c   ';
+echo trim($str); // 'a b c'
+?&gt;</code></pre></div>
+      <div class="concept-card"><h4>ترتيب عملي لمعالجة حقل نصي</h4><p>استقبل القيمة → طبّق <code>trim()</code> لإزالة الفراغات الطرفية → تحقق من صحتها وفق قواعد الحقل → خزّنها أو اعرضها بعد تهريبها عند الإخراج باستخدام <code>htmlspecialchars()</code>.</p></div>
+    </section>
+
+    <section id="registration-lab">
+      <span class="section-tag">تطبيق عملي • Pages 63–66</span>
+      <h2>🧰 13. تطبيق التسجيل متعدد المراحل (Registration Workflow)</h2>
+      <p>ينفذ التطبيق العملي في نهاية الفصل السابع نموذج تسجيل زائر جديد، ويشترط موافقة الزائر على شروط التسجيل قبل إظهار حقول البيانات. يتكون السيناريو من ثلاث حالات رئيسية كما توضح الصفحات الأخيرة من الملف.</p>
+      <div class="flow-container"><div class="flow-title">مراحل نموذج التسجيل</div><div class="flow-steps"><div class="flow-node">1. الشروط والأحكام<small>عرض الشروط ومربع الموافقة</small></div><div class="flow-arrow">→</div><div class="flow-node">2. بيانات التسجيل<small>الاسم والبريد واسم المستخدم وكلمة المرور</small></div><div class="flow-arrow">→</div><div class="flow-node">3. تأكيد الإرسال<small>معالجة الحقول وإظهار نتيجة التسجيل</small></div></div></div>
+      <h3>13.1 منطق الانتقال بين الحالات</h3>
+      <div class="accordion">
+        <div class="accordion-item open"><button class="accordion-header" type="button" aria-expanded="true"><span>الحالة الأولى: لم تتم الموافقة بعد</span><span class="accordion-icon">⌄</span></button><div class="accordion-body"><p>إذا لم يوجد المفتاح <code>agreement</code> في <code>$_POST</code> ولم يوجد مفتاح الإرسال النهائي <code>register</code>، يعرض البرنامج نص الشروط ومربع اختيار للموافقة.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span>الحالة الثانية: تمت الموافقة ولم يُرسل التسجيل</span><span class="accordion-icon">⌄</span></button><div class="accordion-body"><p>إذا وُجد المفتاح <code>agreement</code> ولم يوجد <code>register</code>، يعرض البرنامج نموذج البيانات: الاسم، البريد الإلكتروني، اسم المستخدم، وكلمة المرور، ثم زر إتمام التسجيل.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span>الحالة الثالثة: تم إرسال بيانات التسجيل</span><span class="accordion-icon">⌄</span></button><div class="accordion-body"><p>بعد وجود المفتاح <code>register</code> يقرأ البرنامج القيم من <code>$_POST</code> ويعرض نتيجة المعالجة. التطبيق المطبوع في الملف توضيحي ويحتاج إلى تحقق إضافي قبل استخدامه كنظام تسجيل فعلي.</p></div></div>
+      </div>
+      <h3>13.2 تمثيل تعليمي لتتابع الشروط</h3>
+      <div class="code-block" data-label="PHP · simplified registration states"><pre><code>&lt;?php
+if (!array_key_exists('agreement', $_POST)
+    &amp;&amp; !array_key_exists('register', $_POST)) {
+    // الحالة الأولى: اعرض شروط التسجيل ومربع الموافقة.
+
+} elseif (array_key_exists('agreement', $_POST)
+          &amp;&amp; !array_key_exists('register', $_POST)) {
+    // الحالة الثانية: اعرض نموذج بيانات الزائر.
+
+} elseif (array_key_exists('register', $_POST)) {
+    // الحالة الثالثة: تحقق من البيانات ثم أكمل التسجيل.
+}
+?&gt;</code></pre></div>
+      <h3>13.3 مثال تنفيذي متكامل لتدفق التسجيل</h3>
+      <p>يجمع المثال التالي المراحل الثلاث في ملف PHP واحد: عرض الشروط، ثم نموذج البيانات بعد الموافقة، ثم عرض تأكيد بعد التحقق. لا يتصل المثال بقاعدة بيانات؛ وهو يوضح تدفق النموذج فقط.</p>
+      <div class="code-block" data-label="register.php · complete three-stage flow"><pre><code>&lt;?php
+function h($value) {
+    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+}
+
+$isPost = $_SERVER['REQUEST_METHOD'] === 'POST';
+$hasAgreement = $isPost &amp;&amp; isset($_POST['agreement']);
+$registerClicked = $isPost &amp;&amp; isset($_POST['register']);
+$errors = [];
+$registered = false;
+$name = trim($_POST['name'] ?? '');
+$email = trim($_POST['email'] ?? '');
+$username = trim($_POST['username'] ?? '');
+$password = $_POST['password'] ?? '';
+
+if ($registerClicked) {
+    if (!$hasAgreement) {
+        $errors[] = 'يجب الموافقة على شروط التسجيل.';
+    }
+    if ($name === '') {
+        $errors[] = 'الاسم مطلوب.';
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = 'البريد الإلكتروني غير صالح.';
+    }
+    if ($username === '') {
+        $errors[] = 'اسم المستخدم مطلوب.';
+    }
+    if (strlen($password) &lt; 10) {
+        $errors[] = 'يجب ألا تقل كلمة المرور عن 10 محارف.';
+    }
+
+    if (!$errors) {
+        // عند الحفظ في قاعدة البيانات، خزّن ناتج password_hash فقط.
+        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+        $registered = true;
+    }
+}
+?&gt;
+
+&lt;?php if ($registered): ?&gt;
+    &lt;h2&gt;اكتمل استلام طلب التسجيل&lt;/h2&gt;
+    &lt;p&gt;الاسم: &lt;?= h($name) ?&gt;&lt;/p&gt;
+    &lt;p&gt;اسم المستخدم: &lt;?= h($username) ?&gt;&lt;/p&gt;
+    &lt;p&gt;البريد: &lt;?= h($email) ?&gt;&lt;/p&gt;
+    &lt;!-- لا تعرض كلمة المرور ولا قيمة passwordHash --&gt;
+
+&lt;?php elseif ($hasAgreement || $registerClicked): ?&gt;
+    &lt;?php foreach ($errors as $error): ?&gt;
+        &lt;p&gt;&lt;?= h($error) ?&gt;&lt;/p&gt;
+    &lt;?php endforeach; ?&gt;
+    &lt;form method="post"&gt;
+        &lt;input type="hidden" name="agreement" value="yes"&gt;
+        &lt;label&gt;الاسم
+            &lt;input name="name" value="&lt;?= h($name) ?&gt;" required&gt;
+        &lt;/label&gt;
+        &lt;label&gt;البريد الإلكتروني
+            &lt;input type="email" name="email" value="&lt;?= h($email) ?&gt;" required&gt;
+        &lt;/label&gt;
+        &lt;label&gt;اسم المستخدم
+            &lt;input name="username" value="&lt;?= h($username) ?&gt;" required&gt;
+        &lt;/label&gt;
+        &lt;label&gt;كلمة المرور
+            &lt;input type="password" name="password" required&gt;
+        &lt;/label&gt;
+        &lt;button type="submit" name="register" value="1"&gt;إتمام التسجيل&lt;/button&gt;
+    &lt;/form&gt;
+
+&lt;?php else: ?&gt;
+    &lt;p&gt;شروط التسجيل: استخدام البيانات الصحيحة وعدم إساءة استخدام الموقع.&lt;/p&gt;
+    &lt;form method="post"&gt;
+        &lt;label&gt;
+            &lt;input type="checkbox" name="agreement" value="yes" required&gt;
+            أوافق على شروط التسجيل
+        &lt;/label&gt;
+        &lt;button type="submit" name="accept_agreement" value="1"&gt;الموافقة والمتابعة&lt;/button&gt;
+    &lt;/form&gt;
+&lt;?php endif; ?&gt;</code></pre></div>
+      <div class="info-box warning"><span class="info-icon">🔑</span><div><strong>معالجة كلمة المرور:</strong> يقرأ المثال التعليمي كلمة المرور ويطبعها ضمن نتيجة الصفحة. هذا غير مناسب في تطبيق حقيقي. لا تعرض كلمة المرور ولا تخزنها كنص صريح؛ استخدم <code>password_hash()</code> للتخزين و<code>password_verify()</code> للتحقق، مع التحقق من المدخلات وحماية الجلسة.</div></div>
+    </section>
+
+    <section id="security-notes">
+      <span class="section-tag">Security Review • نقاط تدقيق</span>
+      <h2>⚠️ 14. الملاحظات الأمنية والتصحيحات التقنية</h2>
+      <p>تقدم المحاضرة أساسيات مهمة في PHP، لكن بعض الأمثلة صيغت للتعليم الأولي ولا ينبغي اعتمادها كما هي في تطبيق مكشوف على الإنترنت. هذه أبرز النقاط التي ينبغي فصلها عن المفاهيم الأساسية:</p>
+      <div class="table-responsive"><table class="comparison-table"><thead><tr><th>النقطة في المثال أو الشرح</th><th>التفسير التقني الدقيق</th><th>الممارسة المناسبة</th></tr></thead><tbody>
+        <tr><td>اعتبار POST مشفراً</td><td>POST يحدد موضع البيانات في جسم الطلب، ولا ينفذ تشفيراً بحد ذاته.</td><td>استخدم HTTPS/TLS، ولا تعتبر ذلك بديلاً عن التحقق والتفويض.</td></tr>
+        <tr><td>اعتبار POST حماية من العبث</td><td>يمكن للعميل تعديل جسم POST وإنشاء طلبات يدوياً.</td><td>تحقق من كل قيمة وصلاحية على الخادم، ولا تثق بواجهة المتصفح.</td></tr>
+        <tr><td>الاعتماد على وجود مفتاح login</td><td>وجود مفتاح في الطلب يثبت إرسال حقل فقط، لا يثبت هوية المستخدم.</td><td>مصادقة فعلية ثم جلسة آمنة وفحص الصلاحيات لكل مورد محمي.</td></tr>
+        <tr><td>طباعة مدخلات المستخدم مباشرة</td><td>قد يؤدي ذلك إلى حقن HTML أو JavaScript مثل XSS.</td><td>استخدم <code>htmlspecialchars()</code> عند عرض النص داخل HTML.</td></tr>
+        <tr><td>طباعة كلمة المرور</td><td>تكشف السر للمستخدمين أو السجلات أو لقطات الشاشة.</td><td>لا تعرضها؛ استخدم <code>password_hash()</code> و<code>password_verify()</code>.</td></tr>
+        <tr><td>استخدام $_FILE للتحميل</td><td>اسم مصفوفة الملفات في PHP هو <code>$_FILES</code>.</td><td>تحقق من نوع الملف وحجمه واسمه ومحتواه ومكان تخزينه.</td></tr>
+        <tr><td>الخلط في فهرس الكتب</td><td>أول عنصر رقمي يبدأ عادةً بالمفتاح 0.</td><td>راجع ترتيب العناصر قبل تفسير الوصول مثل <code>$books[0]['isbn']</code>.</td></tr>
+      </tbody></table></div>
+      <div class="concept-card warning-border"><h4>قاعدة أمنية جامعة</h4><p>كل بيانات قادمة من المتصفح غير موثوقة حتى يتم التحقق منها في الخادم. لا تعِد استخدام قيمة مدخلة في استعلام أو HTML أو قرار صلاحية قبل تطبيق الضوابط المناسبة للسياق.</p></div>
+    </section>
+
+    <section id="review">
+      <span class="section-tag">Exam Review • Quick Summary</span>
+      <h2>📌 15. بنك المراجعة والملخص الختامي</h2>
+      <h3>15.1 أسئلة نهاية الفصول الواردة في الملف مع إجابات إرشادية</h3>
+      <div class="accordion">
+        <div class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span>الفصل الخامس: ما الفرق بين المصفوفة المفهرسة والرقمية؟</span><span class="accordion-icon">⌄</span></button><div class="accordion-body"><p>في الاستعمال التمهيدي في PHP، غالباً يقصد بالمصفوفة المفهرسة (Indexed Array) المصفوفة التي تستخدم مفاتيح رقمية، وهي نفسها التي يسميها الملف المصفوفة الرقمية (Numeric Array). أما المصفوفة الترابطية فتستخدم مفاتيح نصية.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span>الفصل الخامس: اطبع مصفوفة fruit باستخدام do-while</span><span class="accordion-icon">⌄</span></button><div class="accordion-body"><div class="code-block" data-label="PHP · do-while exercise"><pre><code>&lt;?php
+$fruit = array('Apple', 'Orange', 'Pineapple', 'Strawberry');
+$i = 0;
+$length = count($fruit);
+
+do {
+    echo $fruit[$i] . '&lt;br&gt;';
+    $i++;
+} while ($i &lt; $length);
+?&gt;</code></pre></div><p>تبدأ حلقة do-while بتنفيذ جسم الحلقة مرة واحدة، ثم تختبر الشرط. ولهذا نهيئ الفهرس عند الصفر ونزيده في كل دورة.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span>الفصل الخامس: كيف نعرف حجم المصفوفة؟ وكيف نغير العنصر الثالث إلى Banana؟</span><span class="accordion-icon">⌄</span></button><div class="accordion-body"><p>نستخدم <code>count($fruit)</code> أو <code>sizeof($fruit)</code>. وبما أن الفهرسة تبدأ من الصفر فإن العنصر الثالث مفتاحه 2:</p><div class="code-block" data-label="PHP · answer"><pre><code>echo count($fruit);
+$fruit[2] = 'Banana';</code></pre></div></div></div>
+        <div class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span>الفصل السادس: ما أنواع الدوال في PHP؟</span><span class="accordion-icon">⌄</span></button><div class="accordion-body"><p>الدوال المبنية مسبقاً (Built-in)، مثل <code>count()</code> و<code>trim()</code>، والدوال التي يعرفها المستخدم (User-defined)، مثل <code>add()</code> التي يكتبها المبرمج لتنفيذ عملية الجمع.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span>الفصل السادس: ما الفرق بين include وrequire؟</span><span class="accordion-icon">⌄</span></button><div class="accordion-body"><p>كلتاهما تضمنان ملفاً آخر. عند فشل العثور على الملف، تصدر <code>include</code> تحذيراً ويستمر التنفيذ عادةً، بينما يؤدي فشل <code>require</code> إلى خطأ مميت وإيقاف التنفيذ.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span>الفصل السادس: ما فائدة وضع المحتوى المتكرر في ملفات مستقلة؟</span><span class="accordion-icon">⌄</span></button><div class="accordion-body"><p>تقليل تكرار الشفرة، وتوحيد شكل الصفحات، وتسهيل تحديث وصيانة الأجزاء المشتركة مثل رأس الصفحة والقائمة وذيل الموقع.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span>الفصل السادس: كيف نصمم دالة لتحويل الدولار الأسترالي إلى الريال السعودي بسعر متغير؟</span><span class="accordion-icon">⌄</span></button><div class="accordion-body"><p>نجعل سعر الصرف معطى للدالة بدلاً من تثبيته داخلها، حتى يمكن تمرير السعر الحديث عند كل استدعاء:</p><div class="code-block" data-label="PHP · exchange function"><pre><code>function convertAudToSar($audAmount, $exchangeRate)
+{
+    return $audAmount * $exchangeRate;
+}
+
+$amountInSar = convertAudToSar(100, $currentRate);</code></pre></div><p>القيمة الفعلية لـ <code>$currentRate</code> يجب أن تأتي من مصدر سعر صرف موثوق وحديث، ولا يحددها هذا المثال.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span>الفصل السابع: ما الفرق بين GET وPOST؟</span><span class="accordion-icon">⌄</span></button><div class="accordion-body"><p>GET يرسل المعاملات عادةً ضمن URL، ولذلك تكون قابلة للظهور والمشاركة والتخزين في السجل. POST يرسل البيانات عادةً في جسم الطلب. لا واحد منهما يشفّر البيانات بمفرده؛ HTTPS/TLS يوفر حماية النقل.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span>الفصل السابع: ما وظيفة array_key_exists وtrim؟</span><span class="accordion-icon">⌄</span></button><div class="accordion-body"><p><code>array_key_exists($key, $array)</code> تختبر وجود مفتاح في مصفوفة. أما <code>trim($string)</code> فتزيل المسافات البيضاء من بداية النص ونهايته.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span>الفصل السابع: كيف نربط Radio ضمن مجموعة واحدة؟ وأين تحفظ قيم الرابط التفاعلي؟</span><span class="accordion-icon">⌄</span></button><div class="accordion-body"><p>نعطي عناصر Radio المترابطة قيمة <code>name</code> واحدة، وتختلف قيم <code>value</code>. أما قيم Query String التي ترسل عبر رابط تشعبي فتصل عادةً إلى المصفوفة العامة <code>$_GET</code>.</p></div></div>
+      </div>
+      <h3>15.2 ملخص سريع للمفاهيم</h3>
+      <div class="summary-grid">
+        <div class="summary-item"><strong>Array</strong><span>مجموعة عناصر؛ لكل عنصر مفتاح وقيمة.</span></div>
+        <div class="summary-item"><strong>Numeric Array</strong><span>مفاتيح رقمية غالباً تبدأ من 0.</span></div>
+        <div class="summary-item"><strong>Associative Array</strong><span>مفاتيح نصية ذات معنى.</span></div>
+        <div class="summary-item"><strong>foreach</strong><span>المرور على العناصر دون إدارة الفهرس يدوياً.</span></div>
+        <div class="summary-item"><strong>Function</strong><span>منطق يعاد استخدامه مع parameters وreturn.</span></div>
+        <div class="summary-item"><strong>Scope</strong><span>المتغير المحلي ينتمي إلى نطاق الدالة.</span></div>
+        <div class="summary-item"><strong>include / require</strong><span>تضمين ملف مع اختلاف سلوك الخطأ.</span></div>
+        <div class="summary-item"><strong>GET / POST</strong><span>طرائق إرسال بيانات إلى الخادم.</span></div>
+        <div class="summary-item"><strong>trim()</strong><span>إزالة المسافات البيضاء الطرفية.</span></div>
+      </div>
+      <div class="concept-card success-border"><h4>اختبر نفسك قبل الانتقال</h4><p>يجب أن تستطيع كتابة مصفوفة رقمية وترابطية، واستخدام <code>foreach</code> مع المفتاح والقيمة، وشرح <code>return</code> وScope، والتمييز بين <code>include</code> و<code>require</code>، وقراءة قيمة حقل من <code>$_POST</code> أو <code>$_GET</code>، وشرح لماذا لا تكفي طريقة POST لحماية البيانات.</p></div>
+    </section>
+
+    <section id="flashcards">
+      <span class="section-tag">Active Recall</span>
+      <h2>🗂️ 16. بطاقات الاستذكار السريعة</h2>
+      <p>اضغط على البطاقة لإظهار الإجابة، ثم حاول شرح المفهوم بصوتك قبل الانتقال إلى البطاقة التالية.</p>
+      <div class="flashcards-grid">
+        <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-front">ما مكوّنا عنصر المصفوفة؟<span class="hint">انقر لقلب البطاقة</span></span><span class="flashcard-back">المفتاح (Key) الذي يحدد الوصول إلى العنصر، والقيمة (Value) التي تمثل البيانات.</span></span></button>
+        <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-front">من أي رقم تبدأ الفهرسة المعتادة؟<span class="hint">انقر لقلب البطاقة</span></span><span class="flashcard-back">من الصفر؛ لذلك يكون مفتاح العنصر الثالث هو 2.</span></span></button>
+        <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-front">ماذا تفعل foreach؟<span class="hint">انقر لقلب البطاقة</span></span><span class="flashcard-back">تمر على عناصر المصفوفة تباعاً، ويمكنها إتاحة المفتاح والقيمة معاً.</span></span></button>
+        <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-front">ما فائدة count()؟<span class="hint">انقر لقلب البطاقة</span></span><span class="flashcard-back">حساب عدد عناصر المصفوفة.</span></span></button>
+        <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-front">ما الفرق بين echo وreturn؟<span class="hint">انقر لقلب البطاقة</span></span><span class="flashcard-back">echo يعرض المخرجات، وreturn يعيد قيمة إلى موضع استدعاء الدالة.</span></span></button>
+        <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-front">ما الفرق بين include وrequire؟<span class="hint">انقر لقلب البطاقة</span></span><span class="flashcard-back">include يصدر Warning عند غياب الملف ويستمر عادةً، أما require فيوقف التنفيذ بخطأ مميت.</span></span></button>
+        <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-front">أين تُقرأ بيانات POST؟<span class="hint">انقر لقلب البطاقة</span></span><span class="flashcard-back">من المصفوفة العامة $_POST باستخدام اسم الحقل كالمفتاح.</span></span></button>
+        <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-front">هل POST يشفّر البيانات؟<span class="hint">انقر لقلب البطاقة</span></span><span class="flashcard-back">لا. HTTPS/TLS هو ما يحمي البيانات أثناء النقل، وPOST يحدد موضع البيانات في جسم الطلب.</span></span></button>
+        <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-front">ما وظيفة trim()؟<span class="hint">انقر لقلب البطاقة</span></span><span class="flashcard-back">إزالة المسافات البيضاء من بداية النص ونهايته.</span></span></button>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <span class="section-tag">Self Assessment</span>
+      <h2>📝 17. الاختبار التقييمي التفاعلي</h2>
+      <p>اختبر فهمك لمحاور المصفوفات والدوال والنماذج. يتكون الاختبار من 12 سؤالاً، ويعرض تفسير الإجابة بعد الاختيار.</p>
+      <div class="quiz-container" id="quizContainer"><div id="quizApp"></div></div>
+    </section>
+  </main>
+</div>
+<div id="site-footer"></div>
+<script src="../components/footer.js"></script>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+  // Reading progress and active table-of-contents item.
+  const progress = $('#readingProgress');
+  const platformNav = $('#secodPlatformNav');
+  const tocLinks = $$('#tocList a');
+  const sections = tocLinks.map(link => $(link.getAttribute('href'))).filter(Boolean);
+  function updateProgress(){
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+    platformNav.classList.toggle('scrolled', window.scrollY > 260);
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+      });
+    }, {rootMargin:'-22% 0px -68% 0px', threshold:0});
+    sections.forEach(section => observer.observe(section));
+  }
+
+  // Bookmark and theme preferences are stored locally when the browser allows it.
+  const safeStorage = {
+    get(key){ try { return window.localStorage.getItem(key); } catch (error) { return null; } },
+    set(key, value){ try { window.localStorage.setItem(key, value); } catch (error) { /* file:// contexts may disable local storage */ } }
+  };
+  const bookmarkBtn = $('#bookmarkBtn');
+  const storageKey = 'secod_php_lecture03_bookmarked';
+  function setBookmark(active){
+    bookmarkBtn.classList.toggle('is-active', active);
+    bookmarkBtn.querySelector('span').textContent = active ? 'محفوظة' : 'حفظ';
+    bookmarkBtn.setAttribute('aria-pressed', String(active));
+  }
+  setBookmark(safeStorage.get(storageKey) === '1');
+  bookmarkBtn.addEventListener('click', () => {
+    const next = safeStorage.get(storageKey) !== '1';
+    safeStorage.set(storageKey, next ? '1' : '0');
+    setBookmark(next);
+  });
+
+  // Share, font scaling, focus mode, full screen, and theme.
+  $('#shareBtn').addEventListener('click', async () => {
+    const data = {title:document.title, text:'المحاضرة الثالثة: المصفوفات والدوال والتعامل مع النماذج في PHP', url:location.href};
+    try {
+      if (navigator.share) await navigator.share(data);
+      else if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(location.href);
+        $('#shareBtn span').textContent = 'تم النسخ';
+        setTimeout(() => $('#shareBtn span').textContent = 'مشاركة', 1800);
+      } else {
+        window.prompt('انسخ رابط الصفحة:', location.href);
+      }
+    } catch (error) { /* المستخدم قد يغلق نافذة المشاركة؛ لا حاجة لإظهار خطأ. */ }
+  });
+  let scale = 1;
+  $('#fontBtn').addEventListener('click', () => {
+    scale = scale >= 1.18 ? .92 : +(scale + .08).toFixed(2);
+    document.documentElement.style.setProperty('--reading-scale', scale);
+    $('#fontBtn span').textContent = scale >= 1.18 ? 'الخط −' : 'الخط +';
+  });
+  $('#readingBtn').addEventListener('click', () => {
+    document.body.classList.toggle('reading-mode');
+    $('#readingBtn').classList.toggle('is-active', document.body.classList.contains('reading-mode'));
+  });
+  $('#fullscreenBtn').addEventListener('click', async () => {
+    try {
+      if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+      else await document.exitFullscreen();
+    } catch (error) { alert('وضع ملء الشاشة غير متاح في هذا المتصفح أو السياق.'); }
+  });
+  const themeBtn = $('#themeBtn');
+  function applyTheme(theme){
+    document.documentElement.setAttribute('data-theme', theme);
+    $('#themeIcon').textContent = theme === 'dark' ? '☀️' : '🌙';
+    $('#themeText').textContent = theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الليلي';
+    safeStorage.set('secod_php_lecture03_theme', theme);
+  }
+  applyTheme(safeStorage.get('secod_php_lecture03_theme') || 'dark');
+  themeBtn.addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+  // Core concept disclosure.
+  $('#keyConceptToggle').addEventListener('click', () => {
+    const card = $('#keyConceptCard');
+    const open = card.classList.toggle('open');
+    $('#keyConceptToggle').setAttribute('aria-expanded', String(open));
+  });
+
+  // Accessible accordions.
+  $$('.accordion-header').forEach(button => {
+    button.addEventListener('click', () => {
+      const item = button.closest('.accordion-item');
+      const open = item.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  // Flashcards can be flipped by click, Enter, or Space.
+  $$('.flashcard').forEach(card => {
+    card.addEventListener('click', () => card.classList.toggle('flipped'));
+  });
+
+  // Interactive multiple-choice assessment.
+  const quizData = [
+    {q:'ما العنصران اللذان يتكون منهما عنصر المصفوفة في شرح المحاضرة؟',o:['المتغير والدالة','المفتاح والقيمة','الاسم والنوع','الحلقة والشرط'],a:1,e:'كل عنصر يرتبط بمفتاح (Key) يحدد الوصول إليه وقيمة (Value) تمثل البيانات المخزنة.'},
+    {q:'إذا كانت مصفوفة رقمية تحتوي خمسة عناصر متتابعة تبدأ من الصفر، فما مفتاح آخر عنصر؟',o:['3','4','5','6'],a:1,e:'المفاتيح المتتابعة تبدأ من 0؛ لذلك تكون المفاتيح 0 و1 و2 و3 و4.'},
+    {q:'أي تعبير يقرأ قيمة المفتاح title في مصفوفة ترابطية اسمها $books؟',o:['$books( title )','$books[title]','$books[\'title\']','books.title()'],a:2,e:'تستخدم الأقواس المربعة مع المفتاح النصي بين علامات اقتباس، مثل $books[\'title\'].'},
+    {q:'ما فائدة الصيغة foreach($array as $key => $value)؟',o:['حذف عناصر المصفوفة','قراءة المفتاح والقيمة في كل دورة','ترتيب المصفوفة أبجدياً','حساب المتوسط'],a:1,e:'عند وجود متغيرين في foreach يمكن استقبال مفتاح العنصر وقيمته معاً.'},
+    {q:'ما الدالتان اللتان يستخدمهما الملف لحساب حجم المصفوفة؟',o:['count وsizeof','trim وround','print_r وecho','array وforeach'],a:0,e:'يذكر الفصل count() وsizeof()، وكلتاهما تحسبان عدد عناصر المصفوفة في هذا الاستخدام.'},
+    {q:'ما وظيفة return داخل الدالة؟',o:['طباعة القيمة دائماً','إعادة قيمة إلى موضع الاستدعاء وإنهاء تنفيذ الدالة','تعريف متغير عام','استدعاء ملف خارجي'],a:1,e:'return تعيد نتيجة الدالة للشفرة التي استدعتها، بخلاف echo التي تعرض مخرجات.'},
+    {q:'ما النتيجة الافتراضية للدالة add($a=30, $b=40) عند استدعاء add()؟',o:['0','30','40','70'],a:3,e:'تستخدم الدالة القيم الافتراضية 30 و40؛ مجموعهما 70.'},
+    {q:'ما الفرق الأساسي بين include وrequire عند غياب الملف؟',o:['لا فرق بينهما','include يصدر Warning، وrequire يوقف التنفيذ بخطأ مميت','require يتجاهل الملف وinclude يشفره','include يعمل مع الصور فقط'],a:1,e:'هذا هو الفرق الذي يشرحه الفصل: استمرار التنفيذ عادةً مع include، والتوقف مع require.'},
+    {q:'إذا كان نموذج HTML يستخدم method="post"، فأين يقرأ PHP القيم؟',o:['$_GET','$_SERVER','$_POST','$_SESSION'],a:2,e:'ترسل النماذج ذات method=post قيمها إلى المصفوفة العامة $_POST.'},
+    {q:'هل POST يشفّر البيانات بمفرده؟',o:['نعم دائماً','فقط مع حقول password','لا؛ HTTPS/TLS يحمي النقل','نعم إذا كان الزر اسمه submit'],a:2,e:'POST يضع البيانات عادةً في جسم الطلب ولا يشفرها بذاته. حماية النقل تعتمد على HTTPS/TLS.'},
+    {q:'كيف نجعل مجموعة Radio تسمح باختيار واحد مترابط؟',o:['إعطاء كل زر name مختلفاً','إعطاء جميع الأزرار name واحداً مع value مختلفة','حذف خاصية value','استخدام type="checkbox"'],a:1,e:'تشارك عناصر Radio المرتبطة قيمة name واحدة، بينما تختلف قيمة value لكل خيار.'},
+    {q:'ما وظيفة trim($text)؟',o:['حذف كل المسافات داخل الكلمات','تحويل النص إلى أحرف كبيرة','إزالة المسافات البيضاء من البداية والنهاية','تشفير النص'],a:2,e:'trim() تزيل المسافات البيضاء الطرفية ولا تزيل المسافات الواقعة بين الكلمات.'}
+  ];
+  const quizApp = $('#quizApp');
+  let current = 0, score = 0, answered = false;
+  function renderQuiz(){
+    const item = quizData[current];
+    const percent = (current / quizData.length) * 100;
+    quizApp.innerHTML = `
+      <div class="quiz-top"><span>السؤال ${current + 1} من ${quizData.length}</span><span>الإجابات الصحيحة: ${score}</span></div>
+      <div class="quiz-progress"><div class="quiz-progress-fill" style="width:${percent}%"></div></div>
+      <h3 class="quiz-question">${item.q}</h3>
+      <div class="quiz-options">${item.o.map((option,index) => `<button type="button" class="quiz-option" data-index="${index}">${index + 1}. ${option}</button>`).join('')}</div>
+      <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+      <div class="quiz-controls"><span class="code-note">اختر إجابة واحدة لتظهر الملاحظة التفسيرية.</span><button class="primary-btn" id="quizNext" type="button" disabled>${current === quizData.length - 1 ? 'عرض النتيجة' : 'السؤال التالي'}</button></div>`;
+    $$('.quiz-option', quizApp).forEach(button => button.addEventListener('click', () => answerQuestion(Number(button.dataset.index))));
+    $('#quizNext', quizApp).addEventListener('click', nextQuestion);
+  }
+  function answerQuestion(choice){
+    if (answered) return;
+    answered = true;
+    const item = quizData[current];
+    const buttons = $$('.quiz-option', quizApp);
+    buttons.forEach((button,index) => {
+      button.disabled = true;
+      if (index === item.a) button.classList.add('correct');
+      if (index === choice && choice !== item.a) button.classList.add('wrong');
+    });
+    const correct = choice === item.a;
+    if (correct) score++;
+    const feedback = $('#quizFeedback', quizApp);
+    feedback.classList.add('show');
+    feedback.innerHTML = `<strong>${correct ? 'إجابة صحيحة ✓' : 'إجابة غير صحيحة ✕'}</strong><br>${item.e}`;
+    $('#quizNext', quizApp).disabled = false;
+    $('.quiz-top span:last-child', quizApp).textContent = `الإجابات الصحيحة: ${score}`;
+  }
+  function nextQuestion(){
+    if (!answered) return;
+    if (current < quizData.length - 1) {
+      current++;
+      answered = false;
+      renderQuiz();
+    } else {
+      const ratio = Math.round((score / quizData.length) * 100);
+      quizApp.innerHTML = `<div class="quiz-result"><div class="section-tag">نتيجة التقييم</div><div class="quiz-result-score">${score} / ${quizData.length}</div><h3>${ratio >= 80 ? 'استيعاب جيد جداً' : ratio >= 60 ? 'استيعاب مقبول ويحتاج مراجعة' : 'تحتاج إلى إعادة مراجعة المحاور'}</h3><p>نسبة الإجابات الصحيحة: ${ratio}%</p><button type="button" class="primary-btn" id="restartQuiz">إعادة الاختبار</button></div>`;
+      $('#restartQuiz').addEventListener('click', () => { current = 0; score = 0; answered = false; renderQuiz(); });
+    }
+  }
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

@@ -91,8 +91,8 @@
     function highlightActiveNavigation() {
         const path = (window.location.pathname || "").toLowerCase();
         const hrefLoc = (window.location.href || "").toLowerCase();
-        const isCourseSubdir = /[\/\\](software-development-fundamentals|security-software-design|cloud-computing|it-project-management|digital-forensics|systems-analysis-and-design)[\/\\]/i.test(path) ||
-                               /[\/\\](software-development-fundamentals|security-software-design|cloud-computing|it-project-management|digital-forensics|systems-analysis-and-design)[\/\\]/i.test(hrefLoc);
+        const isCourseSubdir = /[\/\\](software-development-fundamentals|security-software-design|cloud-computing|it-project-management|digital-forensics|systems-analysis-and-design|web-security-and-development)[\/\\]/i.test(path) ||
+                               /[\/\\](software-development-fundamentals|security-software-design|cloud-computing|it-project-management|digital-forensics|systems-analysis-and-design|web-security-and-development)[\/\\]/i.test(hrefLoc);
         const isCoursesPage = hrefLoc.includes("courses.html");
         const isRootHome = !isCourseSubdir && !isCoursesPage && (path.endsWith("index.html") || path.endsWith("/") || path === "");
 

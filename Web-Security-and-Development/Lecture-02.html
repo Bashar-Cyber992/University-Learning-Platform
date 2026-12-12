@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#001c32">
+  <meta name="description" content="المحاضرة الثانية من مقرر أمن وتطوير ويب: التحكم في سير البرنامج باستخدام PHP.">
+  <title>المحاضرة الثانية: التحكم في سير البرنامج | أمن وتطوير الويب | SECOD</title>
+  <!-- Favicon Suite -->
+  <link rel="icon" type="image/x-icon" href="../assets/brand/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/brand/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/favicon/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #001c32;
+      --primary-2: #10283b;
+      --primary-3: #163a55;
+      --accent: #00f6e4;
+      --accent-soft: rgba(0,246,228,.12);
+      --blue: #2563eb;
+      --success: #16a34a;
+      --success-bg: #ecfdf3;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --ink: #172b3a;
+      --muted: #64748b;
+      --surface: #ffffff;
+      --surface-2: #f4f7fa;
+      --surface-3: #e9eff5;
+      --border: #dbe4ec;
+      --shadow: 0 12px 34px rgba(0,28,50,.08);
+      --radius: 16px;
+      --body-font: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+      --code-font: 'JetBrains Mono', Consolas, monospace;
+      --reading-size: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 105px; }
+    body {
+      margin: 0; background: var(--surface-2); color: var(--ink);
+      font-family: var(--body-font); font-size: var(--reading-size); line-height: 1.9;
+      transition: background .25s ease, color .25s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .secod-lecture-experience { background: var(--primary); color: #fff; position: relative; overflow: visible; }
+    .secod-platform-nav-spacer { height: 0; }
+    .secod-platform-nav {
+      position: sticky; top: 0; z-index: 1000; background: rgba(0,28,50,.95);
+      border-bottom: 1px solid rgba(0,246,228,.16); backdrop-filter: blur(16px);
+      box-shadow: 0 8px 24px rgba(0,0,0,.12);
+    }
+    .secod-platform-nav-inner {
+      max-width: 1440px; margin: auto; padding: 10px 28px; min-height: 66px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .secod-nav-identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .secod-nav-brand { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font: 800 1.12rem Inter,sans-serif; letter-spacing: 1px; white-space: nowrap; }
+    .secod-nav-logo-fallback { width: 31px; height: 31px; border: 1px solid var(--accent); border-radius: 9px; display: grid; place-items: center; color: var(--accent); font: 800 .76rem Inter,sans-serif; box-shadow: 0 0 18px rgba(0,246,228,.18); }
+    .secod-nav-sep { color: #64748b; }
+    .secod-nav-breadcrumbs { display: flex; align-items: center; gap: 10px; min-width: 0; color: #cbd5e1; font-size: .88rem; }
+    .secod-nav-course-link { color: #dbeafe; white-space: nowrap; }
+    .secod-nav-current { color: var(--accent); white-space: nowrap; }
+    .secod-nav-sticky-title { display: none; color: #fff; font-size: .84rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .secod-nav-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .secod-nav-btn, .theme-toggle-btn {
+      border: 1px solid rgba(148,163,184,.22); background: rgba(255,255,255,.055); color: #e2e8f0;
+      border-radius: 9px; min-height: 36px; padding: 5px 10px; display: inline-flex; align-items: center;
+      justify-content: center; gap: 6px; cursor: pointer; font-size: .78rem; transition: .2s ease;
+    }
+    .secod-nav-btn:hover, .theme-toggle-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,246,228,.08); }
+    .secod-nav-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .secod-nav-btn.is-active { color: var(--accent); border-color: var(--accent); }
+    .secod-tooltip { position: relative; }
+    .secod-tooltip::after {
+      content: attr(data-tooltip); position: absolute; top: calc(100% + 9px); right: 50%; transform: translateX(50%);
+      background: #020617; color: #fff; font-size: .7rem; white-space: nowrap; padding: 4px 8px; border-radius: 5px;
+      opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 20;
+    }
+    .secod-tooltip:hover::after { opacity: 1; }
+    .secod-reading-progress-track { height: 3px; background: rgba(255,255,255,.1); }
+    .secod-reading-progress-fill { height: 100%; width: 0; background: linear-gradient(90deg,var(--blue),var(--accent)); transition: width .1s linear; }
+
+    .secod-lecture-hero { position: relative; isolation: isolate; padding: 56px 28px 64px; overflow: hidden; }
+    .secod-lecture-hero::before, .secod-lecture-hero::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; filter: blur(2px); pointer-events: none; }
+    .secod-lecture-hero::before { width: 520px; height: 520px; background: radial-gradient(circle,rgba(0,246,228,.11),transparent 68%); top: -240px; left: -130px; }
+    .secod-lecture-hero::after { width: 500px; height: 500px; background: radial-gradient(circle,rgba(37,99,235,.17),transparent 70%); bottom: -340px; right: 16%; }
+    .secod-hero-watermark { position: absolute; left: 4%; top: -45px; color: rgba(255,255,255,.035); font: 800 clamp(14rem,28vw,25rem)/1 Inter,sans-serif; z-index: -1; user-select: none; }
+    .secod-hero-container { max-width: 1320px; margin: auto; display: grid; grid-template-columns: minmax(0,1.25fr) minmax(300px,.75fr); gap: 50px; align-items: center; }
+    .secod-hero-badges { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 18px; }
+    .secod-hero-badges span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 7px; font-size: .7rem; font-weight: 700; letter-spacing: .3px; }
+    .secod-badge-course { color: var(--accent); background: rgba(0,246,228,.1); border: 1px solid rgba(0,246,228,.24); font-family: Inter,sans-serif; }
+    .secod-badge-lecture-num { color: #bfdbfe; background: rgba(37,99,235,.16); border: 1px solid rgba(96,165,250,.28); font-family: Inter,sans-serif; }
+    .secod-badge-verified { color: #bbf7d0; background: rgba(22,163,74,.12); border: 1px solid rgba(74,222,128,.2); }
+    .secod-hero-title-ar { color: #fff; font-size: clamp(2rem,4vw,3.4rem); line-height: 1.35; margin: 0 0 8px; font-weight: 800; }
+    .secod-hero-title-en { color: var(--accent); font: 600 clamp(.95rem,1.7vw,1.2rem)/1.6 Inter,sans-serif; letter-spacing: .2px; margin-bottom: 17px; }
+    .secod-hero-desc { color: #cbd5e1; max-width: 780px; font-size: 1.02rem; margin: 0 0 25px; line-height: 2; }
+    .secod-academic-strip { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+    .secod-meta-card { display: flex; align-items: center; gap: 9px; min-height: 55px; padding: 9px 11px; border-radius: 11px; background: rgba(255,255,255,.055); border: 1px solid rgba(148,163,184,.14); }
+    .secod-meta-icon { font-size: 1.15rem; }
+    .secod-meta-label { color: #94a3b8; font-size: .72rem; display: block; }
+    .secod-meta-value { color: #f8fafc; font-size: .82rem; font-weight: 700; display: block; line-height: 1.5; }
+    .secod-meta-text { min-width: 0; }
+    .secod-cyber-visual-col { min-width: 0; }
+    .secod-cyber-card { position: relative; min-height: 310px; display: grid; place-items: center; padding: 18px; overflow: hidden; border-radius: 22px; border: 1px solid rgba(0,246,228,.22); background: linear-gradient(145deg,rgba(16,40,59,.95),rgba(0,15,29,.96)); box-shadow: 0 25px 70px rgba(0,0,0,.22),inset 0 0 55px rgba(0,246,228,.035); }
+    .secod-cyber-ambient-glow { position: absolute; width: 240px; height: 240px; border-radius: 50%; background: rgba(0,246,228,.11); filter: blur(75px); }
+    .secod-cyber-svg { width: 100%; max-width: 470px; height: auto; position: relative; }
+    .flow-pulse { stroke-dasharray: 8 8; animation: flow 2.3s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -32; } }
+    .secod-visual-status-pill { position: absolute; bottom: 13px; left: 15px; display: flex; align-items: center; gap: 7px; padding: 5px 9px; border-radius: 50px; background: rgba(2,6,23,.6); color: #94a3b8; font: 600 .62rem Inter,sans-serif; }
+    .secod-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 10px #22c55e; }
+    .secod-lecture-nav-strip { background: #08263d; border-top: 1px solid rgba(0,246,228,.12); border-bottom: 1px solid rgba(0,246,228,.12); }
+    .secod-lecture-nav-inner { max-width: 1320px; margin: auto; padding: 12px 28px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .secod-nav-step-link { color: #cbd5e1; font-size: .82rem; padding: 5px 9px; border-radius: 7px; }
+    .secod-nav-step-link:hover { color: var(--accent); background: rgba(0,246,228,.08); }
+
+    .container { max-width: 1440px; margin: 32px auto 70px; padding: 0 24px; display: grid; grid-template-columns: 285px minmax(0,1fr); gap: 28px; align-items: start; }
+    .sidebar { position: sticky; top: 88px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 17px; box-shadow: var(--shadow); max-height: calc(100vh - 110px); overflow: auto; }
+    .sidebar h3 { color: var(--primary); font-size: 1.03rem; margin: 0 0 13px; padding-bottom: 12px; border-bottom: 2px solid var(--surface-3); }
+    .sidebar ul { list-style: none; margin: 0; padding: 0; }
+    .sidebar li { margin: 3px 0; }
+    .sidebar a { display: block; padding: 7px 10px; color: #526477; border-radius: 7px; font-size: .83rem; line-height: 1.55; transition: .2s; border-right: 2px solid transparent; }
+    .sidebar a:hover, .sidebar a.active { color: var(--primary); background: var(--accent-soft); border-right-color: var(--blue); font-weight: 700; }
+    .content-area { min-width: 0; }
+    .content-area section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(20px,3vw,34px); margin-bottom: 24px; box-shadow: var(--shadow); scroll-margin-top: 92px; }
+    .section-tag { display: inline-block; padding: 3px 10px; border-radius: 5px; color: #0e7490; background: #cffafe; font-size: .74rem; font-weight: 800; margin-bottom: 7px; }
+    .content-area h2 { color: var(--primary); font-size: clamp(1.3rem,2.4vw,1.85rem); line-height: 1.5; margin: 0 0 16px; padding-bottom: 11px; border-bottom: 1px solid var(--border); }
+    .content-area h3 { color: #123b59; font-size: 1.18rem; margin: 25px 0 10px; line-height: 1.6; }
+    .content-area h4 { color: #1e4662; font-size: 1.02rem; margin: 15px 0 8px; }
+    .content-area p { margin: 9px 0 14px; }
+    .content-list { padding-right: 23px; margin: 9px 0 16px; }
+    .content-list li { padding: 3px 0; }
+    .term-en { direction: ltr; display: inline-block; color: #2563eb; font: 600 .85em Inter,sans-serif; }
+    .term { background: #e0f2fe; color: #075985; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+    .cards-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin: 15px 0; }
+    .feature-card { position: relative; padding: 17px 18px; background: linear-gradient(180deg,#fff,#f8fbfd); border: 1px solid var(--border); border-top: 3px solid var(--blue); border-radius: 11px; box-shadow: 0 5px 16px rgba(0,28,50,.035); }
+    .feature-card h4 { margin-top: 1px; }
+    .feature-card p:last-child { margin-bottom: 0; }
+    .card-badge-num { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; background: var(--primary); color: var(--accent); font-weight: 800; margin-bottom: 7px; }
+    .info-box { background: #eff6ff; border-right: 4px solid var(--blue); padding: 16px 18px; border-radius: 9px; margin: 15px 0; }
+    .info-box h4 { margin-top: 0; color: #1d4ed8; }
+    .info-box p:last-child { margin-bottom: 0; }
+    .info-box.academic-plus { background: #ecfeff; border-right-color: #0891b2; }
+    .info-box.academic-plus h4 { color: #0e7490; }
+    .info-box.warning-box { background: var(--warning-bg); border-right-color: var(--warning); }
+    .info-box.warning-box h4 { color: #92400e; }
+    .info-box.success-box { background: var(--success-bg); border-right-color: var(--success); }
+    .info-box.success-box h4 { color: #166534; }
+    .info-box.danger-box { background: var(--danger-bg); border-right-color: var(--danger); }
+    .quote-en { direction: ltr; text-align: left; background: rgba(255,255,255,.78); border: 1px solid #dbeafe; border-radius: 7px; padding: 10px 13px; color: #334155; font: 500 .92rem/1.7 Inter,sans-serif; margin-top: 11px; }
+    .figure-box { padding: 18px; margin: 18px auto; border: 1px solid var(--border); border-radius: 12px; background: #f8fafc; text-align: center; overflow-x: auto; }
+    .figure-caption { display: block; margin-top: 9px; color: var(--muted); font-size: .82rem; }
+    .table-responsive { width: 100%; overflow-x: auto; margin: 15px 0; }
+    .academic-table { width: 100%; border-collapse: collapse; min-width: 520px; background: #fff; }
+    .academic-table th { background: var(--primary); color: #fff; padding: 11px 13px; text-align: right; }
+    .academic-table td { padding: 10px 13px; border: 1px solid var(--border); vertical-align: top; }
+    .academic-table tbody tr:nth-child(even) { background: #f8fafc; }
+    .code-card { margin: 16px 0 20px; border: 1px solid #b9a9d1; border-radius: 10px; overflow: hidden; background: #f3eff8; box-shadow: inset 0 0 0 1px rgba(99,61,135,.04); }
+    .code-card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; color: #e2e8f0; background: #172f45; font-size: .76rem; }
+    .code-card-header span:last-child { color: #9ccbd0; font: 600 .68rem Inter,sans-serif; }
+    .code-actions { display: flex; align-items: center; gap: 6px; }
+    .copy-code-btn { border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.08); color: #fff; border-radius: 5px; padding: 3px 8px; font-size: .7rem; cursor: pointer; }
+    pre { margin: 0; padding: 16px 18px; overflow: auto; text-align: left; direction: ltr; color: #27364a; font: 500 .82rem/1.72 var(--code-font); tab-size: 4; white-space: pre; }
+    code { font-family: var(--code-font); }
+    .inline-code { direction: ltr; display: inline-block; background: #e8edf3; color: #9f1239; border-radius: 4px; padding: 0 5px; font: 600 .84em var(--code-font); }
+    .output-box { background: #17202a; color: #e2e8f0; border-radius: 8px; padding: 12px 15px; margin: 10px 0 16px; font: 600 .84rem/1.8 var(--code-font); direction: ltr; text-align: left; overflow-x: auto; }
+    .output-label { color: #94a3b8; font: 600 .72rem var(--body-font); display: block; margin-bottom: 4px; direction: rtl; text-align: right; }
+    .mini-flow { display: flex; align-items: center; justify-content: center; gap: 9px; flex-wrap: wrap; padding: 12px; }
+    .flow-node { padding: 9px 13px; border: 1px solid #94a3b8; border-radius: 8px; color: #163a55; background: #fff; font-weight: 700; min-width: 98px; }
+    .flow-node.decision { border-color: #2563eb; background: #eff6ff; transform: skew(-8deg); }
+    .flow-arrow { color: #0891b2; font-weight: 900; font-size: 1.2rem; }
+    .flow-branch { display: grid; gap: 6px; }
+    .flow-branch small { color: var(--muted); font-size: .72rem; }
+    .tabs-Wrapper { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin: 15px 0; }
+    .tabs-header { display: flex; gap: 0; flex-wrap: wrap; background: #edf3f7; border-bottom: 1px solid var(--border); }
+    .tab-btn { border: 0; border-left: 1px solid var(--border); background: transparent; padding: 11px 15px; color: #516477; cursor: pointer; font-weight: 700; font-size: .84rem; }
+    .tab-btn.active { background: var(--primary); color: var(--accent); }
+    .tab-content { display: none; padding: 17px; }
+    .tab-content.active { display: block; animation: tabIn .2s ease; }
+    @keyframes tabIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    .simulator-box { border: 1px solid #b6d4e6; border-radius: 12px; background: linear-gradient(145deg,#f0f9ff,#fff); padding: 20px; }
+    .sim-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+    .sim-btn { border: 1px solid #bfdbfe; border-radius: 8px; background: #fff; color: #1e3a5f; padding: 10px 12px; cursor: pointer; text-align: right; transition: .2s; }
+    .sim-btn:hover:not(:disabled) { border-color: var(--blue); background: #eff6ff; }
+    .sim-btn:disabled { cursor: default; opacity: .85; }
+    .sim-btn.correct { border-color: var(--success); background: var(--success-bg); color: #166534; }
+    .sim-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: #991b1b; }
+    .quiz-btn { border: 0; background: var(--primary); color: #fff; border-radius: 8px; padding: 10px 17px; cursor: pointer; font-weight: 700; transition: .2s; }
+    .quiz-btn:hover { background: #0e4666; transform: translateY(-1px); }
+    .quiz-btn.secondary { background: #64748b; }
+    .flashcards-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+    .flashcard { min-height: 145px; perspective: 900px; cursor: pointer; }
+    .flashcard-inner { width: 100%; height: 100%; min-height: 145px; position: relative; transform-style: preserve-3d; transition: transform .55s; }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .flashcard-front, .flashcard-back { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 10px; padding: 14px; display: flex; align-items: center; justify-content: center; text-align: center; border: 1px solid var(--border); }
+    .flashcard-front { background: linear-gradient(145deg,#08263d,#123b59); color: #fff; font-weight: 700; }
+    .flashcard-back { transform: rotateY(180deg); background: #ecfeff; color: #164e63; font-size: .88rem; }
+    .accordion-item { border: 1px solid var(--border); border-radius: 9px; margin: 10px 0; overflow: hidden; }
+    .accordion-header { width: 100%; border: 0; text-align: right; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 15px; color: #173d57; background: #f3f7fa; cursor: pointer; font-weight: 700; }
+    .accordion-header:hover { background: #e8f4f8; }
+    .accordion-icon { transition: transform .2s; color: #0e7490; }
+    .accordion-item.open .accordion-icon { transform: rotate(180deg); }
+    .accordion-body { display: none; padding: 14px 16px; background: #fff; border-top: 1px solid var(--border); }
+    .accordion-item.open .accordion-body { display: block; }
+    .quiz-container { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .quiz-topline { background: var(--primary); color: #fff; padding: 13px 17px; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .quiz-progress { height: 5px; background: #dbeafe; }
+    .quiz-progress-fill { height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+    .quiz-body { padding: 20px; }
+    .quiz-question { color: var(--primary); font-size: 1.06rem; font-weight: 800; margin: 0 0 15px; }
+    .quiz-options { display: grid; gap: 8px; }
+    .quiz-option { text-align: right; border: 1px solid var(--border); background: #fff; color: var(--ink); padding: 10px 13px; border-radius: 8px; cursor: pointer; }
+    .quiz-option:hover:not(:disabled) { border-color: var(--blue); background: #eff6ff; }
+    .quiz-option.correct { border-color: var(--success); background: var(--success-bg); color: #166534; }
+    .quiz-option.wrong { border-color: var(--danger); background: var(--danger-bg); color: #991b1b; }
+    .quiz-explanation { display: none; margin-top: 13px; padding: 11px 13px; border-radius: 8px; background: #eff6ff; color: #1e40af; font-size: .88rem; }
+    .quiz-explanation.show { display: block; }
+    .quiz-controls { display: flex; justify-content: space-between; gap: 10px; margin-top: 17px; }
+    .quiz-result { display: none; text-align: center; padding: 28px; }
+    .quiz-result h3 { margin-top: 0; }
+    .lecture-footer-nav { display: flex; justify-content: space-between; gap: 12px; margin: 18px 0; flex-wrap: wrap; }
+    .site-footer,footer.site-footer{text-align:right;direction:rtl;background:var(--surface,#fff);border-top:1px solid var(--border,#dce5ec);color:var(--muted,#64748b);margin-top:auto;font-size:.875rem;width:100%}
+    .footer-inner{max-width:1200px;margin:0 auto;padding:2.5rem 1.5rem 1.5rem}
+    .footer-academic-grid{display:grid;grid-template-columns:2fr 1fr 1.25fr;gap:2rem;align-items:start}
+    .footer-col-header{display:flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:700;color:var(--primary,#001c32);margin:0 0 .75rem}
+    .footer-brand-title{font-size:1.35rem;font-weight:800;color:var(--primary,#001c32);margin:0;line-height:1.1}
+    .footer-brand-tagline{font-size:.78rem;color:#2563eb;font-weight:700;font-family:'Inter',sans-serif;margin-top:.2rem;display:block}
+    .footer-desc-text{font-size:.88rem;color:var(--muted,#64748b);line-height:1.75;margin:.75rem 0 0;max-width:480px}
+    .footer-nav-list,.footer-institutional-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem}
+    .footer-nav-list li a{color:var(--ink,#334155);text-decoration:none;font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;gap:.4rem;transition:color .15s,transform .15s}
+    .footer-nav-list li a:hover{color:#2563eb;transform:translateX(-3px)}
+    .footer-institutional-list li{font-size:.88rem;color:var(--muted,#64748b);line-height:1.6;display:flex;align-items:center;gap:.45rem}
+    .footer-institutional-list li strong{color:var(--primary,#001c32);font-weight:700}
+    .footer-bottom-bar{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--border,#dce5ec);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;font-size:.82rem;color:var(--muted,#64748b)}
+    .footer-bottom-bar p{margin:0}
+    body.dark-mode .site-footer{background:#0b2235;border-color:#29485f;color:#94a3b8}
+    body.dark-mode .footer-col-header,body.dark-mode .footer-brand-title,body.dark-mode .footer-institutional-list li strong{color:#e2e8f0}
+    body.dark-mode .footer-nav-list li a{color:#cbd5e1}
+    body.dark-mode .footer-bottom-bar{border-color:#29485f}
+    @media(max-width:900px){.footer-academic-grid{grid-template-columns:1fr 1fr}.footer-identity-col{grid-column:1 / -1}}
+    @media(max-width:600px){.footer-academic-grid{grid-template-columns:1fr}.footer-inner{padding:2rem 1rem 1.25rem}.footer-bottom-bar{flex-direction:column;text-align:center;justify-content:center}}
+    .reading-note { font-size: .82rem; color: var(--muted); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .tag-chip { display: inline-block; border: 1px solid #bfdbfe; color: #1d4ed8; background: #eff6ff; padding: 3px 9px; border-radius: 50px; font-size: .74rem; font-weight: 700; }
+    .multiplication-preview { border-collapse: collapse; margin: 10px auto; direction: ltr; font: 600 .75rem Inter,sans-serif; background: #fff; }
+    .multiplication-preview td { border: 1px solid #cbd5e1; min-width: 28px; padding: 4px; text-align: center; color: #334155; }
+    .multiplication-preview .higlight { background: #0c9; color: #052e16; font-weight: 800; }
+    .source-note { font-size: .78rem; color: #64748b; border-top: 1px dashed var(--border); padding-top: 10px; margin-top: 14px; }
+    .back-to-top { position: fixed; bottom: 20px; left: 20px; z-index: 800; width: 43px; height: 43px; border: 0; border-radius: 50%; color: var(--accent); background: var(--primary); box-shadow: var(--shadow); cursor: pointer; display: none; }
+    .back-to-top.visible { display: grid; place-items: center; }
+
+    body.dark-mode { --ink: #e2e8f0; --muted: #9aaec1; --surface: #10283b; --surface-2: #081a2a; --surface-3: #1d3c54; --border: #29485f; --shadow: 0 12px 34px rgba(0,0,0,.18); }
+    body.dark-mode .sidebar h3, body.dark-mode .content-area h2, body.dark-mode .content-area h3, body.dark-mode .content-area h4 { color: #d9f7f7; }
+    body.dark-mode .sidebar a { color: #bac9d6; }
+    body.dark-mode .sidebar a:hover, body.dark-mode .sidebar a.active { color: var(--accent); }
+    body.dark-mode .feature-card, body.dark-mode .accordion-body, body.dark-mode .academic-table, body.dark-mode .quiz-option { background: #0b2235; color: #dbeafe; }
+    body.dark-mode .info-box { background: #102f49; color: #dbeafe; }
+    body.dark-mode .info-box.academic-plus { background: #0d3540; }
+    body.dark-mode .info-box.warning-box { background: #3b2d17; }
+    body.dark-mode .info-box.success-box { background: #143a2b; }
+    body.dark-mode .info-box.danger-box { background: #42252b; }
+    body.dark-mode .quote-en, body.dark-mode .figure-box, body.dark-mode .tabs-header, body.dark-mode .tab-content, body.dark-mode .accordion-header, body.dark-mode .simulator-box { background: #0b2235; color: #dbeafe; }
+    body.dark-mode .flow-node { background: #14334a; color: #dbeafe; }
+    body.dark-mode pre { color: #e2e8f0; background: #1a2738; }
+    body.dark-mode .code-card { background: #1a2738; border-color: #64527e; }
+    body.dark-mode .output-box { background: #030b12; }
+    body.dark-mode .inline-code { background: #294052; color: #fda4af; }
+    body.dark-mode .academic-table td { border-color: #29485f; }
+    body.dark-mode .academic-table tbody tr:nth-child(even) { background: #132f45; }
+    body.dark-mode .sim-btn { background: #10283b; color: #dbeafe; border-color: #365a74; }
+    body.dark-mode .flashcard-back { background: #0d3540; color: #c8f7f4; border-color: #275b67; }
+    body.dark-mode .quiz-explanation { background: #102f49; color: #bfdbfe; }
+    body.reading-mode .secod-lecture-hero, body.reading-mode .secod-lecture-nav-strip { display: none; }
+    body.reading-mode .container { grid-template-columns: 1fr; max-width: 1020px; margin-top: 26px; }
+    body.reading-mode .sidebar { position: static; max-height: none; }
+
+    @media (max-width: 1120px) {
+      .container { grid-template-columns: 245px minmax(0,1fr); gap: 18px; }
+      .secod-nav-actions .secod-nav-btn span { display: none; }
+      .theme-toggle-btn span:last-child { display: none; }
+      .secod-academic-strip { grid-template-columns: 1fr; }
+      .secod-meta-card { min-height: 44px; }
+    }
+    @media (max-width: 850px) {
+      .secod-platform-nav-inner { padding: 9px 14px; }
+      .secod-nav-breadcrumbs, .secod-nav-sep { display: none; }
+      .secod-nav-sticky-title { display: inline-block; max-width: 190px; }
+      .secod-nav-actions { gap: 4px; }
+      .secod-nav-btn, .theme-toggle-btn { min-width: 34px; padding: 5px 7px; }
+      .secod-lecture-hero { padding: 38px 18px 44px; }
+      .secod-hero-container { grid-template-columns: 1fr; gap: 24px; }
+      .secod-cyber-card { min-height: 240px; }
+      .secod-cyber-svg { max-width: 370px; }
+      .container { grid-template-columns: 1fr; margin-top: 18px; padding: 0 14px; }
+      .sidebar { position: static; max-height: none; }
+      .sidebar ul { columns: 2; column-gap: 16px; }
+      .sidebar li { break-inside: avoid; }
+      .flashcards-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .secod-lecture-nav-inner { padding: 10px 14px; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 15px; }
+      .secod-nav-brand { font-size: .95rem; }
+      .secod-nav-logo-fallback { width: 27px; height: 27px; }
+      .secod-nav-sticky-title { display: none; }
+      .secod-nav-actions .secod-nav-btn:nth-child(2) { display: none; }
+      .secod-hero-title-ar { font-size: 1.85rem; }
+      .secod-hero-title-en { font-size: .88rem; }
+      .secod-hero-desc { font-size: .92rem; }
+      .secod-hero-badges span { font-size: .62rem; }
+      .secod-academic-strip { gap: 7px; }
+      .secod-meta-card { padding: 7px 9px; }
+      .secod-meta-value { font-size: .75rem; }
+      .secod-lecture-nav-inner { flex-wrap: wrap; justify-content: center; }
+      .secod-nav-step-link { font-size: .73rem; }
+      .container { padding: 0 10px; }
+      .content-area section { padding: 18px 14px; margin-bottom: 15px; }
+      .cards-grid, .sim-options { grid-template-columns: 1fr; }
+      .sidebar ul { columns: 1; }
+      .flashcards-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+      .flashcard, .flashcard-inner { min-height: 135px; }
+      .flashcard-front, .flashcard-back { font-size: .82rem; padding: 10px; }
+      .code-card pre { font-size: .72rem; padding: 12px; }
+      .lecture-footer-nav { flex-direction: column; }
+      .lecture-footer-nav .quiz-btn { width: 100%; text-align: center; }
+      .flow-arrow { transform: rotate(-90deg); }
+    }
+    @media print {
+      .secod-platform-nav, .secod-lecture-nav-strip, .sidebar, .back-to-top, .secod-footer, .quiz-controls, .copy-code-btn { display: none !important; }
+      body { background: #fff; color: #111; font-size: 12px; }
+      .secod-lecture-hero { background: var(--primary) !important; print-color-adjust: exact; }
+      .container { display: block; max-width: 100%; margin: 0; padding: 0; }
+      .content-area section { box-shadow: none; break-inside: avoid; margin-bottom: 12px; }
+      .code-card, .feature-card, .info-box { break-inside: avoid; }
+      .accordion-body { display: block !important; }
+      .flashcard-inner { transform: none !important; }
+      .flashcard-back { display: none; }
+    }
+  </style>
+</head>
+<body data-course="web-security-and-development" id="top">
+
+  <div class="secod-lecture-experience" id="secodLectureExperience">
+    <div class="secod-platform-nav-spacer" id="secodNavSpacer"></div>
+    <nav class="secod-platform-nav" id="secodPlatformNav" aria-label="شريط تنقل المنصة والمحاضرة">
+      <div class="secod-platform-nav-inner">
+        <div class="secod-nav-identity">
+          <a href="../index.html" class="secod-nav-brand" title="الرئيسية | SECOD Platform">
+            <img src="../assets/brand/logo/secod-logo-dark.png" alt="SECOD Logo" style="width:30px;height:30px;border-radius:8px;border:1px solid rgba(0,246,228,.35);background:#001C32;object-fit:contain;padding:2px;"><span>SECOD</span>
+          </a>
+          <span class="secod-nav-sep">/</span>
+          <div class="secod-nav-breadcrumbs">
+            <a href="../courses.html" class="secod-nav-course-link">📚 المقررات</a>
+            <span class="secod-nav-sep">/</span>
+            <a href="index.html" class="secod-nav-course-link"><span>🌐</span> أمن وتطوير الويب</a>
+            <span class="secod-nav-sep">/</span><span class="secod-nav-current">المحاضرة 02</span>
+          </div>
+          <span class="secod-nav-sticky-title">التحكم في سير البرنامج باستخدام PHP</span>
+        </div>
+        <div class="secod-nav-actions">
+          <button type="button" class="secod-nav-btn secod-tooltip" id="secodBookmarkBtn" data-tooltip="حفظ المحاضرة في المفضلة" aria-label="حفظ المحاضرة"><svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg><span>حفظ</span></button>
+          <button type="button" class="secod-nav-btn secod-tooltip" id="secodShareBtn" data-tooltip="مشاركة رابط المحاضرة" aria-label="مشاركة المحاضرة"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg><span>مشاركة</span></button>
+          <button type="button" class="secod-nav-btn secod-tooltip" id="secodFontBtn" data-tooltip="تكبير أو تصغير الخط" aria-label="تغيير حجم الخط"><svg viewBox="0 0 24 24"><path d="M2.5 4v3h5v12h3V7h5V4h-13zm19 5h-9v3h3v7h3v-7h3V9z"/></svg><span>الخط</span></button>
+          <button type="button" class="secod-nav-btn secod-tooltip" id="secodReadingBtn" data-tooltip="وضع القراءة الهادئ" aria-label="وضع القراءة"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg><span>قراءة</span></button>
+          <button type="button" class="secod-nav-btn secod-tooltip" id="secodFullscreenBtn" data-tooltip="ملء الشاشة" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button>
+          <button type="button" class="theme-toggle-btn secod-nav-btn" id="themeToggleBtn" aria-label="تبديل المظهر"><span id="themeIcon">🌙</span><span id="themeText">الوضع الليلي</span></button>
+        </div>
+      </div>
+      <div class="secod-reading-progress-track" aria-hidden="true"><div class="secod-reading-progress-fill" id="secodReadingProgressFill"></div></div>
+    </nav>
+
+    <header class="secod-lecture-hero">
+      <div class="secod-hero-watermark" aria-hidden="true">02</div>
+      <div class="secod-hero-container">
+        <div class="secod-hero-info">
+          <div class="secod-hero-badges">
+            <span class="secod-badge-course">🌐 WEB DEVELOPMENT AND SECURITY</span>
+            <span class="secod-badge-lecture-num">LECTURE 02</span>
+            <span class="secod-badge-verified">🛡️ محتوى المحاضرة الدراسية</span>
+          </div>
+          <h1 class="secod-hero-title-ar">المحاضرة الثانية: التحكم في سير البرنامج</h1>
+          <div class="secod-hero-title-en">Program Flow Control & Iteration in PHP</div>
+          <p class="secod-hero-desc">كيف نوجّه تنفيذ البرنامج وفق الشروط، ونختار بين مسارات متعددة، ونكرر الأوامر بصورة مضبوطة، ونتحكم في استمرار حلقات التكرار أو تجاوز دورة منها، مع تطبيق عملي لإنشاء جدول الضرب باستخدام PHP.</p>
+          <div class="secod-academic-strip">
+            <div class="secod-meta-card"><span class="secod-meta-icon">👩‍🏫</span><div class="secod-meta-text"><span class="secod-meta-label">مدرس المقرر:</span><span class="secod-meta-value">أ. سبأ زمام</span></div></div>
+            <div class="secod-meta-card"><span class="secod-meta-icon">👥</span><div class="secod-meta-text"><span class="secod-meta-label">الأقسام:</span><span class="secod-meta-value">الأمن السيبراني • تكنولوجيا المعلومات</span></div></div>
+            <div class="secod-meta-card"><span class="secod-meta-icon">📘</span><div class="secod-meta-text"><span class="secod-meta-label">المحور الدراسي:</span><span class="secod-meta-value">الفصل الرابع: التحكم في سير البرنامج</span></div></div>
+          </div>
+        </div>
+        <div class="secod-cyber-visual-col">
+          <div class="secod-cyber-card" id="secodCyberCard">
+            <div class="secod-cyber-ambient-glow" aria-hidden="true"></div>
+            <svg class="secod-cyber-svg" viewBox="0 0 460 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مخطط توضيحي لمسار البرنامج من الشرط إلى التنفيذ والتكرار">
+              <defs><radialGradient id="flowGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#00F6E4" stop-opacity=".2"/><stop offset="100%" stop-color="#00F6E4" stop-opacity="0"/></radialGradient></defs>
+              <g opacity=".13"><path d="M40 0V340M120 0V340M200 0V340M280 0V340M360 0V340M420 0V340M0 60H460M0 130H460M0 200H460M0 270H460" stroke="#00F6E4" stroke-dasharray="4 6"/></g>
+              <circle cx="230" cy="160" r="120" fill="url(#flowGlow)"/>
+              <rect x="120" y="25" width="220" height="52" rx="9" fill="#0b263b" stroke="#00F6E4" stroke-width="1.5"/>
+              <text x="230" y="46" text-anchor="middle" fill="#00F6E4" font-size="10" font-family="Inter" font-weight="700">CONDITION</text><text x="230" y="63" text-anchor="middle" fill="#fff" font-size="12" font-family="Cairo">اختبار الشرط</text>
+              <path d="M230 77V112" stroke="#00F6E4" stroke-width="2" class="flow-pulse"/>
+              <path d="M230 112L280 158L230 204L180 158Z" fill="#122f47" stroke="#2563EB" stroke-width="2"/>
+              <text x="230" y="154" text-anchor="middle" fill="#fff" font-size="10" font-family="Inter" font-weight="700">TRUE?</text><text x="230" y="169" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="Cairo">النتيجة</text>
+              <path d="M180 158H85V232" stroke="#00F6E4" stroke-width="2" class="flow-pulse"/><path d="M280 158H375V232" stroke="#2563EB" stroke-width="2" class="flow-pulse"/>
+              <text x="112" y="146" fill="#86efac" font-size="9" font-family="Inter">YES</text><text x="329" y="146" fill="#93c5fd" font-size="9" font-family="Inter">NO</text>
+              <rect x="28" y="232" width="114" height="54" rx="8" fill="#0d3a3c" stroke="#00F6E4" stroke-width="1.5"/><text x="85" y="253" text-anchor="middle" fill="#00F6E4" font-size="10" font-family="Inter" font-weight="700">EXECUTE</text><text x="85" y="271" text-anchor="middle" fill="#fff" font-size="10" font-family="Cairo">تنفيذ الفرع</text>
+              <rect x="318" y="232" width="114" height="54" rx="8" fill="#112f50" stroke="#2563EB" stroke-width="1.5"/><text x="375" y="253" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="Inter" font-weight="700">ALTERNATE</text><text x="375" y="271" text-anchor="middle" fill="#fff" font-size="10" font-family="Cairo">فرع بديل</text>
+              <path d="M85 286V310H375V286" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 4"/>
+              <text x="230" y="327" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="Inter">PROGRAM FLOW CONTROL</text>
+            </svg>
+            <div class="secod-visual-status-pill"><span class="secod-live-dot"></span><span>PHP // CONTROL FLOW MODEL</span></div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="secod-lecture-nav-strip">
+      <div class="secod-lecture-nav-inner">
+        <a href="Lecture-01.html" class="secod-nav-step-link">→ المحاضرة السابقة (01)</a>
+        <a href="index.html" class="secod-nav-step-link">📚 فهرس مقرر أمن وتطوير الويب</a>
+        <a href="Lecture-03.html" class="secod-nav-step-link">المحاضرة التالية (03) ←</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h3>📑 فهرس المحاضرة</h3>
+      <ul id="toc-list">
+        <li><a href="#overview">1. فكرة التحكم في سير البرنامج</a></li>
+        <li><a href="#if-conditions">2. جمل الشرط if</a></li>
+        <li><a href="#switch-ternary">3. switch والمعامل الشرطي</a></li>
+        <li><a href="#while-loops">4. while و do-while</a></li>
+        <li><a href="#for-loops">5. for والحلقات المتداخلة</a></li>
+        <li><a href="#loop-control">6. break و continue</a></li>
+        <li><a href="#foreach-loops">7. foreach والمصفوفات</a></li>
+        <li><a href="#multiplication-lab">8. التطبيق العملي: جدول الضرب</a></li>
+        <li><a href="#interactive-lab">9. مختبر تفاعلي</a></li>
+        <li><a href="#flashcards">10. بطاقات الاستذكار</a></li>
+        <li><a href="#review-questions">11. أسئلة المراجعة</a></li>
+        <li><a href="#quiz">12. الاختبار التقييمي</a></li>
+      </ul>
+    </aside>
+
+    <main class="content-area">
+      <section id="overview">
+        <span class="section-tag">خارطة طريق المحاضرة</span>
+        <h2>🎯 فكرة التحكم في سير البرنامج (Program Flow Control)</h2>
+        <p>عند تنفيذ البرنامج، لا يكون المطلوب دائماً تشغيل الأوامر بالترتيب نفسه من أول سطر إلى آخر سطر. نحتاج أحياناً إلى <strong>اختيار مسار وفق شرط</strong>، أو الاختيار بين مجموعة حالات، أو <strong>تكرار مجموعة أوامر</strong> حتى يتحقق شرط توقف أو نصل إلى عدد محدد من المرات. هذه هي وظيفة أدوات التحكم في سير البرنامج.</p>
+        <div class="cards-grid">
+          <div class="feature-card"><div class="card-badge-num">01</div><h4>اتخاذ القرار (Selection)</h4><p>اختيار جزء من الشفرة لتنفيذه بناءً على نتيجة شرط منطقي، مثل جمل <span class="term-en">if</span> و<span class="term-en">switch</span>.</p></div>
+          <div class="feature-card"><div class="card-badge-num">02</div><h4>التكرار (Iteration)</h4><p>إعادة تنفيذ جزء من الشفرة ما دام الشرط متحققاً أو وفق عدّاد محدد، مثل <span class="term-en">while</span> و<span class="term-en">for</span>.</p></div>
+          <div class="feature-card"><div class="card-badge-num">03</div><h4>التحكم داخل الحلقة</h4><p>إنهاء حلقة التكرار أو تجاوز الدورة الحالية باستخدام <span class="term-en">break</span> و<span class="term-en">continue</span>.</p></div>
+          <div class="feature-card"><div class="card-badge-num">04</div><h4>معالجة عناصر المصفوفات</h4><p>المرور على عناصر المصفوفة وقيمها أو مفاتيحها باستخدام <span class="term-en">foreach</span>.</p></div>
+        </div>
+        <div class="info-box academic-plus">
+          <h4>🧠 كيف ترتبط هذه الأدوات ببعضها؟</h4>
+          <p>يمكن وضع جملة شرط داخل حلقة تكرار، كما يمكن وضع حلقة داخل حلقة أخرى. لذلك فإن فهم الشرط أولاً يساعد على فهم آلية التكرار والتحكم فيه، ويهيئ لبناء برامج تعالج عدداً كبيراً من الحالات دون كتابة الأوامر نفسها مراراً.</p>
+        </div>
+        <div class="figure-box">
+          <div class="mini-flow">
+            <div class="flow-node">بداية التنفيذ</div><span class="flow-arrow">←</span>
+            <div class="flow-node decision">اختبار شرط</div><span class="flow-arrow">←</span>
+            <div class="flow-branch"><div class="flow-node">تنفيذ الفرع المناسب</div><small>TRUE / FALSE</small></div><span class="flow-arrow">←</span>
+            <div class="flow-node">متابعة البرنامج</div>
+          </div>
+          <span class="figure-caption">الشكل (1): تصور مبسط لاتخاذ القرار أثناء تنفيذ البرنامج.</span>
+        </div>
+        <p class="source-note">المحتوى العلمي الأساسي في هذه الصفحة مستند إلى الفصل الرابع «التحكم في سير البرنامج» في ملف المحاضرة المرفق.</p>
+      </section>
+
+      <section id="if-conditions">
+        <span class="section-tag">القسم الأول: جمل الشرط</span>
+        <h2>🔀 جمل الشرط (Conditional Statements)</h2>
+        <p>تُستخدم جمل الشرط لاختبار تعبير منطقي. إذا كانت النتيجة <span class="term-en">TRUE</span> ينفذ البرنامج الشفرة المرتبطة بالشرط؛ وإذا كانت النتيجة <span class="term-en">FALSE</span> ينتقل إلى المسار البديل، إن وُجد.</p>
+
+        <h3>1. جملة الشرط if</h3>
+        <p>تُعد <span class="inline-code">if</span> أبسط جمل الشرط في PHP. تختبر شرطاً واحداً، ولا تنفذ الكتلة التابعة لها إلا إذا كانت نتيجة الشرط صحيحة.</p>
+        <div class="code-card">
+          <div class="code-card-header"><span>الصيغة العامة لجملة if</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>&lt;?php
+if (condition) {
+    // code executed when condition is TRUE
+}
+?&gt;</code></pre>
+        </div>
+        <div class="info-box"><h4>ماذا يحدث هنا؟</h4><p>يقيّم مفسر PHP التعبير الموجود بين القوسين. إذا كانت النتيجة صحيحة ينفذ الأوامر داخل الأقواس المعقوفة <span class="inline-code">{ }</span>، أما إذا كانت خاطئة فيتجاوز هذه الكتلة ويواصل تنفيذ ما بعدها.</p></div>
+
+        <h3>2. جملة if else</h3>
+        <p>تُستخدم عندما نريد تحديد مسارين متقابلين: مسار ينفذ عند تحقق الشرط، ومسار آخر ينفذ عند عدم تحققه.</p>
+        <div class="code-card">
+          <div class="code-card-header"><span>الصيغة العامة لجملة if else</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>&lt;?php
+if (condition) {
+    // code executed when condition is TRUE
+} else {
+    // code executed when condition is FALSE
+}
+?&gt;</code></pre>
+        </div>
+        <div class="figure-box">
+          <div class="mini-flow">
+            <div class="flow-node decision">هل الشرط TRUE؟</div><span class="flow-arrow">←</span>
+            <div class="flow-branch"><div class="flow-node">نعم: كتلة if</div><small>TRUE</small><div class="flow-node">لا: كتلة else</div><small>FALSE</small></div>
+          </div>
+          <span class="figure-caption">الشكل (2): يختار البرنامج أحد الفرعين فقط في بنية if / else.</span>
+        </div>
+
+        <h3>3. جمل الشرط المتداخلة if elseif else</h3>
+        <p>تتيح هذه البنية اختبار أكثر من شرط بالتتابع. يبدأ التنفيذ بفحص شرط <span class="inline-code">if</span>؛ فإذا لم يتحقق، يفحص شروط <span class="inline-code">elseif</span> بالترتيب. ينفذ البرنامج أول كتلة يتحقق شرطها، ثم يتجاوز بقية الفروع. وإذا لم يتحقق أي شرط، ينفذ كتلة <span class="inline-code">else</span> إن كانت موجودة.</p>
+        <div class="code-card">
+          <div class="code-card-header"><span>الصيغة العامة للشروط المتعددة</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>&lt;?php
+if (condition1) {
+    // first branch
+} elseif (condition2) {
+    // second branch
+} elseif (condition3) {
+    // third branch
+} else {
+    // fallback branch when no condition is TRUE
+}
+?&gt;</code></pre>
+        </div>
+        <div class="info-box warning-box"><h4>تنبيه لغوي في PHP</h4><p>يمكن كتابة <span class="inline-code">elseif</span> كلمة واحدة، كما يمكن كتابتها كلمتين منفصلتين <span class="inline-code">else if</span> وفق ما توضحه المحاضرة.</p></div>
+
+        <h3>مثال المحاضرة: تحديد التقدير من درجة الطالب</h3>
+        <p>في المثال، قيمة المتغير <span class="inline-code">$student_mark</span> هي 73. يفحص البرنامج حدود الدرجات بالتسلسل، ويخزن التقدير في المتغير <span class="inline-code">$result</span>.</p>
+        <div class="code-card">
+          <div class="code-card-header"><span>تصنيف الدرجة باستخدام elseif</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>&lt;?php
+$student_mark = 73;
+
+if ($student_mark &lt; 60) {
+    $result = "هـ";
+} elseif ($student_mark &lt; 70) {
+    $result = "د";
+} elseif ($student_mark &lt; 80) {
+    $result = "ج";
+} elseif ($student_mark &lt; 90) {
+    $result = "ب";
+} else {
+    $result = "أ";
+}
+
+echo '&lt;div style="direction:rtl"&gt;';
+echo 'تقديرك في المادة هو: ' . $result;
+echo '&lt;/div&gt;';
+?&gt;</code></pre>
+        </div>
+        <div class="output-box"><span class="output-label">الناتج عند student_mark = 73</span>تقديرك في المادة هو: ج</div>
+        <div class="info-box academic-plus"><h4>تحليل ترتيب الشروط</h4><p>الدرجة 73 ليست أقل من 60 ولا أقل من 70، لكنها أقل من 80؛ لذلك يصل التنفيذ إلى الفرع الثالث ويُسند الحرف «ج». بعد تحقق هذا الفرع لا ينتقل البرنامج لفحص فرعي 90 أو <span class="inline-code">else</span>.</p></div>
+        <div class="table-responsive"><table class="academic-table"><thead><tr><th>الشرط بالترتيب</th><th>التقدير المسند</th><th>هل يتحقق عند 73؟</th></tr></thead><tbody><tr><td><span class="inline-code">$student_mark &lt; 60</span></td><td>هـ</td><td>لا</td></tr><tr><td><span class="inline-code">$student_mark &lt; 70</span></td><td>د</td><td>لا</td></tr><tr><td><span class="inline-code">$student_mark &lt; 80</span></td><td>ج</td><td><strong>نعم - يتوقف الاختيار هنا</strong></td></tr><tr><td><span class="inline-code">$student_mark &lt; 90</span></td><td>ب</td><td>لا يصل إليه بعد تحقق الفرع السابق</td></tr><tr><td><span class="inline-code">else</span></td><td>أ</td><td>لا يصل إليه</td></tr></tbody></table></div>
+      </section>
+
+      <section id="switch-ternary">
+        <span class="section-tag">القسم الثاني: بدائل اتخاذ القرار</span>
+        <h2>🧭 جملة القرار switch والمعامل الشرطي ternary</h2>
+        <h3>1. جملة القرار switch</h3>
+        <p>تُستخدم <span class="inline-code">switch</span> بديلاً عن سلسلة <span class="inline-code">if else</span> عندما نريد مقارنة قيمة متغير واحد بمجموعة من القيم المحددة مسبقاً. يختبر PHP قيمة المتغير مقابل عبارات <span class="inline-code">case</span> وينفذ الشفرة التابعة للحالة المطابقة.</p>
+        <div class="code-card">
+          <div class="code-card-header"><span>الصيغة العامة لجملة switch</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>&lt;?php
+switch ($variable) {
+    case $value1:
+        // code for value1
+        break;
+
+    case $value2:
+        // code for value2
+        break;
+
+    default:
+        // code when no case matches
+}
+?&gt;</code></pre>
+        </div>
+        <div class="cards-grid">
+          <div class="feature-card"><h4><span class="inline-code">case</span></h4><p>تمثل القيمة التي تتم مقارنة المتغير بها. لكل حالة شفرتها الخاصة.</p></div>
+          <div class="feature-card"><h4><span class="inline-code">break</span></h4><p>تُنهي تنفيذ الحالة الحالية وتخرج من جملة <span class="inline-code">switch</span>.</p></div>
+          <div class="feature-card"><h4><span class="inline-code">default</span></h4><p>تحدد الشفرة التي تنفذ عندما لا تطابق قيمة المتغير أياً من قيم <span class="inline-code">case</span>.</p></div>
+          <div class="feature-card"><h4>القيم النصية والرقمية</h4><p>تُحصر قيمة <span class="inline-code">case</span> النصية بين علامتي تنصيص، أما القيمة الرقمية فلا تحتاج إلى ذلك.</p></div>
+        </div>
+        <div class="info-box warning-box"><h4>ماذا يحدث عند نسيان break؟</h4><p>إذا لم تُكتب <span class="inline-code">break</span> في إحدى الحالات، يستمر المفسر في تنفيذ الشفرة التالية بعد الحالة المطابقة، وقد يمر إلى حالات أخرى، حتى يصل إلى أقرب <span class="inline-code">break</span> أو نهاية جملة <span class="inline-code">switch</span>. يسمى هذا السلوك أحياناً بالاستمرار إلى الحالة التالية (Fall-through).</p></div>
+
+        <h3>مثال المحاضرة: تحديد اسم اليوم باستخدام date()</h3>
+        <p>تعيد الدالة <span class="inline-code">date("D")</span> اختصار اليوم باللغة الإنجليزية، ثم يطابق <span class="inline-code">switch</span> هذا الاختصار ويطبع اسم اليوم باللغة العربية.</p>
+        <div class="code-card">
+          <div class="code-card-header"><span>مطابقة أيام الأسبوع</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>&lt;?php
+$d = date("D");
+
+echo '&lt;div style="direction:rtl"&gt;';
+switch ($d) {
+    case "Mon":
+        echo "اليوم هو الاثنين";
+        break;
+    case "Tue":
+        echo "اليوم هو الثلاثاء";
+        break;
+    case "Wed":
+        echo "اليوم هو الأربعاء";
+        break;
+    case "Thu":
+        echo "اليوم هو الخميس";
+        break;
+    case "Fri":
+        echo "اليوم هو الجمعة";
+        break;
+    case "Sat":
+        echo "اليوم هو السبت";
+        break;
+    case "Sun":
+        echo "اليوم هو الأحد";
+        break;
+    default:
+        echo "اليوم غير معروف؟";
+}
+echo '&lt;/div&gt;';
+?&gt;</code></pre>
+        </div>
+        <div class="table-responsive"><table class="academic-table"><thead><tr><th>القيمة النصية</th><th>اليوم الناتج</th></tr></thead><tbody><tr><td><span class="inline-code">Mon</span></td><td>الاثنين</td></tr><tr><td><span class="inline-code">Tue</span></td><td>الثلاثاء</td></tr><tr><td><span class="inline-code">Wed</span></td><td>الأربعاء</td></tr><tr><td><span class="inline-code">Thu</span></td><td>الخميس</td></tr><tr><td><span class="inline-code">Fri</span></td><td>الجمعة</td></tr><tr><td><span class="inline-code">Sat</span></td><td>السبت</td></tr><tr><td><span class="inline-code">Sun</span></td><td>الأحد</td></tr></tbody></table></div>
+
+        <h3>2. المعامل الشرطي ternary operator (?:)</h3>
+        <p>المعامل الشرطي طريقة مختصرة لاختبار شرط بسيط وإرجاع إحدى قيمتين. إذا كان الشرط صحيحاً تُختار القيمة الواقعة قبل النقطتين، وإذا كان خاطئاً تُختار القيمة الواقعة بعدهما.</p>
+        <div class="code-card">
+          <div class="code-card-header"><span>الصيغة العامة للمعامل الشرطي</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>condition ? value_if_true : value_if_false;</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-card-header"><span>مثال المحاضرة: تحديد حالة العمر</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>&lt;?php
+$age = 20;
+$result = $age &gt; 18 ? 'بالغ' : 'طفل';
+echo $result;
+?&gt;</code></pre>
+        </div>
+        <div class="output-box"><span class="output-label">الناتج</span>بالغ</div>
+        <div class="info-box"><h4>متى أستخدم كل أسلوب؟</h4><p>استخدم <span class="inline-code">if / elseif / else</span> عندما تكون الشروط متعددة أو تحتوي على نطاقات ومقارنات مختلفة. واستخدم <span class="inline-code">switch</span> عندما تقارن متغيراً واحداً بقيم محددة. أما <span class="inline-code">ternary</span> فيناسب الاختيار البسيط بين قيمتين.</p></div>
+      </section>
+
+      <section id="while-loops">
+        <span class="section-tag">القسم الثالث: التكرار المشروط</span>
+        <h2>🔁 جملتا التكرار while و do-while</h2>
+        <p>تسمح حلقات التكرار بإعادة تنفيذ مجموعة أوامر. والفرق المحوري بين هاتين الجملتين هو <strong>موضع اختبار الشرط</strong>: في <span class="inline-code">while</span> يختبر الشرط قبل تنفيذ جسم الحلقة، بينما في <span class="inline-code">do-while</span> يختبر بعد تنفيذ الجسم.</p>
+        <div class="cards-grid">
+          <div class="feature-card"><h4>while — اختبار مسبق</h4><p>يُختبر الشرط أولاً. لذلك قد لا تُنفذ الحلقة إطلاقاً إذا كانت نتيجة الشرط FALSE منذ البداية.</p><div class="tag-row"><span class="tag-chip">Pre-test loop</span><span class="tag-chip">صفر أو أكثر</span></div></div>
+          <div class="feature-card"><h4>do-while — اختبار لاحق</h4><p>ينفذ جسم الحلقة أولاً ثم يختبر الشرط. لذلك تُنفذ الأوامر مرة واحدة على الأقل.</p><div class="tag-row"><span class="tag-chip">Post-test loop</span><span class="tag-chip">مرة واحدة على الأقل</span></div></div>
+        </div>
+        <h3>1. جملة التكرار while</h3>
+        <p>تُستخدم لتكرار تنفيذ شفرة برمجية ما دامت نتيجة الشرط التابع لها تساوي <span class="term-en">TRUE</span>.</p>
+        <div class="code-card">
+          <div class="code-card-header"><span>الصيغة العامة لجملة while</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>while (condition) {
+    // code repeated while condition is TRUE
+}</code></pre>
+        </div>
+        <h4>مثال المحاضرة: إنقاص num عشر مرات</h4>
+        <div class="code-card">
+          <div class="code-card-header"><span>تتبع عداد الحلقة وقيمة المتغير</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>&lt;?php
+$i = 0;
+$num = 50;
+
+while ($i &lt; 10) {
+    $num--;
+    $i++;
+}
+
+echo '&lt;div align="right"&gt;';
+echo 'تم التكرار: ' . '&lt;br/&gt;';
+echo '$i=' . $i . '&lt;br/&gt;';
+echo '$num=' . $num;
+echo '&lt;/div&gt;';
+?&gt;</code></pre>
+        </div>
+        <div class="output-box"><span class="output-label">الناتج بعد انتهاء الحلقة</span>$i=10<br>$num=40</div>
+        <p>يبدأ العداد من صفر، ويستمر التكرار ما دام <span class="inline-code">$i &lt; 10</span>. في كل دورة تُنقص قيمة <span class="inline-code">$num</span> بمقدار واحد وتُزاد قيمة <span class="inline-code">$i</span> بمقدار واحد. عندما تصبح قيمة العداد 10 يصبح الشرط خاطئاً وتتوقف الحلقة.</p>
+
+        <h3>2. جملة التكرار do-while</h3>
+        <p>في هذه الجملة يُنفذ جسم الحلقة أولاً، ثم يُختبر الشرط في النهاية. ولهذا السبب لا بد من تنفيذ الجسم مرة واحدة على الأقل حتى لو كان الشرط غير متحقق بعد التنفيذ الأول.</p>
+        <div class="code-card">
+          <div class="code-card-header"><span>الصيغة العامة لجملة do-while</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>do {
+    // code executed at least once
+} while (condition);</code></pre>
+        </div>
+        <p>هذا المثال نسخة من المثال السابق، لكن جسم الحلقة أصبح قبل اختبار الشرط:</p>
+        <div class="code-card">
+          <div class="code-card-header"><span>نفس المثال باستخدام do-while</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>&lt;?php
+$i = 0;
+$num = 50;
+
+do {
+    $num--;
+    $i++;
+} while ($i &lt; 10);
+
+echo '&lt;div align="right"&gt;';
+echo 'تم التكرار: ' . '&lt;br/&gt;';
+echo '$i=' . $i . '&lt;br/&gt;';
+echo '$num=' . $num;
+echo '&lt;/div&gt;';
+?&gt;</code></pre>
+        </div>
+        <div class="info-box warning-box"><h4>تفصيل مهم في الصياغة</h4><p>تنتهي جملة <span class="inline-code">do-while</span> بفاصلة منقوطة بعد الشرط: <span class="inline-code">while (condition);</span>. أما <span class="inline-code">while</span> العادية فلا تكتب بعدها هذه الفاصلة عند استخدام كتلة الأقواس المعقوفة بالشكل الموضح.</p></div>
+        <h3>مقارنة مباشرة بين while و do-while</h3>
+        <div class="table-responsive"><table class="academic-table"><thead><tr><th>وجه المقارنة</th><th>while</th><th>do-while</th></tr></thead><tbody><tr><td>موضع اختبار الشرط</td><td>في بداية الحلقة</td><td>في نهاية الحلقة</td></tr><tr><td>هل يمكن ألا ينفذ الجسم؟</td><td>نعم، إذا كان الشرط FALSE منذ البداية</td><td>لا، ينفذ مرة واحدة على الأقل</td></tr><tr><td>عدد مرات التنفيذ</td><td>صفر أو أكثر</td><td>واحدة أو أكثر</td></tr><tr><td>الاستخدام المفاهيمي</td><td>عندما يجب تحقق الشرط قبل بدء التكرار</td><td>عندما يجب تنفيذ العملية أولاً ثم فحص الاستمرار</td></tr></tbody></table></div>
+      </section>
+
+      <section id="for-loops">
+        <span class="section-tag">القسم الرابع: التكرار بعدّاد</span>
+        <h2>🔢 جملة التكرار for والحلقات المتداخلة</h2>
+        <h3>1. جملة التكرار for</h3>
+        <p>تُستخدم <span class="inline-code">for</span> لتكرار جزء من الشفرة لعدد محدد أو متوقع من الدورات، وتظهر فيها عناصر التحكم الثلاثة في سطر واحد: القيمة الابتدائية للعداد، والشرط، ثم الزيادة أو النقصان.</p>
+        <div class="code-card">
+          <div class="code-card-header"><span>الصيغة العامة لجملة for</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>for (initial_value; condition; increment_or_decrement) {
+    // repeated code
+}</code></pre>
+        </div>
+        <div class="cards-grid">
+          <div class="feature-card"><div class="card-badge-num">1</div><h4>القيمة الابتدائية (Initial Value)</h4><p>تحدد قيمة بداية عداد الحلقة، مثل <span class="inline-code">$i = 0</span>.</p></div>
+          <div class="feature-card"><div class="card-badge-num">2</div><h4>الشرط (Condition)</h4><p>يحدد ما إذا كان التكرار سيستمر، مثل <span class="inline-code">$i &lt;= 100</span>.</p></div>
+          <div class="feature-card"><div class="card-badge-num">3</div><h4>الزيادة أو النقصان (Increment / Decrement)</h4><p>يُحدّث قيمة العداد بعد كل دورة، مثل <span class="inline-code">$i++</span> أو <span class="inline-code">$i += 2</span>.</p></div>
+        </div>
+        <h4>مثال المحاضرة: مجموع الأعداد الزوجية من 0 إلى 100</h4>
+        <div class="code-card">
+          <div class="code-card-header"><span>حساب مجموع الأعداد الزوجية</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>&lt;?php
+$count = 0;
+
+for ($i = 0; $i &lt;= 100; $i += 2) {
+    $count = $count + $i;
+}
+
+echo $count;
+?&gt;</code></pre>
+        </div>
+        <div class="output-box"><span class="output-label">الناتج</span>2550</div>
+        <p>تبدأ قيمة <span class="inline-code">$i</span> من صفر، ويستمر الشرط إلى أن تصل القيمة إلى 100، وتزيد بمقدار 2 في كل دورة؛ وبذلك تمر الحلقة على الأعداد الزوجية فقط. يُضاف كل عدد إلى المتغير <span class="inline-code">$count</span>.</p>
+
+        <h3>2. جمل for المتداخلة (Nested for Loops)</h3>
+        <p>يمكن وضع جملة <span class="inline-code">for</span> داخل جملة <span class="inline-code">for</span> أخرى. في المثال الوارد بالمحاضرة تتولى الحلقة الخارجية إنشاء الصفوف، بينما تتولى الحلقة الداخلية إنشاء الخلايا داخل كل صف.</p>
+        <div class="code-card">
+          <div class="code-card-header"><span>إنشاء جدول من 3 صفوف و4 أعمدة</span><div class="code-actions"><span>PHP / HTML</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>&lt;?php
+echo "&lt;table border=\"1\"&gt;";
+
+for ($row = 1; $row &lt; 4; $row++) {
+    echo "&lt;tr&gt;";
+
+    for ($col = 1; $col &lt; 5; $col++) {
+        echo "&lt;td&gt;Row $row, Column $col&lt;/td&gt;";
+    }
+
+    echo "&lt;/tr&gt;";
+}
+
+echo "&lt;/table&gt;";
+?&gt;</code></pre>
+        </div>
+        <div class="table-responsive"><table class="academic-table"><thead><tr><th>الحلقة</th><th>المسؤولية</th><th>حدود المثال</th></tr></thead><tbody><tr><td>الخارجية (Outer Loop)</td><td>إنشاء صفوف الجدول</td><td><span class="inline-code">$row = 1</span> حتى 3</td></tr><tr><td>الداخلية (Inner Loop)</td><td>إنشاء خلايا كل صف</td><td><span class="inline-code">$col = 1</span> حتى 4</td></tr></tbody></table></div>
+        <div class="figure-box">
+          <table class="multiplication-preview" aria-label="مثال توضيحي لجدول من ثلاثة صفوف وأربعة أعمدة"><tbody><tr><td class="higlight">Row 1</td><td>Column 1</td><td>Column 2</td><td>Column 3</td><td>Column 4</td></tr><tr><td class="higlight">Row 2</td><td>Column 1</td><td>Column 2</td><td>Column 3</td><td>Column 4</td></tr><tr><td class="higlight">Row 3</td><td>Column 1</td><td>Column 2</td><td>Column 3</td><td>Column 4</td></tr></tbody></table>
+          <span class="figure-caption">الشكل (3): توضيح دور الحلقة الخارجية في الصفوف والداخلية في الأعمدة (تمثيل توضيحي).</span>
+        </div>
+      </section>
+
+      <section id="loop-control">
+        <span class="section-tag">القسم الخامس: التحكم في التكرار</span>
+        <h2>⏯️ إيقاف التكرار وتجاوزه: break و continue</h2>
+        <div class="cards-grid">
+          <div class="feature-card" style="border-top-color:var(--danger)"><h4><span class="inline-code">break</span> — إنهاء الحلقة</h4><p>تُدرج داخل شرط في الحلقة. عند تنفيذها تنهي جملة التكرار كاملة، وينتقل التنفيذ إلى أول أمر بعد الحلقة.</p></div>
+          <div class="feature-card" style="border-top-color:var(--success)"><h4><span class="inline-code">continue</span> — تجاوز الدورة الحالية</h4><p>تتجاهل بقية أوامر الدورة الحالية وتنتقل إلى الدورة التالية، مع استمرار الحلقة ما دام شرطها يسمح بذلك.</p></div>
+        </div>
+        <h3>مثال توضيحي على break</h3>
+        <div class="code-card">
+          <div class="code-card-header"><span>إيقاف الحلقة عند القيمة 5</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>&lt;?php
+for ($i = 1; $i &lt;= 10; $i++) {
+    if ($i == 5) {
+        break;
+    }
+    echo $i . " ";
+}
+?&gt;</code></pre>
+        </div>
+        <div class="output-box"><span class="output-label">الناتج</span>1 2 3 4</div>
+        <h3>مثال توضيحي على continue</h3>
+        <div class="code-card">
+          <div class="code-card-header"><span>تجاوز طباعة القيمة 5 والاستمرار</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>&lt;?php
+for ($i = 1; $i &lt;= 10; $i++) {
+    if ($i == 5) {
+        continue;
+    }
+    echo $i . " ";
+}
+?&gt;</code></pre>
+        </div>
+        <div class="output-box"><span class="output-label">الناتج</span>1 2 3 4 6 7 8 9 10</div>
+        <div class="info-box warning-box"><h4>التمييز الذي يجب تثبيته</h4><p><span class="inline-code">break</span> تنهي الحلقة؛ أما <span class="inline-code">continue</span> فلا تنهي الحلقة، بل تتخطى التكرار الحالي فقط. هذا هو الفرق الذي يُبنى عليه سؤال المقارنة في نهاية الفصل.</p></div>
+      </section>
+
+      <section id="foreach-loops">
+        <span class="section-tag">القسم السادس: المصفوفات</span>
+        <h2>🧺 جملة التكرار foreach</h2>
+        <p>تُستخدم جملة <span class="inline-code">foreach</span> مع المصفوفات للتعامل مع عناصرها. وفي الصيغتين الواردتين بالمحاضرة يُستخدم متغير مؤقت <span class="term-en">Temporary Variable</span> لاستقبال قيمة العنصر أو مفتاحه وقيمته.</p>
+        <div class="tabs-Wrapper">
+          <div class="tabs-header">
+            <button class="tab-btn active" data-tab="foreach-values">الشكل الأول: القيم فقط</button>
+            <button class="tab-btn" data-tab="foreach-key-value">الشكل الثاني: المفتاح والقيمة</button>
+          </div>
+          <div class="tab-content active" id="foreach-values">
+            <h4>التعامل مع قيم العناصر (Elements Values)</h4>
+            <p>إذا كان المطلوب هو قيمة كل عنصر فقط، نستخدم متغيراً مؤقتاً بعد كلمة <span class="inline-code">as</span>. وتذكر المحاضرة أن هذا الشكل يُستخدم مع المصفوفات الرقمية <span class="term-en">Numeric Arrays</span>.</p>
+            <div class="code-card"><div class="code-card-header"><span>الصيغة الأولى</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div><pre><code>foreach ($array_name as $temporary_variable) {
+    // process the current element value
+}</code></pre></div>
+          </div>
+          <div class="tab-content" id="foreach-key-value">
+            <h4>التعامل مع المفاتيح والقيم (Keys & Values)</h4>
+            <p>إذا أردنا التعامل مع مفتاح كل عنصر وقيمته معاً، نستخدم العامل <span class="inline-code">=&gt;</span> بين متغير المفتاح ومتغير القيمة. وتذكر المحاضرة أن هذا الشكل يُستخدم عادة مع المصفوفات الترابطية <span class="term-en">Associative Arrays</span>.</p>
+            <div class="code-card"><div class="code-card-header"><span>الصيغة الثانية</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div><pre><code>foreach ($array_name as $key =&gt; $value) {
+    // process the current key and value
+}</code></pre></div>
+          </div>
+        </div>
+        <div class="info-box academic-plus"><h4>مثال توضيحي على الفرق</h4><p>في المصفوفة الرقمية قد نحتاج طباعة أسماء العناصر أو قيمها فقط، أما في المصفوفة الترابطية فقد نحتاج معرفة اسم الحقل (المفتاح) مع محتواه (القيمة). لذلك تحدد صيغة <span class="inline-code">foreach</span> هل نقرأ القيمة وحدها أم المفتاح والقيمة معاً.</p></div>
+        <div class="table-responsive"><table class="academic-table"><thead><tr><th>الصيغة</th><th>المتغير المؤقت يستقبل</th><th>الاستخدام المذكور في المحاضرة</th></tr></thead><tbody><tr><td><span class="inline-code">foreach ($arr as $value)</span></td><td>قيمة العنصر</td><td>المصفوفات الرقمية (Numeric Arrays)</td></tr><tr><td><span class="inline-code">foreach ($arr as $key =&gt; $value)</span></td><td>مفتاح العنصر وقيمته</td><td>غالباً المصفوفات الترابطية (Associative Arrays)</td></tr></tbody></table></div>
+        <p class="reading-note">تشير المحاضرة إلى أنها ستتناول أمثلة أكثر على foreach عند دراسة المصفوفات في الفصل اللاحق.</p>
+      </section>
+
+      <section id="multiplication-lab">
+        <span class="section-tag">التطبيق العملي في المحاضرة</span>
+        <h2>🧪 تطبيق عملي: إنشاء جدول الضرب باستخدام PHP</h2>
+        <p>يطلب التطبيق كتابة شفرة تطبع جدول الضرب من 1 إلى 10. يعتمد الحل على حلقتي <span class="inline-code">for</span> متداخلتين: الحلقة الخارجية لإنشاء الصفوف، والداخلية لحساب ناتج ضرب رقم الصف في رقم العمود. وتستخدم الصفحة تنسيق CSS لتمييز عناوين الصفوف والأعمدة.</p>
+        <h3>1. الكود الكامل للتطبيق</h3>
+        <div class="code-card">
+          <div class="code-card-header"><span>multitable.php — التطبيق الكامل</span><div class="code-actions"><span>HTML + CSS + PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div>
+          <pre><code>&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
+/* CSS rules for formatting the table */
+table {
+    border: 1px solid #333;
+    text-align: center;
+}
+td {
+    border: 1px solid #CCC;
+}
+.higlight {
+    background-color: #0C9;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;?php
+echo '&lt;table&gt;';
+echo '&lt;tr&gt;';
+// Keep a blank cell in the top-left corner
+echo '&lt;td&gt;*&lt;/td&gt;';
+
+// Print the first row of column headings
+for ($i = 1; $i &lt;= 10; $i++) {
+    echo "&lt;td class='higlight'&gt;$i&lt;/td&gt;";
+}
+echo '&lt;/tr&gt;';
+
+// Print the rows and their multiplication results
+for ($j = 1; $j &lt;= 10; $j++) {
+    echo "&lt;tr&gt;&lt;td class='higlight'&gt;$j&lt;/td&gt;";
+
+    for ($t = 1; $t &lt;= 10; $t++) {
+        echo '&lt;td&gt;' . ($t * $j) . '&lt;/td&gt;';
+    }
+
+    echo '&lt;/tr&gt;';
+}
+echo '&lt;/table&gt;';
+?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+        <h3>2. كيف يعمل التطبيق؟</h3>
+        <div class="cards-grid">
+          <div class="feature-card"><h4>تنسيق الجدول</h4><p>تضيف قواعد CSS حدوداً للجدول والخلايا، وتوسّط النص، وتستخدم الصنف <span class="inline-code">higlight</span> لتلوين عناوين الصفوف والأعمدة.</p></div>
+          <div class="feature-card"><h4>رأس الأعمدة</h4><p>تبدأ الشفرة بخلية تحمل الرمز <span class="inline-code">*</span>، ثم تستخدم الحلقة الأولى لطباعة الأرقام من 1 إلى 10 في رأس الجدول.</p></div>
+          <div class="feature-card"><h4>حلقة الصفوف</h4><p>تدور الحلقة الخارجية بالمتغير <span class="inline-code">$j</span> من 1 إلى 10، وتبدأ في كل دورة صفاً جديداً وتطبع رقم الصف.</p></div>
+          <div class="feature-card"><h4>حساب الخلايا</h4><p>تدور الحلقة الداخلية بالمتغير <span class="inline-code">$t</span> من 1 إلى 10، وتطبع حاصل ضرب <span class="inline-code">$t * $j</span> في كل خلية.</p></div>
+        </div>
+        <h3>3. شكل الناتج المتوقع</h3>
+        <div class="figure-box">
+          <div class="table-responsive" style="max-width:680px;margin:auto"><table class="multiplication-preview" id="multiplication-demo" aria-label="معاينة جدول الضرب من واحد إلى عشرة"></table></div>
+          <span class="figure-caption">الشكل (4): معاينة جدول الضرب الناتج عن التطبيق، مع تمييز العناوين.</span>
+        </div>
+        <h3>4. خطوات حفظ الملف وتشغيله وفق المحاضرة</h3>
+        <ol class="content-list">
+          <li>بعد الانتهاء من كتابة الشفرة، افتح نافذة الحفظ وغيّر مكان الحفظ إلى مجلد مستندات خادم الويب المحلي.</li>
+          <li>المسار المكتوب في ملف المحاضرة هو <span class="inline-code">C:\xammp\htdocs</span>.</li>
+          <li>سمِّ الملف <span class="inline-code">multitable.php</span>.</li>
+          <li>غيّر نوع الملف (Save as type) إلى <span class="inline-code">All types (*.*)</span> أو إلى ملفات PHP إذا كان الخيار متاحاً.</li>
+          <li>احفظ الملف، ثم افتح المتصفح واكتب العنوان <span class="inline-code">http://localhost/multitable.php</span> لمشاهدة الناتج.</li>
+        </ol>
+        <div class="info-box warning-box"><h4>ملاحظة على مسار الحفظ</h4><p>ورد المسار في ملف المحاضرة بتهجئة <span class="inline-code">xammp</span>. تحقّق من اسم مجلد التثبيت على جهازك؛ ففي تثبيتات XAMPP الشائعة يُكتب المجلد <span class="inline-code">xampp</span>، وقد يختلف المسار بحسب إعدادك المحلي.</p></div>
+        <div class="info-box success-box"><h4>ما الذي نتعلمه من هذا التطبيق؟</h4><p>يجمع التطبيق بين HTML لبناء الجدول، وCSS لتنسيقه، وPHP لإنتاج الصفوف والخلايا ديناميكياً. والمهارة البرمجية الأهم هي فهم توزيع الأدوار بين الحلقة الخارجية والداخلية، وليس مجرد نسخ الشفرة.</p></div>
+      </section>
+
+      <section id="interactive-lab">
+        <span class="section-tag">تطبيق وتحقق من الفهم</span>
+        <h2>🧠 المختبر التفاعلي: اختبر فهمك للتحكم في سير البرنامج</h2>
+        <p>اقرأ الحالة، واختر الإجابة التي تفسر سلوك الشفرة. بعد الاختيار ستظهر لك نتيجة فورية مع توضيح السبب.</p>
+        <div class="simulator-box">
+          <h4 id="sim-scenario-title" style="margin-top:0">الحالة التطبيقية 1 من 4:</h4>
+          <p id="sim-scenario-text" style="font-size:1.02rem;font-weight:700;color:var(--primary)"></p>
+          <div class="sim-options" id="sim-options-container"></div>
+          <div id="sim-feedback" style="display:none;margin-top:14px;padding:12px;border-radius:8px"></div>
+          <button class="quiz-btn" id="sim-next-btn" style="display:none;margin-top:12px">الحالة التالية ←</button>
+        </div>
+      </section>
+
+      <section id="flashcards">
+        <span class="section-tag">مراجعة المصطلحات</span>
+        <h2>🗂️ بطاقات الاستذكار (Flashcards)</h2>
+        <p class="reading-note">اضغط على البطاقة لقلبها وإظهار التعريف أو الفرق.</p>
+        <div class="flashcards-grid">
+          <div class="flashcard" tabindex="0" role="button" aria-label="بطاقة if"><div class="flashcard-inner"><div class="flashcard-front">if</div><div class="flashcard-back">تنفذ كتلة برمجية عندما تكون نتيجة الشرط TRUE.</div></div></div>
+          <div class="flashcard" tabindex="0" role="button" aria-label="بطاقة if else"><div class="flashcard-inner"><div class="flashcard-front">if / else</div><div class="flashcard-back">اختيار فرع عند تحقق الشرط وفرع بديل عند عدم تحققه.</div></div></div>
+          <div class="flashcard" tabindex="0" role="button" aria-label="بطاقة elseif"><div class="flashcard-inner"><div class="flashcard-front">elseif</div><div class="flashcard-back">فحص شروط إضافية بالترتيب حتى يتحقق أحدها أو نصل إلى else.</div></div></div>
+          <div class="flashcard" tabindex="0" role="button" aria-label="بطاقة switch"><div class="flashcard-inner"><div class="flashcard-front">switch / case</div><div class="flashcard-back">مقارنة قيمة متغير مع مجموعة قيم محددة مسبقاً.</div></div></div>
+          <div class="flashcard" tabindex="0" role="button" aria-label="بطاقة ternary"><div class="flashcard-inner"><div class="flashcard-front">ternary ?: </div><div class="flashcard-back">صيغة مختصرة للاختيار بين قيمتين حسب شرط.</div></div></div>
+          <div class="flashcard" tabindex="0" role="button" aria-label="بطاقة while"><div class="flashcard-inner"><div class="flashcard-front">while</div><div class="flashcard-back">تختبر الشرط قبل تنفيذ جسم الحلقة.</div></div></div>
+          <div class="flashcard" tabindex="0" role="button" aria-label="بطاقة do while"><div class="flashcard-inner"><div class="flashcard-front">do-while</div><div class="flashcard-back">تنفذ الجسم أولاً ثم تختبر الشرط؛ مرة واحدة على الأقل.</div></div></div>
+          <div class="flashcard" tabindex="0" role="button" aria-label="بطاقة for"><div class="flashcard-inner"><div class="flashcard-front">for</div><div class="flashcard-back">تجمع القيمة الابتدائية والشرط والتحديث في ترويسة واحدة.</div></div></div>
+          <div class="flashcard" tabindex="0" role="button" aria-label="بطاقة break"><div class="flashcard-inner"><div class="flashcard-front">break</div><div class="flashcard-back">تنهي حلقة التكرار بالكامل عند تنفيذها.</div></div></div>
+          <div class="flashcard" tabindex="0" role="button" aria-label="بطاقة continue"><div class="flashcard-inner"><div class="flashcard-front">continue</div><div class="flashcard-back">تتجاوز بقية الدورة الحالية وتنتقل للدورة التالية.</div></div></div>
+          <div class="flashcard" tabindex="0" role="button" aria-label="بطاقة foreach"><div class="flashcard-inner"><div class="flashcard-front">foreach</div><div class="flashcard-back">تمر على عناصر المصفوفة، بالقيمة وحدها أو بالمفتاح والقيمة.</div></div></div>
+          <div class="flashcard" tabindex="0" role="button" aria-label="بطاقة nested loops"><div class="flashcard-inner"><div class="flashcard-front">Nested Loops</div><div class="flashcard-back">حلقة داخل حلقة؛ الخارجية تكرر الصفوف والداخلية تكرر عناصر كل صف في المثال.</div></div></div>
+        </div>
+      </section>
+
+      <section id="review-questions">
+        <span class="section-tag">أسئلة نهاية الفصل</span>
+        <h2>📝 أسئلة المراجعة مع إجابات إرشادية</h2>
+        <p>هذه الأسئلة الخمسة هي أسئلة نهاية الفصل الواردة في ملف المحاضرة. افتح كل سؤال لمراجعة إجابة توضيحية.</p>
+        <div class="accordion-item"><button class="accordion-header" type="button"><span>1. اكتب برنامجاً يحسب مجموع الأعداد الفردية من 1 إلى 100.</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>نبدأ المجموع بصفر، ثم نستخدم حلقة تبدأ من 1 وتزيد بمقدار 2 حتى 100. بهذه الطريقة نعالج الأعداد الفردية فقط.</p><div class="code-card"><div class="code-card-header"><span>حل مقترح</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div><pre><code>&lt;?php
+$sum = 0;
+for ($i = 1; $i &lt;= 100; $i += 2) {
+    $sum += $i;
+}
+echo $sum;
+?&gt;</code></pre></div><div class="output-box"><span class="output-label">الناتج</span>2500</div></div></div>
+        <div class="accordion-item"><button class="accordion-header" type="button"><span>2. ما الفرق بين while و do-while؟</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p><strong>while:</strong> يفحص الشرط في بداية الحلقة؛ لذلك قد لا ينفذ جسمها أبداً إذا كان الشرط غير متحقق. <strong>do-while:</strong> ينفذ الجسم أولاً ثم يفحص الشرط في النهاية؛ لذلك ينفذ مرة واحدة على الأقل.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header" type="button"><span>3. ما أنواع جملة foreach ومتى يستخدم كل نوع؟</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>الأول <span class="inline-code">foreach ($array as $value)</span> للتعامل مع قيمة كل عنصر فقط، وتذكر المحاضرة استخدامه مع المصفوفات الرقمية. والثاني <span class="inline-code">foreach ($array as $key =&gt; $value)</span> للتعامل مع المفتاح والقيمة معاً، ويستخدم عادة مع المصفوفات الترابطية.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header" type="button"><span>4. ما الفرق بين break و continue؟</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p><span class="inline-code">break</span> تنهي الحلقة بالكامل، أما <span class="inline-code">continue</span> فتتجاوز التكرار الحالي فقط ثم تنتقل إلى التكرار التالي.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header" type="button"><span>5. اكتب برنامجاً يطبع القيم من 1 إلى 10 مع تجاهل طباعة القيمة 5.</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>نستخدم <span class="inline-code">continue</span> عندما يصبح العداد مساوياً 5، وبذلك لا ينفذ أمر الطباعة لهذه الدورة وتستمر الحلقة لبقية القيم.</p><div class="code-card"><div class="code-card-header"><span>حل مقترح</span><div class="code-actions"><span>PHP</span><button class="copy-code-btn">نسخ الكود</button></div></div><pre><code>&lt;?php
+for ($i = 1; $i &lt;= 10; $i++) {
+    if ($i == 5) {
+        continue;
+    }
+    echo $i . " ";
+}
+?&gt;</code></pre></div><div class="output-box"><span class="output-label">الناتج</span>1 2 3 4 6 7 8 9 10</div></div></div>
+      </section>
+
+      <section id="quiz">
+        <span class="section-tag">التقييم الذاتي الشامل</span>
+        <h2>✅ الاختبار التقييمي للمحاضرة الثانية</h2>
+        <p>اختبار قصير من ثمانية أسئلة لقياس فهمك للفروقات والصيغ وسلوك الشفرة. اختر إجابة واحدة لكل سؤال، وستظهر نتيجة الاختبار في النهاية.</p>
+        <div class="quiz-container" id="quiz-app">
+          <div class="quiz-topline"><strong>اختبار التحكم في سير البرنامج</strong><span id="quiz-counter">السؤال 1 من 8</span></div>
+          <div class="quiz-progress"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div>
+          <div class="quiz-body" id="quiz-body">
+            <p class="quiz-question" id="quiz-question"></p>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div class="quiz-explanation" id="quiz-explanation"></div>
+            <div class="quiz-controls"><span id="quiz-score-label" class="reading-note">الإجابات الصحيحة: 0</span><button type="button" class="quiz-btn" id="quiz-next-btn" disabled>التالي ←</button></div>
+          </div>
+          <div class="quiz-result" id="quiz-result"><h3>نتيجة الاختبار</h3><p id="quiz-result-score" style="font-size:1.4rem;font-weight:800;color:var(--primary)"></p><p id="quiz-result-message"></p><button type="button" class="quiz-btn" id="quiz-restart-btn">إعادة الاختبار ↺</button></div>
+        </div>
+      </section>
+
+      <div class="lecture-footer-nav">
+        <a href="#overview" class="quiz-btn secondary">↑ العودة إلى بداية المحاضرة</a>
+        <a href="#review-questions" class="quiz-btn">الانتقال إلى أسئلة نهاية الفصل ←</a>
+      </div>
+    </main>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="../components/footer.js"></script>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="العودة إلى الأعلى">↑</button>
+
+  <script>
+    // Lecture header tools
+    const bookmarkBtn = document.getElementById('secodBookmarkBtn');
+    bookmarkBtn.addEventListener('click', () => {
+      const saved = bookmarkBtn.classList.toggle('is-active');
+      bookmarkBtn.querySelector('span').textContent = saved ? 'محفوظ' : 'حفظ';
+      try { localStorage.setItem('secod-webdev-lecture02-bookmark', saved ? '1' : '0'); } catch (_) {}
+    });
+    try {
+      if (localStorage.getItem('secod-webdev-lecture02-bookmark') === '1') {
+        bookmarkBtn.classList.add('is-active'); bookmarkBtn.querySelector('span').textContent = 'محفوظ';
+      }
+    } catch (_) {}
+
+    document.getElementById('secodShareBtn').addEventListener('click', async () => {
+      const shareData = { title: document.title, text: 'المحاضرة الثانية: التحكم في سير البرنامج', url: location.href };
+      try {
+        if (navigator.share) await navigator.share(shareData);
+        else if (navigator.clipboard && location.protocol !== 'file:') {
+          await navigator.clipboard.writeText(location.href); alert('تم نسخ رابط المحاضرة.');
+        } else { window.prompt('انسخ رابط المحاضرة:', location.href); }
+      } catch (_) { /* User cancelled the share dialog. */ }
+    });
+
+    let readingSize = 16;
+    document.getElementById('secodFontBtn').addEventListener('click', () => {
+      readingSize = readingSize >= 20 ? 14 : readingSize + 2;
+      document.documentElement.style.setProperty('--reading-size', readingSize + 'px');
+    });
+    document.getElementById('secodReadingBtn').addEventListener('click', (event) => {
+      document.body.classList.toggle('reading-mode'); event.currentTarget.classList.toggle('is-active');
+    });
+    document.getElementById('secodFullscreenBtn').addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch (_) { alert('ميزة ملء الشاشة غير متاحة في هذا المتصفح.'); }
+    });
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    function applyTheme(isDark) {
+      document.body.classList.toggle('dark-mode', isDark);
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('themeText').textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+      try { localStorage.setItem('secod-webdev-lecture02-theme', isDark ? 'dark' : 'light'); } catch (_) {}
+    }
+    try { applyTheme(localStorage.getItem('secod-webdev-lecture02-theme') === 'dark'); } catch (_) { applyTheme(false); }
+    themeToggleBtn.addEventListener('click', () => applyTheme(!document.body.classList.contains('dark-mode')));
+
+    // Reading progress and active table-of-contents item
+    const progressFill = document.getElementById('secodReadingProgressFill');
+    const backToTop = document.getElementById('backToTop');
+    const tocLinks = [...document.querySelectorAll('#toc-list a')];
+    const sections = tocLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    function updateReadingProgress() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      progressFill.style.width = Math.min(100, Math.max(0, percent)) + '%';
+      backToTop.classList.toggle('visible', window.scrollY > 500);
+      let activeId = '';
+      sections.forEach(section => { if (section.getBoundingClientRect().top < 170) activeId = section.id; });
+      tocLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + activeId));
+    }
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+    window.addEventListener('resize', updateReadingProgress);
+    updateReadingProgress();
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Copy buttons: copy the visible source code from each code panel.
+    document.querySelectorAll('.copy-code-btn').forEach(button => {
+      button.addEventListener('click', async () => {
+        const code = button.closest('.code-card').querySelector('pre code').innerText;
+        try {
+          await navigator.clipboard.writeText(code);
+          const old = button.textContent; button.textContent = 'تم النسخ ✓';
+          setTimeout(() => button.textContent = old, 1300);
+        } catch (_) {
+          const temp = document.createElement('textarea'); temp.value = code; document.body.appendChild(temp); temp.select();
+          try { document.execCommand('copy'); button.textContent = 'تم النسخ ✓'; } catch (_) { button.textContent = 'تعذر النسخ'; }
+          temp.remove(); setTimeout(() => button.textContent = 'نسخ الكود', 1300);
+        }
+      });
+    });
+
+    // Foreach tabs
+    document.querySelectorAll('.tab-btn[data-tab]').forEach(button => {
+      button.addEventListener('click', () => {
+        const wrapper = button.closest('.tabs-Wrapper');
+        wrapper.querySelectorAll('.tab-btn').forEach(item => item.classList.remove('active'));
+        wrapper.querySelectorAll('.tab-content').forEach(panel => panel.classList.remove('active'));
+        button.classList.add('active');
+        wrapper.querySelector('#' + button.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Build a visual preview of the multiplication table.
+    const multiplicationDemo = document.getElementById('multiplication-demo');
+    const headRow = document.createElement('tr');
+    const blankCell = document.createElement('td'); blankCell.textContent = '*'; blankCell.className = 'higlight'; headRow.appendChild(blankCell);
+    for (let i = 1; i <= 10; i++) { const cell = document.createElement('td'); cell.textContent = i; cell.className = 'higlight'; headRow.appendChild(cell); }
+    multiplicationDemo.appendChild(headRow);
+    for (let row = 1; row <= 10; row++) {
+      const tr = document.createElement('tr'); const rowHead = document.createElement('td'); rowHead.textContent = row; rowHead.className = 'higlight'; tr.appendChild(rowHead);
+      for (let col = 1; col <= 10; col++) { const td = document.createElement('td'); td.textContent = row * col; tr.appendChild(td); }
+      multiplicationDemo.appendChild(tr);
+    }
+
+    // Accordion panels
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => header.closest('.accordion-item').classList.toggle('open'));
+    });
+
+    // Accessible flashcards: click, Enter or Space to flip.
+    document.querySelectorAll('.flashcard').forEach(card => {
+      const flip = () => card.classList.toggle('flipped');
+      card.addEventListener('click', flip);
+      card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); flip(); } });
+    });
+
+    // Interactive practical scenarios, based on the lecture concepts.
+    const simScenarios = [
+      {
+        text: 'درجة الطالب 73. في مثال elseif الموجود بالمحاضرة، أي تقدير يتم إسناده إلى المتغير $result؟',
+        options: ['هـ', 'د', 'ج', 'ب'], correct: 2,
+        explanation: '73 أقل من 80 بعد تجاوز شرطي أقل من 60 وأقل من 70؛ لذلك ينفذ الفرع الثالث ويُسند التقدير «ج». '
+      },
+      {
+        text: 'في جملة switch، ماذا يحدث إذا طابقت إحدى الحالات قيمة المتغير ولم توجد عبارة break بعدها؟',
+        options: ['تتوقف switch فوراً دائماً', 'يستمر التنفيذ في الشفرة التالية حتى break أو نهاية switch', 'ينفذ default مباشرة', 'يعاد اختبار الشرط من البداية'], correct: 1,
+        explanation: 'غياب break يسمح باستمرار التنفيذ إلى الأوامر التالية بعد الحالة المطابقة حتى الوصول إلى break أو نهاية switch.'
+      },
+      {
+        text: 'إذا كان الشرط غير متحقق منذ البداية، أي جملة تضمن تنفيذ جسم التكرار مرة واحدة على الأقل؟',
+        options: ['while', 'for', 'do-while', 'foreach'], correct: 2,
+        explanation: 'do-while تفحص الشرط بعد تنفيذ جسم الحلقة، ولذلك يحدث تنفيذ واحد على الأقل.'
+      },
+      {
+        text: 'نريد طباعة القيم من 1 إلى 10 مع تجاهل القيمة 5 ومتابعة بقية القيم. ما العبارة المناسبة؟',
+        options: ['break', 'continue', 'default', 'case'], correct: 1,
+        explanation: 'continue تتجاوز الدورة الحالية التي وصلت فيها القيمة إلى 5، ثم تسمح باستمرار التكرار حتى 10.'
+      }
+    ];
+    let currentSim = 0; let simAnswered = false;
+    function loadSimScenario() {
+      const scenario = simScenarios[currentSim];
+      document.getElementById('sim-scenario-title').textContent = `الحالة التطبيقية ${currentSim + 1} من ${simScenarios.length}:`;
+      document.getElementById('sim-scenario-text').textContent = scenario.text;
+      const box = document.getElementById('sim-options-container'); box.replaceChildren();
+      scenario.options.forEach((option, index) => {
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'sim-btn'; button.textContent = option;
+        button.addEventListener('click', () => checkSimAnswer(index)); box.appendChild(button);
+      });
+      const feedback = document.getElementById('sim-feedback'); feedback.style.display = 'none'; feedback.textContent = '';
+      const next = document.getElementById('sim-next-btn'); next.style.display = 'none';
+      simAnswered = false;
+    }
+    function checkSimAnswer(index) {
+      if (simAnswered) return; simAnswered = true;
+      const scenario = simScenarios[currentSim]; const buttons = [...document.querySelectorAll('#sim-options-container .sim-btn')];
+      buttons.forEach((button, i) => { button.disabled = true; if (i === scenario.correct) button.classList.add('correct'); else if (i === index) button.classList.add('wrong'); });
+      const feedback = document.getElementById('sim-feedback');
+      feedback.style.display = 'block'; feedback.style.background = index === scenario.correct ? 'var(--success-bg)' : 'var(--danger-bg)';
+      feedback.style.color = index === scenario.correct ? '#166534' : '#991b1b';
+      feedback.style.border = `1px solid ${index === scenario.correct ? 'var(--success)' : 'var(--danger)'}`;
+      feedback.textContent = (index === scenario.correct ? 'إجابة صحيحة. ' : 'الإجابة غير صحيحة. ') + scenario.explanation;
+      const next = document.getElementById('sim-next-btn'); next.textContent = currentSim < simScenarios.length - 1 ? 'الحالة التالية ←' : 'إعادة الحالات التطبيقية ↺'; next.style.display = 'inline-block';
+    }
+    document.getElementById('sim-next-btn').addEventListener('click', () => { currentSim = currentSim < simScenarios.length - 1 ? currentSim + 1 : 0; loadSimScenario(); });
+    loadSimScenario();
+
+    // Eight-question quiz with immediate feedback and score.
+    const quizData = [
+      { question: 'متى تُنفذ الشفرة داخل جملة if؟', options: ['عندما تكون نتيجة الشرط TRUE', 'عندما تكون نتيجة الشرط FALSE', 'في كل الأحوال', 'بعد انتهاء البرنامج'], correct: 0, explanation: 'كتلة if تنفذ عندما يكون الشرط صحيحاً (TRUE).' },
+      { question: 'ما وظيفة else في البنية if else؟', options: ['إعادة فحص الشرط', 'تنفيذ الفرع البديل إذا لم يتحقق شرط if', 'إنهاء البرنامج', 'بدء حلقة تكرار'], correct: 1, explanation: 'else تمثل المسار البديل الذي ينفذ عند عدم تحقق شرط if.' },
+      { question: 'ما الاستخدام الذي يميز switch وفق المحاضرة؟', options: ['تكرار مجموعة أوامر بعدد محدد', 'مقارنة متغير بمجموعة قيم محددة', 'تجاوز دورة من الحلقة', 'قراءة كل عناصر المصفوفة'], correct: 1, explanation: 'switch تختبر قيمة متغير مقابل مجموعة من قيم case.' },
+      { question: 'ما أثر غياب break في حالة case؟', options: ['إيقاف تنفيذ PHP', 'الانتقال مباشرة إلى أول case', 'استمرار تنفيذ الشفرة التالية حتى break أو نهاية switch', 'تنفيذ الشرط مرتين'], correct: 2, explanation: 'قد يستمر التنفيذ بعد الحالة المطابقة عند غياب break.' },
+      { question: 'ما الفرق الأساسي بين while و do-while؟', options: ['while لا تحتوي شرطاً', 'do-while تفحص الشرط بعد جسم الحلقة', 'while تستخدم للمصفوفات فقط', 'لا يوجد فرق'], correct: 1, explanation: 'while تفحص الشرط في البداية، أما do-while فتفحصه في النهاية.' },
+      { question: 'ما الأجزاء الثلاثة في ترويسة for؟', options: ['المفتاح والقيمة والمصفوفة', 'البداية والشرط والزيادة أو النقصان', 'if و else و default', 'case و break و continue'], correct: 1, explanation: 'تتكون for من قيمة ابتدائية، شرط، ثم زيادة أو نقصان للعداد.' },
+      { question: 'أي عبارة تنهي الحلقة بالكامل؟', options: ['continue', 'case', 'break', 'foreach'], correct: 2, explanation: 'break تنهي حلقة التكرار؛ continue تتجاوز الدورة الحالية فقط.' },
+      { question: 'أي صيغة من foreach تعرض المفتاح والقيمة معاً؟', options: ['foreach ($arr as $value)', 'foreach ($arr as $key => $value)', 'foreach ($arr)', 'for ($key as $value)'], correct: 1, explanation: 'الصيغة الثانية تستخدم key => value للتعامل مع المفتاح والقيمة.' }
+    ];
+    let quizIndex = 0; let quizScore = 0; let quizAnswered = false;
+    const quizQuestion = document.getElementById('quiz-question');
+    const quizOptions = document.getElementById('quiz-options');
+    const quizExplanation = document.getElementById('quiz-explanation');
+    const quizNextBtn = document.getElementById('quiz-next-btn');
+    function renderQuizQuestion() {
+      const q = quizData[quizIndex]; quizAnswered = false;
+      document.getElementById('quiz-counter').textContent = `السؤال ${quizIndex + 1} من ${quizData.length}`;
+      document.getElementById('quiz-progress-fill').style.width = `${(quizIndex / quizData.length) * 100}%`;
+      quizQuestion.textContent = `${quizIndex + 1}. ${q.question}`;
+      quizOptions.replaceChildren(); quizExplanation.classList.remove('show'); quizExplanation.textContent = '';
+      q.options.forEach((option, index) => {
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'quiz-option'; button.textContent = option;
+        button.addEventListener('click', () => answerQuiz(index)); quizOptions.appendChild(button);
+      });
+      quizNextBtn.disabled = true; quizNextBtn.textContent = quizIndex === quizData.length - 1 ? 'عرض النتيجة' : 'التالي ←';
+      document.getElementById('quiz-score-label').textContent = `الإجابات الصحيحة: ${quizScore}`;
+    }
+    function answerQuiz(index) {
+      if (quizAnswered) return; quizAnswered = true;
+      const q = quizData[quizIndex]; const buttons = [...quizOptions.querySelectorAll('button')];
+      buttons.forEach((button, i) => { button.disabled = true; if (i === q.correct) button.classList.add('correct'); else if (i === index) button.classList.add('wrong'); });
+      const correct = index === q.correct; if (correct) quizScore++;
+      quizExplanation.textContent = (correct ? 'صحيح. ' : 'إجابة غير صحيحة. ') + q.explanation;
+      quizExplanation.classList.add('show'); quizNextBtn.disabled = false;
+      document.getElementById('quiz-score-label').textContent = `الإجابات الصحيحة: ${quizScore}`;
+    }
+    quizNextBtn.addEventListener('click', () => {
+      if (!quizAnswered) return;
+      if (quizIndex < quizData.length - 1) { quizIndex++; renderQuizQuestion(); }
+      else {
+        document.getElementById('quiz-body').style.display = 'none';
+        document.querySelector('.quiz-progress').style.display = 'none';
+        document.getElementById('quiz-counter').textContent = 'اكتمل الاختبار';
+        document.getElementById('quiz-result').style.display = 'block';
+        document.getElementById('quiz-progress-fill').style.width = '100%';
+        document.getElementById('quiz-result-score').textContent = `${quizScore} / ${quizData.length}`;
+        document.getElementById('quiz-result-message').textContent = quizScore >= 7 ? 'إتقان جيد جداً للمفاهيم الأساسية.' : quizScore >= 5 ? 'استيعاب مقبول؛ راجع مواضع الخطأ ثم أعد الاختبار.' : 'أعد مراجعة جمل الشرط والفروقات بين حلقات التكرار وعبارات التحكم.';
+      }
+    });
+    document.getElementById('quiz-restart-btn').addEventListener('click', () => {
+      quizIndex = 0; quizScore = 0;
+      document.getElementById('quiz-body').style.display = 'block';
+      document.querySelector('.quiz-progress').style.display = 'block';
+      document.getElementById('quiz-result').style.display = 'none';
+      renderQuizQuestion();
+    });
+    renderQuizQuestion();
+  </script>
+</body>
+</html>

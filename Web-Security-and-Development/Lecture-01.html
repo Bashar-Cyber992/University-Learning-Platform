@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#001c32">
+  <meta name="description" content="شرح تفاعلي للمحاضرة الأولى في مقرر أمن وتطوير ويب: مدخل PHP، أساسيات اللغة، المتغيرات والثوابت والمعاملات.">
+  <title>المحاضرة الأولى: أساسيات PHP | أمن وتطوير الويب | SECOD</title>
+  <!-- Favicon Suite -->
+  <link rel="icon" type="image/x-icon" href="../assets/brand/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/brand/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/favicon/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#10283b;--muted:#64748b;--navy:#001c32;--navy-2:#092c46;--navy-3:#123b57;
+      --cyan:#00f6e4;--blue:#2563eb;--sky:#dff5f8;--paper:#f4f8fb;--surface:#fff;
+      --line:#d9e4ec;--soft:#edf5f8;--success:#16a34a;--success-bg:#eaf8ef;
+      --warning:#d97706;--warning-bg:#fff7e8;--danger:#dc2626;--danger-bg:#fff0f0;
+      --radius:16px;--shadow:0 12px 36px rgba(0,28,50,.08);--text-size:16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic","Cairo",Tahoma,sans-serif;font-size:var(--text-size);line-height:1.9}
+    body.reading-mode{--paper:#fbfaf5;--surface:#fffdf8;--ink:#28323c;--line:#e8e2d5;--soft:#f4f0e6}
+    body.dark-mode{--paper:#071725;--surface:#0d2233;--ink:#e5eef5;--muted:#9db0c0;--line:#254052;--soft:#132d40;--sky:#123b4a;--success-bg:#123a2b;--warning-bg:#3d2e17;--danger-bg:#421e26;--shadow:0 12px 36px rgba(0,0,0,.22)}
+    a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+    button{font:inherit;cursor:pointer}
+    .secod-lecture-experience{background:linear-gradient(145deg,#001321,#052b43 65%,#07314b);color:#f8fafc;position:relative;overflow:hidden}
+    .secod-platform-nav{position:sticky;top:0;z-index:100;background:rgba(0,20,36,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,246,228,.18)}
+    .secod-platform-nav-inner{max-width:1440px;margin:auto;padding:10px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:68px}
+    .secod-nav-identity,.secod-nav-brand,.secod-nav-breadcrumbs,.secod-nav-actions{display:flex;align-items:center;gap:12px}
+    .secod-nav-brand{color:#fff;font-family:Inter,sans-serif;font-size:1.08rem;font-weight:800;letter-spacing:.08em}
+    .secod-nav-brand:hover{text-decoration:none;color:var(--cyan)}
+    .secod-nav-brand-mark{height:34px;width:34px;border:1px solid rgba(0,246,228,.65);border-radius:10px;display:grid;place-items:center;color:var(--cyan);font-weight:800;font-size:.8rem;box-shadow:0 0 18px rgba(0,246,228,.12)}
+    .secod-nav-sep{color:#577187}
+    .secod-nav-course-link,.secod-nav-current{font-size:.86rem;color:#b8cbd9;white-space:nowrap}
+    .secod-nav-sticky-title{display:none;color:#fff;font-weight:700;font-size:.86rem}
+    .secod-nav-actions{gap:6px;flex-wrap:wrap;justify-content:flex-end}
+    .secod-nav-btn{border:1px solid rgba(161,190,207,.18);background:rgba(255,255,255,.045);color:#e5f0f7;border-radius:9px;padding:7px 10px;display:flex;align-items:center;gap:6px;font-size:.78rem;transition:.2s}
+    .secod-nav-btn:hover,.secod-nav-btn.active{border-color:var(--cyan);color:var(--cyan);background:rgba(0,246,228,.08)}
+    .secod-nav-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .secod-reading-progress-track{height:3px;background:rgba(255,255,255,.08)}
+    .secod-reading-progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .08s linear}
+    .secod-lecture-hero{position:relative;padding:62px 26px 54px;isolation:isolate}
+    .secod-lecture-hero:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(circle at 77% 45%,rgba(0,246,228,.13),transparent 28%),radial-gradient(circle at 12% 0%,rgba(37,99,235,.15),transparent 30%)}
+    .secod-hero-watermark{position:absolute;left:4%;top:-80px;font-family:Inter,sans-serif;font-size:clamp(240px,35vw,460px);font-weight:800;line-height:1;color:rgba(255,255,255,.025);z-index:-1;pointer-events:none}
+    .secod-hero-container{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);align-items:center;gap:48px}
+    .secod-hero-badges{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+    .secod-badge-course,.secod-badge-lecture-num,.secod-badge-verified{font-family:Inter,"IBM Plex Sans Arabic",sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:100px;padding:6px 11px}
+    .secod-badge-course{background:rgba(0,246,228,.1);border:1px solid rgba(0,246,228,.35);color:var(--cyan)}
+    .secod-badge-lecture-num{background:rgba(37,99,235,.18);border:1px solid rgba(96,165,250,.32);color:#bfdbfe}
+    .secod-badge-verified{background:rgba(22,163,74,.13);border:1px solid rgba(74,222,128,.25);color:#bbf7d0}
+    .secod-hero-title-ar{font-size:clamp(2rem,4.1vw,3.35rem);line-height:1.45;margin:0 0 8px;font-weight:800;color:#fff}
+    .secod-hero-title-en{font-family:Inter,sans-serif;color:var(--cyan);font-size:clamp(.95rem,1.8vw,1.25rem);font-weight:600;line-height:1.5;margin-bottom:18px;direction:ltr;text-align:right}
+    .secod-hero-desc{color:#c6d7e3;max-width:760px;font-size:1.05rem;margin:0 0 26px}
+    .secod-academic-strip{display:flex;flex-wrap:wrap;gap:10px}
+    .secod-meta-card{border:1px solid rgba(148,186,207,.2);background:rgba(255,255,255,.045);border-radius:12px;padding:10px 13px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;min-width:195px;flex:1}
+    .secod-meta-icon{grid-row:span 2;align-self:center;font-size:1.2rem}.secod-meta-label{font-size:.72rem;color:#8fa9bc}.secod-meta-value{font-weight:600;color:#e9f2f7;font-size:.83rem;line-height:1.5}
+    .secod-cyber-card{position:relative;border:1px solid rgba(0,246,228,.2);border-radius:22px;overflow:hidden;background:linear-gradient(155deg,rgba(13,55,78,.86),rgba(2,22,38,.94));padding:16px;box-shadow:0 24px 70px rgba(0,0,0,.22)}
+    .secod-cyber-card:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,246,228,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,246,228,.05) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(to bottom,black,transparent)}
+    .secod-cyber-svg{position:relative;width:100%;height:auto;display:block;min-height:205px}
+    .secod-visual-status-pill{position:relative;margin:4px auto 0;width:max-content;max-width:100%;font:600 .68rem Inter,sans-serif;color:#9bb6c6;background:rgba(0,0,0,.24);border:1px solid rgba(0,246,228,.13);border-radius:30px;padding:7px 12px;direction:ltr}
+    .secod-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:7px;box-shadow:0 0 8px #22c55e}
+    .secod-lecture-nav-strip{border-top:1px solid rgba(0,246,228,.13);background:rgba(0,0,0,.12)}
+    .secod-lecture-nav-inner{max-width:1320px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 26px}
+    .secod-nav-step-link{color:#c6d7e3;font-size:.84rem}.secod-nav-step-link:hover{color:var(--cyan);text-decoration:none}.secod-nav-step-link.disabled{opacity:.35;pointer-events:none}
+    .container{max-width:1440px;margin:34px auto 80px;padding:0 26px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start}
+    .sidebar{position:sticky;top:92px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 17px;box-shadow:var(--shadow);max-height:calc(100vh - 115px);overflow:auto}
+    .sidebar h3{font-size:1rem;color:var(--ink);margin:0 0 13px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+    #toc-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+    #toc-list a{display:block;padding:7px 9px;border-radius:8px;color:var(--muted);font-size:.82rem;line-height:1.6;border-right:2px solid transparent;transition:.15s}
+    #toc-list a:hover,#toc-list a.active{background:var(--soft);color:var(--blue);border-right-color:var(--cyan);text-decoration:none}
+    .content-area{min-width:0}
+    .content-area section{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(21px,3vw,36px);margin-bottom:22px;box-shadow:var(--shadow);scroll-margin-top:95px}
+    .section-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(0,246,228,.1);color:#087f80;border:1px solid rgba(0,180,170,.18);padding:4px 11px;border-radius:100px;font-size:.73rem;font-weight:700;margin-bottom:9px}
+    body.dark-mode .section-tag{color:#67f5e9;background:rgba(0,246,228,.09)}
+    .content-area h2{font-size:clamp(1.35rem,2.3vw,1.8rem);line-height:1.5;color:var(--navy-2);margin:0 0 18px;font-weight:800}
+    body.dark-mode .content-area h2{color:#d8f7f5}
+    .content-area h3{font-size:1.15rem;color:var(--blue);margin:28px 0 10px;line-height:1.6}
+    .content-area h4{font-size:1rem;color:var(--ink);margin:0 0 8px}
+    p{margin:0 0 13px}.muted{color:var(--muted)}
+    .term-en{font-family:Inter,sans-serif;direction:ltr;display:inline-block;color:#3974aa;font-size:.9em;font-weight:600}
+    body.dark-mode .term-en{color:#7fc4ff}
+    .term{background:rgba(0,246,228,.12);border-radius:4px;padding:0 4px;font-weight:700}
+    .content-list{padding-right:22px;margin:8px 0 18px}.content-list li{margin:6px 0}.content-list li::marker{color:var(--blue)}
+    .cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+    .feature-card{border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:13px;padding:17px;background:var(--surface);min-width:0}
+    .feature-card p:last-child{margin-bottom:0}.feature-card h4{margin-bottom:9px}
+    .card-badge-num{display:grid;place-items:center;width:32px;height:32px;background:var(--soft);color:var(--blue);font-weight:800;border-radius:9px;margin-bottom:8px}
+    .info-box{padding:16px 18px;background:var(--soft);border:1px solid var(--line);border-right:4px solid var(--blue);border-radius:11px;margin:15px 0}
+    .info-box h4{color:var(--navy-2)}body.dark-mode .info-box h4{color:#e2f1f9}
+    .academic-plus{background:rgba(0,246,228,.055);border-right-color:var(--cyan)}
+    .warning-box{padding:15px 17px;background:var(--warning-bg);border:1px solid rgba(217,119,6,.26);border-right:4px solid var(--warning);border-radius:11px;margin:16px 0}
+    .success-box{padding:15px 17px;background:var(--success-bg);border:1px solid rgba(22,163,74,.22);border-right:4px solid var(--success);border-radius:11px;margin:16px 0}
+    .danger-box{padding:15px 17px;background:var(--danger-bg);border:1px solid rgba(220,38,38,.2);border-right:4px solid var(--danger);border-radius:11px;margin:16px 0}
+    .quote-en{font-family:Inter,sans-serif;direction:ltr;text-align:left;background:rgba(37,99,235,.07);border-left:3px solid var(--blue);padding:10px 13px;border-radius:6px;font-size:.88rem;color:var(--muted);margin-top:10px}
+    .table-responsive{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:11px}
+    .academic-table{width:100%;border-collapse:collapse;min-width:560px;background:var(--surface);font-size:.9rem}
+    .academic-table th{background:var(--navy-2);color:#fff;text-align:right;font-weight:700;padding:12px}
+    .academic-table td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
+    .academic-table tbody tr:nth-child(even){background:var(--soft)}
+    .figure-box{margin:18px auto;padding:16px;background:linear-gradient(145deg,#f8fcff,#eef8fb);border:1px solid #cbdce7;border-radius:13px;text-align:center;max-width:850px;color:#10283b}
+    .figure-box svg{max-width:100%;height:auto}.figure-caption{display:block;color:#526a7c;font-size:.8rem;margin-top:8px}
+    .flow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:20px;direction:ltr;margin:18px 0}
+    .flow-node{position:relative;background:var(--navy-2);border:1px solid rgba(0,246,228,.3);border-radius:12px;color:#f8fafc;padding:13px 9px;text-align:center;direction:rtl;min-height:105px;display:grid;align-content:center;gap:3px}
+    .flow-node:not(:last-child):after{content:"←";position:absolute;left:-19px;top:35%;color:var(--blue);font-size:1.5rem;font-weight:800}
+    .flow-node small{color:#9fb7c8;font-size:.72rem}.flow-node strong{color:var(--cyan)}
+    .code-wrap{background:#071725;border:1px solid #224457;border-radius:12px;margin:15px 0;overflow:hidden;direction:ltr}
+    .code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:#102b40;border-bottom:1px solid #25465c;color:#b9d4e3;font:600 .72rem Inter,sans-serif}
+    .code-head button{border:1px solid #46657a;background:#193d55;color:#d9f6ff;border-radius:7px;padding:4px 9px;font-size:.72rem}
+    .code-head button:hover{border-color:var(--cyan);color:var(--cyan)}
+    pre{margin:0;padding:17px 18px;overflow:auto;color:#e2edf4;font:13px/1.8 "JetBrains Mono",Consolas,monospace;text-align:left;tab-size:4;white-space:pre}
+    code{font-family:"JetBrains Mono",Consolas,monospace;direction:ltr;unicode-bidi:plaintext}
+    .inline-code{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:1px 5px;direction:ltr;display:inline-block;font:.9em "JetBrains Mono",monospace}
+    .tabs-Wrapper{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}
+    .tabs-header{display:flex;gap:4px;padding:8px;background:var(--soft);flex-wrap:wrap}
+    .tab-btn{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:8px;padding:8px 12px;font-size:.82rem}
+    .tab-btn.active{background:var(--surface);border-color:var(--line);color:var(--blue);font-weight:700}
+    .tab-content{display:none;padding:17px}.tab-content.active{display:block}
+    .simulator-box{border:1px solid rgba(37,99,235,.25);background:var(--soft);border-radius:14px;padding:20px}
+    .sim-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+    .sim-btn,.quiz-option{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;text-align:right;padding:10px 12px;transition:.15s}
+    .sim-btn:hover,.quiz-option:hover{border-color:var(--blue);background:rgba(37,99,235,.06)}
+    .quiz-btn{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:9px 15px;font-weight:700}
+    .quiz-btn:hover{background:#1d4ed8}
+    .sim-feedback{padding:12px;border-radius:9px;margin-top:12px;display:none}
+    .flashcards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:15px}
+    .flashcard{height:165px;perspective:900px;cursor:pointer}
+    .flashcard-inner{height:100%;width:100%;position:relative;transition:transform .55s;transform-style:preserve-3d}
+    .flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+    .flashcard-front,.flashcard-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:15px;background:var(--navy-2);color:#fff;font-weight:700}
+    .flashcard-front small{display:block;color:var(--cyan);font-size:.72rem;margin-top:10px}.flashcard-back{transform:rotateY(180deg);background:var(--soft);color:var(--ink);font-size:.85rem;font-weight:500}
+    .accordion-item{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0}
+    .accordion-header{width:100%;border:0;background:var(--soft);color:var(--ink);padding:13px 15px;display:flex;justify-content:space-between;align-items:center;text-align:right;gap:12px;font-weight:700}
+    .accordion-header:hover{color:var(--blue)}.accordion-icon{transition:transform .2s;color:var(--blue)}
+    .accordion-body{display:none;padding:15px 17px;background:var(--surface)}.accordion-item.open .accordion-body{display:block}.accordion-item.open .accordion-icon{transform:rotate(180deg)}
+    .quiz-container{border:1px solid var(--line);border-radius:13px;padding:18px;background:var(--soft)}
+    .quiz-question{padding:15px 0;border-bottom:1px solid var(--line)}.quiz-question:last-of-type{border:0}
+    .quiz-question h4{margin:0 0 10px;line-height:1.6}.quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .quiz-option{font-size:.88rem}.quiz-option.selected{border-color:var(--blue);background:rgba(37,99,235,.1)}.quiz-option.correct{border-color:var(--success);background:var(--success-bg)}.quiz-option.wrong{border-color:var(--danger);background:var(--danger-bg)}
+    .quiz-explanation{display:none;margin-top:9px;padding:9px 11px;border-radius:8px;background:var(--surface);color:var(--muted);font-size:.84rem}.quiz-question.answered .quiz-explanation{display:block}
+    .quiz-result{display:none;padding:15px;margin-top:14px;border:1px solid var(--line);background:var(--surface);border-radius:10px;font-weight:700}
+    .source-ref{color:var(--muted);font-size:.76rem;border-top:1px dashed var(--line);padding-top:10px;margin-top:21px}
+    .mini-pills{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.mini-pill{border:1px solid var(--line);border-radius:30px;background:var(--soft);padding:3px 9px;color:var(--muted);font-size:.75rem}
+    .site-footer,footer.site-footer{text-align:right;direction:rtl;background:var(--surface,#fff);border-top:1px solid var(--line,#dce5ec);color:var(--muted,#64748b);margin-top:auto;font-size:.875rem;width:100%}
+    .footer-inner{max-width:1200px;margin:0 auto;padding:2.5rem 1.5rem 1.5rem}
+    .footer-academic-grid{display:grid;grid-template-columns:2fr 1fr 1.25fr;gap:2rem;align-items:start}
+    .footer-col-header{display:flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:700;color:var(--ink,#001c32);margin:0 0 .75rem}
+    .footer-brand-title{font-size:1.35rem;font-weight:800;color:var(--ink,#001c32);margin:0;line-height:1.1}
+    .footer-brand-tagline{font-size:.78rem;color:#2563eb;font-weight:700;font-family:'Inter',sans-serif;margin-top:.2rem;display:block}
+    .footer-desc-text{font-size:.88rem;color:var(--muted,#64748b);line-height:1.75;margin:.75rem 0 0;max-width:480px}
+    .footer-nav-list,.footer-institutional-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem}
+    .footer-nav-list li a{color:var(--ink,#334155);text-decoration:none;font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;gap:.4rem;transition:color .15s,transform .15s}
+    .footer-nav-list li a:hover{color:#2563eb;transform:translateX(-3px)}
+    .footer-institutional-list li{font-size:.88rem;color:var(--muted,#64748b);line-height:1.6;display:flex;align-items:center;gap:.45rem}
+    .footer-institutional-list li strong{color:var(--ink,#001c32);font-weight:700}
+    .footer-bottom-bar{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--line,#dce5ec);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;font-size:.82rem;color:var(--muted,#64748b)}
+    .footer-bottom-bar p{margin:0}
+    @media(max-width:900px){.footer-academic-grid{grid-template-columns:1fr 1fr}.footer-identity-col{grid-column:1 / -1}}
+    @media(max-width:600px){.footer-academic-grid{grid-template-columns:1fr}.footer-inner{padding:2rem 1rem 1.25rem}.footer-bottom-bar{flex-direction:column;text-align:center;justify-content:center}}
+    .back-top{position:fixed;bottom:18px;left:18px;width:42px;height:42px;border:1px solid rgba(0,246,228,.3);border-radius:50%;background:var(--navy-2);color:var(--cyan);display:none;z-index:80;box-shadow:var(--shadow)}
+    @media(max-width:1100px){.container{grid-template-columns:245px minmax(0,1fr);gap:18px}.flow-grid{gap:15px}.flashcards-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:850px){.secod-hero-container{grid-template-columns:1fr;gap:25px}.secod-cyber-card{max-width:620px;margin:auto}.container{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.sidebar ul{grid-template-columns:repeat(2,minmax(0,1fr));display:grid}.secod-nav-sticky-title{display:inline}.secod-nav-breadcrumbs{display:none}.secod-nav-actions .secod-nav-btn span:not(#themeIcon){display:none}.secod-nav-actions .theme-toggle-btn span:last-child{display:none}}
+    @media(max-width:620px){.secod-platform-nav-inner{padding:8px 12px;gap:8px}.secod-nav-identity{min-width:0}.secod-nav-sticky-title{display:none}.secod-nav-actions{gap:4px}.secod-nav-btn{padding:7px 8px}.secod-lecture-hero{padding:40px 16px}.secod-lecture-nav-inner{padding:11px 14px;flex-wrap:wrap;font-size:.75rem}.container{padding:0 12px;margin-top:18px}.content-area section{padding:20px 16px}.cards-grid,.sim-options,.quiz-options{grid-template-columns:1fr}.flow-grid{grid-template-columns:1fr;direction:rtl;gap:23px}.flow-node:not(:last-child):after{content:"↓";left:calc(50% - 8px);top:auto;bottom:-25px}.flashcards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.flashcard{height:175px}.sidebar ul{grid-template-columns:1fr}.academic-table{min-width:510px}}
+    @media print{.secod-platform-nav,.secod-lecture-nav-strip,.sidebar,.back-top,.code-head button,.sim-options,.quiz-btn{display:none!important}.container{display:block;max-width:none;margin:0;padding:0}.content-area section{box-shadow:none;break-inside:avoid;border:1px solid #bbb;margin-bottom:12px}.secod-lecture-hero{padding:25px;background:#001c32!important;print-color-adjust:exact}.secod-cyber-visual-col{display:none}.content-area{width:100%}body{background:white;color:#111}}
+  </style>
+</head>
+<body data-course="web-security-and-development">
+  <div class="secod-lecture-experience" id="secodLectureExperience">
+    <nav class="secod-platform-nav" id="secodPlatformNav" aria-label="شريط تنقل المنصة والمحاضرة">
+      <div class="secod-platform-nav-inner">
+        <div class="secod-nav-identity">
+          <a href="../index.html" class="secod-nav-brand" title="الرئيسية | SECOD Platform"><img src="../assets/brand/logo/secod-logo-dark.png" alt="SECOD Logo" style="width:30px;height:30px;border-radius:8px;border:1px solid rgba(0,246,228,.35);background:#001C32;object-fit:contain;padding:2px;"><span>SECOD</span></a>
+          <span class="secod-nav-sep">/</span>
+          <div class="secod-nav-breadcrumbs"><a href="../courses.html" class="secod-nav-course-link">📚 المقررات</a><span class="secod-nav-sep">/</span><a href="index.html" class="secod-nav-course-link">🌐 أمن وتطوير الويب</a><span class="secod-nav-sep">/</span><span class="secod-nav-current">المحاضرة 01</span></div>
+          <span class="secod-nav-sticky-title">المحاضرة الأولى: أساسيات PHP</span>
+        </div>
+        <div class="secod-nav-actions">
+          <button type="button" class="secod-nav-btn" id="bookmarkBtn" aria-label="حفظ المحاضرة" title="حفظ المحاضرة">☆ <span>حفظ</span></button>
+          <button type="button" class="secod-nav-btn" id="shareBtn" aria-label="مشاركة المحاضرة" title="مشاركة المحاضرة">↗ <span>مشاركة</span></button>
+          <button type="button" class="secod-nav-btn" id="fontBtn" aria-label="تغيير حجم الخط" title="تكبير الخط">A± <span>الخط</span></button>
+          <button type="button" class="secod-nav-btn" id="readingBtn" aria-label="وضع القراءة" title="وضع القراءة">◉ <span>قراءة</span></button>
+          <button type="button" class="secod-nav-btn" id="fullscreenBtn" aria-label="ملء الشاشة" title="ملء الشاشة">⛶</button>
+          <button type="button" class="secod-nav-btn theme-toggle-btn" id="themeToggleBtn" aria-label="تبديل المظهر">🌙 <span>الوضع الليلي</span></button>
+        </div>
+      </div>
+      <div class="secod-reading-progress-track"><div class="secod-reading-progress-fill" id="secodReadingProgressFill"></div></div>
+    </nav>
+
+    <header class="secod-lecture-hero" id="top">
+      <div class="secod-hero-watermark" aria-hidden="true">01</div>
+      <div class="secod-hero-container">
+        <div class="secod-hero-info">
+          <div class="secod-hero-badges">
+            <span class="secod-badge-course">WEB DEVELOPMENT AND SECURITY</span>
+            <span class="secod-badge-lecture-num">LECTURE 01</span>
+            <span class="secod-badge-verified">🛡️ شرح أكاديمي تفاعلي</span>
+          </div>
+          <h1 class="secod-hero-title-ar">المحاضرة الأولى: مدخل إلى PHP وأساسياتها</h1>
+          <div class="secod-hero-title-en">PHP Introduction, Syntax, Variables & Operators</div>
+          <p class="secod-hero-desc">تبدأ المحاضرة من فهم آلية تنفيذ لغة PHP على الخادم وتجهيز بيئة العمل، ثم تنتقل إلى بناء الشفرة ودمجها مع HTML، وتنتهي بالتعامل مع المتغيرات والثوابت وأنواع البيانات والمعاملات.</p>
+          <div class="secod-academic-strip">
+            <div class="secod-meta-card"><span class="secod-meta-icon">👨‍🏫</span><span class="secod-meta-label">مدرس المقرر:</span><span class="secod-meta-value">أ. سبأ زمام</span></div>
+            <div class="secod-meta-card"><span class="secod-meta-icon">👥</span><span class="secod-meta-label">القسمان:</span><span class="secod-meta-value">الأمن السيبراني وتكنولوجيا المعلومات</span></div>
+            <div class="secod-meta-card"><span class="secod-meta-icon">📑</span><span class="secod-meta-label">المصدر:</span><span class="secod-meta-value">المحاضرة الجامعية المرفقة — 22 صفحة</span></div>
+          </div>
+        </div>
+        <div class="secod-cyber-visual-col">
+          <div class="secod-cyber-card">
+            <svg class="secod-cyber-svg" viewBox="0 0 520 320" role="img" aria-label="رسم يوضح تدفق طلب PHP من المتصفح إلى الخادم ومحرك PHP وقاعدة البيانات">
+              <defs><radialGradient id="phpGlow"><stop offset="0" stop-color="#00f6e4" stop-opacity=".22"/><stop offset="1" stop-color="#00f6e4" stop-opacity="0"/></radialGradient><marker id="phpArrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L0 6 L8 3z" fill="#00f6e4"/></marker></defs>
+              <circle cx="260" cy="153" r="150" fill="url(#phpGlow)"/>
+              <g stroke="#00f6e4" stroke-opacity=".17" stroke-dasharray="4 7"><path d="M40 0V320M120 0V320M200 0V320M280 0V320M360 0V320M440 0V320"/><path d="M0 60H520M0 140H520M0 220H520M0 300H520"/></g>
+              <rect x="20" y="118" width="105" height="74" rx="11" fill="#082b43" stroke="#00f6e4"/><text x="72" y="148" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">CLIENT</text><text x="72" y="170" fill="#9dd9e3" font-size="12" text-anchor="middle">Browser</text>
+              <rect x="205" y="35" width="115" height="72" rx="11" fill="#0b3954" stroke="#2563eb" stroke-width="2"/><text x="262" y="65" fill="#bfdbfe" font-size="13" font-weight="700" text-anchor="middle">WEB SERVER</text><text x="262" y="86" fill="#fff" font-size="12" text-anchor="middle">Apache</text>
+              <rect x="205" y="215" width="115" height="72" rx="11" fill="#0b3954" stroke="#00f6e4" stroke-width="2"/><text x="262" y="244" fill="#00f6e4" font-size="13" font-weight="700" text-anchor="middle">PHP ENGINE</text><text x="262" y="265" fill="#fff" font-size="12" text-anchor="middle">Script Engine</text>
+              <rect x="395" y="118" width="105" height="74" rx="11" fill="#082b43" stroke="#16a34a"/><text x="447" y="148" fill="#bbf7d0" font-size="13" font-weight="700" text-anchor="middle">DATABASE</text><text x="447" y="170" fill="#fff" font-size="12" text-anchor="middle">MySQL</text>
+              <path d="M125 135L196 83" stroke="#00f6e4" stroke-width="2.5" marker-end="url(#phpArrow)"/><path d="M196 100L125 157" stroke="#2563eb" stroke-width="2" marker-end="url(#phpArrow)"/>
+              <path d="M262 107V207" stroke="#00f6e4" stroke-width="2.5" marker-end="url(#phpArrow)"/><path d="M276 207V109" stroke="#2563eb" stroke-width="2" marker-end="url(#phpArrow)"/>
+              <path d="M320 250L388 178" stroke="#00f6e4" stroke-width="2.5" marker-end="url(#phpArrow)"/><path d="M388 158L320 230" stroke="#2563eb" stroke-width="2" marker-end="url(#phpArrow)"/>
+              <text x="163" y="56" fill="#9dd9e3" font-size="10" text-anchor="middle">HTTP Request</text><text x="164" y="190" fill="#9dd9e3" font-size="10" text-anchor="middle">HTML Response</text><text x="356" y="82" fill="#9dd9e3" font-size="10" text-anchor="middle">SQL Query</text>
+            </svg>
+            <div class="secod-visual-status-pill"><span class="secod-live-dot"></span> SERVER-SIDE EXECUTION // PHP REQUEST FLOW</div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="secod-lecture-nav-strip"><div class="secod-lecture-nav-inner"><span class="secod-nav-step-link disabled" aria-disabled="true">← المحاضرة السابقة</span><a href="index.html" class="secod-nav-step-link">📚 فهرس مقرر أمن وتطوير الويب</a><a href="Lecture-02.html" class="secod-nav-step-link">المحاضرة التالية (02) ←</a></div></div>
+  </div>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h3>📑 فهرس المحاضرة</h3>
+      <ul id="toc-list">
+        <li><a href="#overview">1. مقدمة وأهداف المحاضرة</a></li>
+        <li><a href="#php-concept">2. مفهوم PHP وآلية عملها</a></li>
+        <li><a href="#php-uses">3. الاستخدامات والمميزات</a></li>
+        <li><a href="#environment">4. متطلبات وبيئة التشغيل</a></li>
+        <li><a href="#web-root">5. مجلد الملفات والتطبيق الأول</a></li>
+        <li><a href="#syntax">6. وسوم PHP وقواعد الكتابة</a></li>
+        <li><a href="#html-integration">7. PHP مع HTML والطباعة</a></li>
+        <li><a href="#execution">8. حساسية الأحرف والتنفيذ الطرفي</a></li>
+        <li><a href="#variables">9. المتغيرات والإسناد</a></li>
+        <li><a href="#data-types">10. أنواع البيانات والتحويل</a></li>
+        <li><a href="#constants">11. الثوابت وربط النصوص</a></li>
+        <li><a href="#operators">12. المعاملات في PHP</a></li>
+        <li><a href="#lab">13. المختبر التطبيقي</a></li>
+        <li><a href="#flashcards">14. بطاقات الاستذكار</a></li>
+        <li><a href="#review">15. أسئلة المراجعة</a></li>
+        <li><a href="#quiz">16. الاختبار النهائي</a></li>
+      </ul>
+    </aside>
+
+    <main class="content-area">
+      <section id="overview">
+        <span class="section-tag">خارطة طريق المحاضرة</span>
+        <h2>🎯 مقدمة المحاضرة ومخرجات التعلم</h2>
+        <p>تعرض المادة مدخلاً عملياً إلى لغة <strong>PHP (PHP: Hypertext Preprocessor)</strong>، وهي لغة تُستخدم في تطوير تطبيقات الويب التي تُنفّذ شفراتها على الخادم. ثم تشرح كيفية تهيئة بيئة محلية لتشغيل ملفات PHP، وطريقة كتابة الشفرة ودمجها مع HTML، وبعد ذلك تنتقل إلى المفاهيم الأساسية التي يحتاج إليها المبرمج: المتغيرات وأنواع البيانات والثوابت والمعاملات.</p>
+        <div class="cards-grid">
+          <div class="feature-card"><h4>📘 الفصل الأول: تمهيد وتهيئة البيئة</h4><ul class="content-list"><li>التعريف بلغة PHP وطبيعة تنفيذها.</li><li>استخدامات اللغة ومميزاتها.</li><li>متطلبات التشغيل ودور Apache وMySQL.</li><li>تحميل XAMPP وتركيبه وتجهيز مجلد المشروع.</li><li>إنشاء أول ملف PHP وتشغيله من المتصفح.</li></ul><span class="mini-pill">صفحات PDF 1–7</span></div>
+          <div class="feature-card"><h4>🧩 الفصل الثاني: أساسيات PHP</h4><ul class="content-list"><li>تنفيذ ملفات PHP ووسوم اللغة.</li><li>الفاصلة المنقوطة والتعليقات والمسافات والأقواس.</li><li>دمج PHP مع HTML وتنسيق الشفرة.</li><li>الطباعة باستخدام echo وprint والاقتباسات.</li><li>حساسية حالة الأحرف والتنفيذ من سطر الأوامر.</li></ul><span class="mini-pill">صفحات PDF 8–14</span></div>
+          <div class="feature-card"><h4>⚙️ الفصل الثالث: المتغيرات والثوابت</h4><ul class="content-list"><li>تعريف المتغيرات وقواعد تسميتها وإسناد القيم.</li><li>الإسناد بالمرجع وحذف المتغير.</li><li>فئات وأنواع البيانات وفرض النوع.</li><li>تعريف الثوابت وربط النصوص.</li><li>المعاملات الحسابية والمقارنة والمنطقية.</li></ul><span class="mini-pill">صفحات PDF 15–23 بحسب ترقيم الفصل</span></div>
+          <div class="feature-card"><h4>🏁 مخرجات التعلم المتوقعة</h4><ol class="content-list"><li>تفسير دورة طلب صفحة PHP وعودتها إلى المتصفح.</li><li>تحديد مكونات بيئة التشغيل ومسارات الملفات.</li><li>كتابة صفحة تجمع HTML وPHP بصورة صحيحة.</li><li>قراءة الشفرة وتحديد قيم المتغيرات وأنواعها.</li><li>اختيار المعامل المناسب وتوقع ناتج التعبير.</li></ol></div>
+        </div>
+        <div class="info-box"><h4>الفكرة المحورية</h4><p style="margin:0">الانتقال من صفحة ثابتة يرسلها الخادم كما هي إلى صفحة ديناميكية يُنفّذ الخادم منطقها أولاً، وقد تتعامل مع قاعدة بيانات، ثم يرسل للمتصفح الناتج الذي يمكن عرضه.</p></div>
+        <div class="source-ref">مرجع المحتوى: ملف المحاضرة المرفق، الفصول الأول والثاني والثالث.</div>
+      </section>
+
+      <section id="php-concept">
+        <span class="section-tag">الفصل الأول — مفهوم اللغة</span>
+        <h2>🌐 ما هي لغة PHP؟ (PHP: Hypertext Preprocessor)</h2>
+        <p>PHP لغة برمجة مفتوحة المصدر، صُممت أساساً لتطوير مواقع وتطبيقات إنترنت تفاعلية. وأهم خاصية تميزها في سياق المحاضرة أن الشفرة البرمجية تُنفذ على <strong>الخادم (Server)</strong>، ثم يُرسل ناتج التنفيذ إلى المستخدم غالباً على هيئة <strong>HTML</strong>.</p>
+        <div class="info-box academic-plus"><h4>ما المقصود بالتنفيذ على جهة الخادم؟</h4><p>عندما يطلب المتصفح ملفاً امتداده <span class="inline-code">.php</span>، لا يُفترض أن يستلم المستخدم تعليمات PHP الخام. الخادم يمرر الملف إلى محرك PHP، ويقوم المحرك بتنفيذ التعليمات المطلوبة، ثم يرسل ناتجاً قابلاً للعرض إلى العميل. لذلك يستطيع البرنامج توليد محتوى HTML مختلفاً تبعاً للمدخلات أو البيانات المتاحة.</p></div>
+        <h3>دورة تنفيذ طلب PHP</h3>
+        <div class="flow-grid">
+          <div class="flow-node"><strong>1. المتصفح</strong><small>Client / Browser</small><span>يرسل HTTP Request</span></div>
+          <div class="flow-node"><strong>2. خادم الويب</strong><small>Apache Web Server</small><span>يستقبل الطلب ويوجه ملف PHP</span></div>
+          <div class="flow-node"><strong>3. محرك PHP</strong><small>PHP Script Engine</small><span>ينفذ الشفرة وقد يتعامل مع SQL</span></div>
+          <div class="flow-node"><strong>4. قاعدة البيانات</strong><small>Database / MySQL</small><span>تعيد نتيجة الاستعلام عند الحاجة</span></div>
+        </div>
+        <div class="figure-box">
+          <svg viewBox="0 0 850 190" role="img" aria-label="مسار الذهاب والعودة لطلب صفحة PHP" style="width:100%;max-width:820px">
+            <defs><marker id="arrA" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#2563eb"/></marker><marker id="arrB" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#16a34a"/></marker></defs>
+            <rect x="24" y="52" width="145" height="76" rx="12" fill="#dff5f8" stroke="#2563eb" stroke-width="2"/><text x="96" y="82" text-anchor="middle" font-size="17" font-weight="bold" fill="#10283b">Browser</text><text x="96" y="105" text-anchor="middle" font-size="13" fill="#345">المتصفح</text>
+            <rect x="255" y="52" width="145" height="76" rx="12" fill="#dff5f8" stroke="#2563eb" stroke-width="2"/><text x="327" y="82" text-anchor="middle" font-size="17" font-weight="bold" fill="#10283b">Apache</text><text x="327" y="105" text-anchor="middle" font-size="13" fill="#345">خادم الويب</text>
+            <rect x="486" y="52" width="145" height="76" rx="12" fill="#dff5f8" stroke="#00a99e" stroke-width="2"/><text x="558" y="82" text-anchor="middle" font-size="17" font-weight="bold" fill="#10283b">PHP Engine</text><text x="558" y="105" text-anchor="middle" font-size="13" fill="#345">محرك الشفرة</text>
+            <rect x="700" y="52" width="125" height="76" rx="12" fill="#eaf8ef" stroke="#16a34a" stroke-width="2"/><text x="762" y="82" text-anchor="middle" font-size="16" font-weight="bold" fill="#10283b">MySQL</text><text x="762" y="105" text-anchor="middle" font-size="13" fill="#345">قاعدة البيانات</text>
+            <path d="M170 72H248M401 72H479M632 72H693" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrA)"/><path d="M693 111H639M479 111H407M248 111H177" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrB)"/>
+            <text x="210" y="59" text-anchor="middle" font-size="11" fill="#2563eb">HTTP</text><text x="440" y="59" text-anchor="middle" font-size="11" fill="#2563eb">تنفيذ</text><text x="665" y="59" text-anchor="middle" font-size="11" fill="#2563eb">SQL عند الحاجة</text>
+            <text x="440" y="151" text-anchor="middle" font-size="13" fill="#166534">عودة النتيجة / HTML إلى المتصفح</text>
+          </svg>
+          <span class="figure-caption">توضيح تعليمي مستخلص من مخطط الصفحة الأولى في ملف المحاضرة.</span>
+        </div>
+        <div class="warning-box"><strong>تمييز مهم:</strong> المتصفح يطلب عنوان الصفحة، لكن تنفيذ PHP يتم في الخادم. قاعدة البيانات ليست شرطاً لكل صفحة PHP؛ تُستخدم عندما تحتاج الصفحة إلى تخزين بيانات أو استرجاعها.</div>
+        <h3>PHP مقارنةً بـ JavaScript في سياق المحاضرة</h3>
+        <div class="table-responsive"><table class="academic-table"><thead><tr><th>وجه المقارنة</th><th>PHP في تطبيقات الويب التقليدية</th><th>JavaScript في سياق المتصفح</th></tr></thead><tbody><tr><td>مكان التنفيذ المقصود في العرض</td><td>على خادم الويب (Server-side).</td><td>داخل متصفح المستخدم (Client-side).</td></tr><tr><td>ما يصل إلى المتصفح</td><td>الناتج الذي أنشأه الخادم، وغالباً HTML.</td><td>تعمل الشفرة داخل المتصفح لتغيير السلوك أو التفاعل.</td></tr><tr><td>قاعدة البيانات</td><td>يمكن أن تتصل الشفرة بالخادم وقاعدة البيانات.</td><td>في النموذج المعتاد تتواصل عبر واجهة خادمية بدلاً من الاتصال المباشر بقاعدة البيانات.</td></tr></tbody></table></div>
+        <p class="muted">هذه مقارنة تمهيدية وفق نطاق العرض التعليمي للمحاضرة؛ لا تعني أن JavaScript محصورة تقنياً في المتصفح في جميع البيئات.</p>
+        <div class="source-ref">مرجع PDF: الصفحات 1–2.</div>
+      </section>
+
+      <section id="php-uses">
+        <span class="section-tag">الفصل الأول — الاستخدامات والخصائص</span>
+        <h2>🧰 ماذا تستطيع PHP أن تفعل؟ وما مميزاتها؟</h2>
+        <div class="cards-grid">
+          <div class="feature-card"><h4>1. تطبيقات جهة الخادم <span class="term-en">Server-side Applications</span></h4><p>وهو الاستخدام الأساسي الذي تركز عليه المادة: استقبال طلب من العميل، تنفيذ منطق التطبيق، ثم إرسال النتيجة المناسبة.</p></div>
+          <div class="feature-card"><h4>2. برامج سطر الأوامر <span class="term-en">Command Line</span></h4><p>يمكن تشغيل برامج PHP من موجه الأوامر دون الحاجة إلى متصفح أو خادم ويب، بشرط توفر مفسر PHP في بيئة التشغيل.</p></div>
+          <div class="feature-card"><h4>3. تطبيقات سطح المكتب <span class="term-en">Desktop Applications</span></h4><p>تذكر المحاضرة إمكانية إنشاء تطبيقات سطح مكتب ذات واجهة مستخدم رسومية؛ وهذا استخدام غير أساسي مقارنة بتطوير تطبيقات الخادم.</p></div>
+          <div class="feature-card"><h4>4. دعم أساليب البرمجة</h4><p>تذكر المادة دعم البرمجة الإجرائية <span class="term-en">Procedural Programming</span> والبرمجة كائنية التوجه <span class="term-en">Object-Oriented Programming</span>، وإمكانية الجمع بينهما.</p></div>
+        </div>
+        <h3>خصائص PHP كما وردت في المحاضرة</h3>
+        <ul class="content-list">
+          <li><strong>تعدد أنظمة التشغيل:</strong> Windows وLinux وUnix وMac OS X.</li>
+          <li><strong>التوافق مع خوادم ويب متعددة:</strong> مثل Apache وIIS.</li>
+          <li><strong>دعم أنظمة قواعد بيانات متعددة:</strong> Oracle وMySQL وSQL Server وMicrosoft Access وPostgreSQL.</li>
+          <li><strong>تعدد أشكال المخرجات:</strong> لا يقتصر الناتج على HTML، إذ يمكن توليد صيغ أخرى مثل PDF والصور. ويذكر المصدر ملفات Flash ضمن أمثلته التاريخية.</li>
+        </ul>
+        <div class="info-box"><h4>مصطلحات يجب تمييزها</h4><p style="margin:0"><strong>لغة مفتوحة المصدر (Open Source):</strong> شفرتها ومكونات تطويرها متاحة وفق ترخيصها. <strong>تعدد المنصات (Cross-platform):</strong> إمكانية تشغيلها في أكثر من نظام تشغيل. <strong>RDBMS:</strong> نظام إدارة قواعد بيانات علائقية ينظم البيانات في جداول مترابطة.</p></div>
+        <div class="warning-box"><strong>ملاحظة زمنية:</strong> بعض الأمثلة الواردة في قائمة المخرجات والأنظمة تعكس سياق تأليف المادة؛ لا تُعامل الإشارة إلى Flash أو أسماء الأنظمة القديمة كخيار تقني موصى به لمشروع حديث.</div>
+        <div class="source-ref">مرجع PDF: الصفحات 1–2.</div>
+      </section>
+
+      <section id="environment">
+        <span class="section-tag">الفصل الأول — متطلبات التركيب</span>
+        <h2>🖥️ متطلبات PHP ومكونات بيئة التشغيل</h2>
+        <p>لأن PHP في هذا السياق لغة تنفيذ على جهة الخادم، يحتاج تشغيلها من خلال المتصفح إلى بيئة خادم قادرة على استقبال طلبات HTTP وتمرير ملفات PHP إلى المحرك المناسب. وتشرح المحاضرة المكونات الثلاثة الآتية:</p>
+        <div class="cards-grid">
+          <div class="feature-card"><h4>Apache Web Server</h4><p>خادم ويب يستقبل طلبات <span class="term-en">HTTP Request</span>، ويوجه ملف PHP إلى محرك الشفرة، ثم يستقبل النتيجة ويرسل <span class="term-en">HTTP Response</span> إلى طالب الصفحة.</p><ul class="content-list"><li>إنشاء صفحات أخطاء مخصصة.</li><li>إمكانية إعداد عناوين URL وإخفاء بعض تفاصيلها وفق إعدادات الخادم.</li><li>سجلات للأخطاء والاستخدام.</li></ul></div>
+          <div class="feature-card"><h4>PHP Script Engine</h4><p>المكون الذي يفسر وينفذ تعليمات PHP. وهو الجزء الذي يحول الشفرة المكتوبة إلى ناتج يعيده إلى خادم الويب.</p></div>
+          <div class="feature-card"><h4>MySQL / RDBMS</h4><p>نظام قواعد بيانات علائقية مفتوح المصدر بحسب وصف المحاضرة. صُمم للتعامل مع الاستعلامات المعقدة والأحمال المرتفعة، ويتيح ربط جداول متعددة للوصول إلى كفاءة وسرعة أفضل. وليس مطلوباً أن تستعمله كل صفحة PHP.</p></div>
+          <div class="feature-card"><h4>لغة البرمجة النصية <span class="term-en">Scripting Language</span></h4><p>يشرحها المصدر بأنها لغة عالية المستوى تُفسّر أثناء وقت التشغيل <span class="term-en">Run Time</span> بواسطة برنامج آخر، بدلاً من مسار الترجمة التقليدي الذي يورده للمقارنة مع C وC++.</p><p style="margin:0">أمثلة المصدر: JavaScript وPHP وASP وJSP وPerl.</p></div>
+        </div>
+        <h3>لماذا تقترح المحاضرة XAMPP؟</h3>
+        <p>تركيب Apache وPHP وMySQL وضبط اتصالها يدوياً قد يستغرق وقتاً. لذلك تعرض المحاضرة حزمة <strong>XAMPP</strong> لتجميع بيئة محلية تساعد على تشغيل هذه المكونات معاً على جهاز التطوير.</p>
+        <div class="info-box"><h4>ماذا تعني مكونات الحزمة في هذا السياق؟</h4><p style="margin:0">Apache لاستقبال طلبات الويب، وPHP لتنفيذ الشفرة، وMySQL لإدارة البيانات عند الحاجة. لوحة التحكم تسهل بدء الخدمات وإيقافها ومراقبة حالتها.</p></div>
+        <h3>خطوات تركيب XAMPP كما تعرضها المادة</h3>
+        <ol class="content-list">
+          <li>الحصول على نسخة Installer المناسبة لنظام التشغيل؛ يذكر المصدر Windows مثالاً.</li>
+          <li>تشغيل ملف التثبيت، واختيار اللغة الافتراضية، ثم المتابعة عبر Next.</li>
+          <li>تحديد مسار التثبيت؛ المسار المستخدم في الأمثلة هو <span class="inline-code">C:\xampp</span>.</li>
+          <li>تحديد ما إذا كان سيتم تثبيت Apache وMySQL كخدمتين (Services) تبدأان مع تشغيل Windows.</li>
+          <li>تنفيذ التثبيت، ثم تشغيل لوحة تحكم XAMPP.</li>
+          <li>فتح المتصفح والذهاب إلى <span class="inline-code">http://localhost</span> للتحقق من ظهور صفحة XAMPP المحلية.</li>
+        </ol>
+        <div class="figure-box">
+          <svg viewBox="0 0 760 135" style="width:100%;max-width:700px" role="img" aria-label="تسلسل إعداد بيئة XAMPP">
+            <g font-family="Arial,sans-serif" text-anchor="middle"><rect x="8" y="18" width="130" height="84" rx="11" fill="#e0f2fe" stroke="#2563eb" stroke-width="2"/><text x="73" y="52" fill="#10283b" font-size="15" font-weight="bold">Installer</text><text x="73" y="74" fill="#345" font-size="12">ملف التثبيت</text>
+            <rect x="162" y="18" width="130" height="84" rx="11" fill="#e0f2fe" stroke="#2563eb" stroke-width="2"/><text x="227" y="52" fill="#10283b" font-size="15" font-weight="bold">C:\xampp</text><text x="227" y="74" fill="#345" font-size="12">مسار البرنامج</text>
+            <rect x="316" y="18" width="130" height="84" rx="11" fill="#e0f2fe" stroke="#2563eb" stroke-width="2"/><text x="381" y="52" fill="#10283b" font-size="15" font-weight="bold">Services</text><text x="381" y="74" fill="#345" font-size="12">Apache / MySQL</text>
+            <rect x="470" y="18" width="130" height="84" rx="11" fill="#e0f2fe" stroke="#2563eb" stroke-width="2"/><text x="535" y="52" fill="#10283b" font-size="15" font-weight="bold">Control Panel</text><text x="535" y="74" fill="#345" font-size="12">تشغيل الخدمات</text>
+            <rect x="624" y="18" width="128" height="84" rx="11" fill="#eaf8ef" stroke="#16a34a" stroke-width="2"/><text x="688" y="52" fill="#10283b" font-size="15" font-weight="bold">localhost</text><text x="688" y="74" fill="#345" font-size="12">اختبار محلي</text></g>
+            <g stroke="#2563eb" stroke-width="2.5" fill="none"><path d="M139 60H158M293 60H312M447 60H466M601 60H620"/></g>
+          </svg>
+          <span class="figure-caption">يمثل الرسم تسلسل التهيئة العملي، لا يفرض إعداداً محدداً لتشغيل الخدمات آلياً.</span>
+        </div>
+        <div class="warning-box"><strong>تنبيه توافق وإصدار:</strong> لقطات المادة تعرض XAMPP 1.7.7 وواجهات Windows قديمة؛ لذلك تختلف النوافذ والإصدارات الحالية عن الصور. اتبع المفهوم العام ولا تعتبر شكل الواجهة أو الروابط القديمة وصفة تثبيت محدثة.</div>
+        <div class="source-ref">مرجع PDF: الصفحات 2–5. تتضمن الصفحتان 3–5 صوراً لواجهة التثبيت وتحديد مسار البرنامج وخيارات تشغيل Apache وMySQL.</div>
+      </section>
+
+      <section id="web-root">
+        <span class="section-tag">الفصل الأول — التطبيق العملي</span>
+        <h2>📂 أين تحفظ ملفات PHP؟ وكيف تشغل أول صفحة؟</h2>
+        <p>توضح المحاضرة أن ملفات PHP يجب أن توضع داخل مجلد الجذر (Root Directory) الذي يقدمه خادم الويب. في إعداد XAMPP الوارد بالمثال، المجلد هو:</p>
+        <div class="code-wrap"><div class="code-head"><span>مسار المجلد الجذر — Windows / XAMPP</span><button class="copy-code">نسخ</button></div><pre><code>C:\xampp\htdocs</code></pre></div>
+        <p>أي ملف PHP يوضع داخل <span class="inline-code">htdocs</span> يمكن طلبه من خلال عنوان محلي يبدأ بـ <span class="inline-code">http://localhost/</span> أو <span class="inline-code">http://127.0.0.1/</span>. فمثلاً الملف <span class="inline-code">test.php</span> يستدعى عبر:</p>
+        <div class="code-wrap"><div class="code-head"><span>عنوان الصفحة</span><button class="copy-code">نسخ</button></div><pre><code>http://localhost/test.php</code></pre></div>
+        <h3>تغيير المجلد الجذر</h3>
+        <p>يشير المصدر إلى إمكانية تغيير المسار من إعداد Apache في ملف <span class="inline-code">httpd.conf</span> بتعديل قيمة <span class="inline-code">DocumentRoot</span>، ثم إعادة تشغيل Apache لتطبيق التغيير.</p>
+        <div class="code-wrap"><div class="code-head"><span>مسار ملف إعداد Apache في مثال المحاضرة</span><button class="copy-code">نسخ</button></div><pre><code>C:\xampp\apache\conf\httpd.conf
+
+DocumentRoot "C:/xampp/htdocs"</code></pre></div>
+        <h3>محررات كتابة PHP</h3>
+        <p>تسرد المحاضرة محررات نصية ورسومية يمكن كتابة الشفرة فيها: Notepad وWordPad وNotepad++ وAdobe Dreamweaver. وتستخدم Notepad++ في الشرح العملي.</p>
+        <h3>التطبيق الأول: إنشاء ملف test.php</h3>
+        <ol class="content-list"><li>افتح المحرر وأنشئ مستنداً جديداً.</li><li>اكتب مثال HTML يتضمن كتلة PHP.</li><li>احفظ الملف في مجلد <span class="inline-code">C:\xampp\htdocs</span> باسم <span class="inline-code">test.php</span>.</li><li>اختر نوع الحفظ المناسب بحيث لا يُضاف امتداد نصي غير مرغوب.</li><li>شغّل Apache، ثم افتح <span class="inline-code">http://localhost/test.php</span> في المتصفح.</li><li>يمكن عرض مصدر الصفحة الناتجة من المتصفح لملاحظة أن ما يظهر للعميل هو الناتج، لا تعليمات PHP التي نفذها الخادم.</li></ol>
+        <div class="code-wrap"><div class="code-head"><span>test.php — مثال قابل للتشغيل</span><button class="copy-code">نسخ</button></div><pre><code>&lt;!doctype html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;أول تطبيق PHP&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;تجربة PHP&lt;/h1&gt;
+    &lt;p&gt;
+        &lt;?php
+            echo 'مرحباً بكم في PHP';
+        ?&gt;
+    &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+        <div class="success-box"><strong>ما الذي تتوقعه؟</strong> يظهر عنوان «تجربة PHP» والفقرة التي تحتوي على النص «مرحباً بكم في PHP». العبارة داخل PHP تُنفّذ على الخادم، ثم يُدرج النص الناتج ضمن HTML المرسل للمتصفح.</div>
+        <div class="warning-box"><strong>توحيد كتابة المسار:</strong> يرد في الملف المرفق تهجئتان للمجلد، منها <span class="inline-code">xammp</span>، بينما الاسم الظاهر للمنتج في الشرح واللقطات هو XAMPP. استخدمت هنا المسار المعتاد <span class="inline-code">C:\xampp</span> لتجنب نقل الخطأ المطبعي إلى مثال التنفيذ.</div>
+        <div class="source-ref">مرجع PDF: الصفحة 6، مع أسئلة نهاية الفصل في الصفحة 7.</div>
+      </section>
+
+      <section id="syntax">
+        <span class="section-tag">الفصل الثاني — قواعد كتابة الشفرة</span>
+        <h2>⌨️ تنفيذ ملفات PHP والوسوم والقواعد الأساسية</h2>
+        <p>ملف PHP يمكن أن يحتوي HTML ونصوصاً عادية إلى جانب تعليمات PHP. لكي يتعرف المحرك على الجزء الذي يجب تنفيذه، تحصر تعليمات PHP داخل وسوم بداية ونهاية.</p>
+        <h3>وسوم PHP التي يعددها المصدر</h3>
+        <div class="table-responsive"><table class="academic-table"><thead><tr><th>النوع في المحاضرة</th><th>الصيغة المعروضة</th><th>ملاحظة الاستخدام</th></tr></thead><tbody>
+          <tr><td><strong>الوسوم القياسية</strong><br><span class="term-en">Standard Tags</span></td><td><span class="inline-code">&lt;?php ... ?&gt;</span></td><td>الصيغة الموصى بها والأكثر توافقاً؛ استخدمها في كل تطبيق جديد.</td></tr>
+          <tr><td>الوسوم المختصرة</td><td><span class="inline-code">&lt;? ... ?&gt;</span></td><td>تتأثر بإعداد <span class="inline-code">short_open_tag</span>؛ لا تعتمد عليها في الشفرة القابلة للنقل.</td></tr>
+          <tr><td>وسوم Script</td><td><span class="inline-code">&lt;script language="php"&gt;</span></td><td>صيغة تاريخية أزيل دعمها من PHP 7.0.</td></tr>
+          <tr><td>وسوم ASP</td><td><span class="inline-code">&lt;% ... %&gt;</span></td><td>صيغة تاريخية أزيل دعمها من PHP 7.0.</td></tr>
+        </tbody></table></div>
+        <div class="info-box"><h4>القاعدة العملية</h4><p style="margin:0">اكتب الشفرة الجديدة باستخدام الوسم القياسي <span class="inline-code">&lt;?php</span>. وتوضح <a href="https://www.php.net/manual/en/language.basic-syntax.phptags.php" target="_blank" rel="noopener">وثائق وسوم PHP</a> أن الوسوم المختصرة تعتمد على إعدادات البيئة، كما أن <a href="https://www.php.net/manual/en/migration70.incompatible.php" target="_blank" rel="noopener">وسوم ASP وScript القديمة أزيلت في PHP 7.0</a>.</p></div>
+        <h3>الفاصلة المنقوطة <span class="term-en">Semicolon ;</span></h3>
+        <p>تُنهي الفاصلة المنقوطة معظم تعليمات PHP. ويشير المصدر إلى أن وسم الإغلاق <span class="inline-code">?&gt;</span> ينهي كتلة PHP، لذلك يمكن حذف الفاصلة المنقوطة من آخر تعليمة قبل وسم الإغلاق. أما عند استمرار الشفرة في الملف، فأنه كل تعليمة بالطريقة المعتادة.</p>
+        <div class="code-wrap"><div class="code-head"><span>أمثلة الفاصلة المنقوطة</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+echo 'This is a test';
+?&gt;
+
+&lt;?php echo 'This is a test'; ?&gt;
+
+&lt;?php
+echo 'Last statement in a PHP-only file';
+// يمكن إنهاء الملف هنا دون وسم إغلاق
+</code></pre></div>
+        <h3>التعليقات <span class="term-en">Comments</span></h3>
+        <p>التعليق نص مخصص للمبرمج ولا ينفذه مفسر PHP. يُستخدم لتوضيح الغرض من التعليمات أو توثيق أجزاء الشفرة.</p>
+        <div class="table-responsive"><table class="academic-table"><thead><tr><th>النوع</th><th>الرمز</th><th>النطاق</th></tr></thead><tbody><tr><td>تعليق سطر واحد</td><td><span class="inline-code">//</span></td><td>من الرمز حتى نهاية السطر.</td></tr><tr><td>تعليق سطر واحد</td><td><span class="inline-code">#</span></td><td>من الرمز حتى نهاية السطر.</td></tr><tr><td>تعليق متعدد الأسطر</td><td><span class="inline-code">/* ... */</span></td><td>من بداية الفاصل إلى نهايته، وقد يمتد على عدة أسطر.</td></tr></tbody></table></div>
+        <div class="code-wrap"><div class="code-head"><span>أمثلة التعليقات</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+// تعليق على سطر واحد
+# تعليق بديل على سطر واحد
+
+/*
+   تعليق متعدد الأسطر
+   يشرح مجموعة من التعليمات
+*/
+echo 'PHP';
+?&gt;</code></pre></div>
+        <h3>المسافات الفارغة <span class="term-en">Whitespace</span></h3>
+        <p>المسافة والتنظيم لا يغيران معنى معظم تعليمات PHP، لكن هناك مواضع لا يجوز فصلها عشوائياً:</p>
+        <ul class="content-list"><li>لا تضع مسافة داخل وسم البداية؛ <span class="inline-code">&lt;?php</span> صحيح، أما <span class="inline-code">&lt;? php</span> فليس صيغة صحيحة.</li><li>لا تفصل أحرف الكلمات المحجوزة؛ مثل <span class="inline-code">while</span> وليس <span class="inline-code">wh ile</span>.</li><li>لا تضع مسافة داخل اسم المتغير؛ <span class="inline-code">$first_name</span> صحيح، أما <span class="inline-code">$first name</span> فليس اسماً واحداً صالحاً.</li></ul>
+        <h3>الأقواس المعقوفة <span class="term-en">Curly Braces { }</span></h3>
+        <p>تجمع الأقواس المعقوفة مجموعة تعليمات تنتمي إلى كتلة واحدة، مثل جسم الشرط أو الحلقة أو الدالة. وهي توضح حدود الكتلة التي تتبع البنية البرمجية.</p>
+        <div class="code-wrap"><div class="code-head"><span>بنية شرط if</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+$i = 4;
+if ($i &gt; 2) {
+    // Statement 1
+    echo 'i is greater than 2';
+}
+?&gt;</code></pre></div>
+        <div class="warning-box"><strong>تنبيه إصدار مهم:</strong> يورد ملف المحاضرة أربعة أنماط للوسوم. الصيغتان <span class="inline-code">&lt;script language="php"&gt;</span> و<span class="inline-code">&lt;%</span> أمثلة تاريخية وليستا صالحتين في إصدارات PHP الحديثة؛ توثيق PHP يذكر إزالة دعمهما في الإصدار 7.0. لذلك لا تستخدمهما في التطبيق.</div>
+        <div class="source-ref">مرجع PDF: الصفحات 8–10. ملاحظة التوافق أضيفت لتوضيح حالة الوسوم في الإصدارات الحديثة.</div>
+      </section>
+
+      <section id="html-integration">
+        <span class="section-tag">الفصل الثاني — PHP وHTML</span>
+        <h2>🧱 دمج PHP مع HTML والطباعة وتنسيق الشفرة</h2>
+        <h3>الطريقة الأولى: كتابة HTML خارج كتلة PHP</h3>
+        <p>تُكتب وسوم HTML كالمعتاد، ثم توضع تعليمات PHP في الموضع الذي يراد فيه توليد محتوى ديناميكي.</p>
+        <div class="code-wrap"><div class="code-head"><span>HTML يحتوي كتلة PHP</span><button class="copy-code">نسخ</button></div><pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;body&gt;
+    &lt;h1&gt;Welcome&lt;/h1&gt;
+    &lt;p&gt;
+        &lt;?php
+            echo 'This paragraph was generated by PHP.';
+        ?&gt;
+    &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+        <h3>الطريقة الثانية: توليد HTML باستخدام echo أو print</h3>
+        <p>يمكن وضع عناصر HTML داخل سلسلة نصية تمرر إلى تعليمة الطباعة، مع الانتباه إلى علامات الاقتباس وإغلاق النصوص بصورة صحيحة.</p>
+        <div class="code-wrap"><div class="code-head"><span>توليد عناصر HTML من PHP</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+echo '&lt;h1&gt;Welcome&lt;/h1&gt;';
+print '&lt;p&gt;HTML generated by PHP&lt;/p&gt;';
+?&gt;</code></pre></div>
+        <h3>تنسيق الشفرة <span class="term-en">Code Formatting</span></h3>
+        <p>توصي المحاضرة بإضافة مسافة بادئة منتظمة (مثل أربع مسافات) للتعليمات المتداخلة، واستخدام التعليقات. التنسيق لا يغيّر نتيجة تنفيذ البرنامج، لكنه يجعل الشفرة أوضح وأسهل قراءة وصيانة وتطويراً.</p>
+        <div class="code-wrap"><div class="code-head"><span>مثال على التنسيق</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+$x = 5;
+
+if ($x &lt; 1) {
+    echo 'x is less than 1';
+} else {
+    echo 'x is 1 or greater';
+}
+?&gt;</code></pre></div>
+        <h3>الفرق بين echo وprint</h3>
+        <p>تستخدم المحاضرة كلاهما لطباعة النصوص والنتائج. ويصنف المصدر <span class="inline-code">echo</span> تصريحاً و<span class="inline-code">print</span> دالة؛ لكن هذا التفريق ليس تصنيفاً دقيقاً في PHP: كلاهما من تراكيب اللغة (Language Constructs)، وليس <span class="inline-code">print</span> دالة عادية. والفرق العملي الأهم أن <span class="inline-code">echo</span> يمكنه إخراج عدة تعبيرات ولا يعيد قيمة، بينما <span class="inline-code">print</span> يقبل تعبيراً واحداً ويعيد القيمة 1.</p>
+        <div class="table-responsive"><table class="academic-table"><thead><tr><th>العنصر</th><th>الغرض</th><th>المثال</th></tr></thead><tbody><tr><td><span class="inline-code">echo</span></td><td>إخراج نص أو قيمة ضمن مخرجات الصفحة.</td><td><span class="inline-code">echo 'Hello';</span></td></tr><tr><td><span class="inline-code">print</span></td><td>يخرج تعبيراً واحداً ويعيد القيمة 1.</td><td><span class="inline-code">print 'Hello';</span></td></tr></tbody></table></div>
+        <h3>علامتا الاقتباس المفردة والمزدوجة</h3>
+        <p>عند إنشاء نص في PHP، يمكن وضعه بين اقتباس مفرد أو مزدوج. الفرق الذي تركز عليه المادة أن النص المزدوج يسمح بتفسير المتغيرات وتسلسلات خاصة مثل <span class="inline-code">\t</span>، بينما الاقتباس المفرد يعامل معظم المحتوى كنص حرفي.</p>
+        <div class="code-wrap"><div class="code-head"><span>Single Quotes vs Double Quotes</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+$name = 'Ali';
+
+echo 'Hello $name';   // يطبع: Hello $name
+echo "Hello $name";   // يطبع: Hello Ali
+
+echo "Column 1\tColumn 2";
+?&gt;</code></pre></div>
+        <div class="info-box"><h4>كيف تختار؟</h4><p style="margin:0">استخدم الاقتباس المفرد عندما تريد نصاً حرفياً بسيطاً، والمزدوج عندما تحتاج إلى إدراج قيمة متغير داخل النص أو استخدام تسلسلات خاصة. عند الحاجة إلى وضوح أكبر يمكن استخدام الربط بالنقطة بدلاً من إدخال المتغير داخل السلسلة.</p></div>
+        <div class="source-ref">مرجع PDF: الصفحات 10–11.</div>
+      </section>
+
+      <section id="execution">
+        <span class="section-tag">الفصل الثاني — طرق التنفيذ</span>
+        <h2>▶️ حساسية حالة الأحرف وتنفيذ PHP من سطر الأوامر</h2>
+        <h3>حساسية حالة الحرف <span class="term-en">Case Sensitivity</span></h3>
+        <p>توضح المحاضرة أن أسماء المتغيرات حساسة لحالة الأحرف؛ لذلك فإن <span class="inline-code">$number</span> و<span class="inline-code">$Number</span> اسمان مختلفان. ويترتب على ذلك أن كتابة الحروف الكبيرة والصغيرة بصورة غير متطابقة قد تنتج متغيراً آخر غير المقصود.</p>
+        <div class="code-wrap"><div class="code-head"><span>اختلاف حالة اسم المتغير</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+$number = 60;
+
+echo '$number = ' . $number;
+echo '&lt;br&gt;$Number = ' . ($Number ?? 'غير معرّف');
+?&gt;</code></pre></div>
+        <div class="warning-box"><strong>تصحيح مهم في نص المحاضرة:</strong> يورد المصدر أن أسماء الدوال تختلف باختلاف حالة الحروف. الأدق في PHP أن <strong>أسماء المتغيرات حساسة</strong> لحالة الحرف، بينما أسماء الدوال (بما فيها الدوال التي يعرّفها المستخدم) غير حساسة لحالة أحرف ASCII. لذلك ركز على اختلاف <span class="inline-code">$number</span> عن <span class="inline-code">$Number</span>، ولا تعمم القاعدة على أسماء الدوال. <a href="https://www.php.net/manual/en/language.variables.basics.php" target="_blank" rel="noopener">مرجع المتغيرات في PHP</a> و<a href="https://www.php.net/manual/en/functions.user-defined.php" target="_blank" rel="noopener">مرجع أسماء الدوال</a>.</div>
+        <h3>التنفيذ من موجه الأوامر <span class="term-en">Command Line Interface — CLI</span></h3>
+        <p>لا يلزم دائماً تشغيل PHP عبر المتصفح وApache. تشرح المحاضرة أيضاً تشغيل ملف PHP مباشرة باستخدام مفسر PHP من موجه الأوامر. وهذا مناسب للبرامج النصية والمهام التي لا تحتاج إلى إخراج صفحة ويب.</p>
+        <ol class="content-list"><li>أنشئ الملف <span class="inline-code">commandline.php</span> واحفظه في المسار الذي يحدده المثال.</li><li>افتح Command Prompt.</li><li>انتقل إلى مجلد PHP.</li><li>نفذ الملف باستخدام الأمر <span class="inline-code">php</span>.</li></ol>
+        <div class="code-wrap"><div class="code-head"><span>مثال Windows CLI — حسب بنية XAMPP بالمادة</span><button class="copy-code">نسخ</button></div><pre><code>cd \
+cd C:\xampp\php
+php C:\xampp\htdocs\commandline.php</code></pre></div>
+        <div class="code-wrap"><div class="code-head"><span>commandline.php</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+echo 'Executing PHP in command line';
+?&gt;</code></pre></div>
+        <div class="success-box"><strong>الناتج المتوقع:</strong> يظهر النص <span class="inline-code">Executing PHP in command line</span> داخل نافذة موجه الأوامر بدلاً من صفحة المتصفح.</div>
+        <div class="source-ref">مرجع PDF: الصفحات 12–14.</div>
+      </section>
+
+      <section id="variables">
+        <span class="section-tag">الفصل الثالث — Variables</span>
+        <h2>📦 المتغيرات في PHP (Variables)</h2>
+        <p>المتغير حاوية <span class="term-en">Container</span> تحفظ قيمة أثناء تنفيذ البرنامج. يمكن أن تحتوي القيمة على عدد أو نص أو مصفوفة أو غير ذلك. وتصف المحاضرة PHP بأنها لغة ذات أنواع مرنة <span class="term-en">Loosely Typed</span>؛ أي لا يلزم عادة إعلان نوع المتغير قبل إسناد القيمة، ويُستدل على النوع من القيمة المخزنة.</p>
+        <h3>قواعد تسمية المتغيرات</h3>
+        <ol class="content-list"><li>يبدأ اسم المتغير بعلامة الدولار <span class="inline-code">$</span>.</li><li>أول حرف بعد الدولار يكون حرفاً إنجليزياً أو شرطة سفلية <span class="inline-code">_</span>.</li><li>يمكن أن يحتوي الاسم بعد ذلك على حروف وأرقام وشرطات سفلية.</li><li>لا تستخدم المسافات أو علامات الترقيم داخل الاسم.</li><li>أسماء المتغيرات حساسة لحالة الأحرف.</li><li>اختر اسماً معبراً عن البيانات التي يحملها.</li></ol>
+        <div class="table-responsive"><table class="academic-table"><thead><tr><th>الاسم</th><th>الحالة</th><th>التفسير</th></tr></thead><tbody><tr><td><span class="inline-code">$name</span></td><td>صحيح</td><td>يبدأ بحرف بعد علامة الدولار.</td></tr><tr><td><span class="inline-code">$_name</span></td><td>صحيح</td><td>يمكن أن يبدأ بشرطة سفلية.</td></tr><tr><td><span class="inline-code">$student2</span></td><td>صحيح</td><td>يمكن استخدام رقم بعد الحرف الأول.</td></tr><tr><td><span class="inline-code">$2name</span></td><td>غير صحيح</td><td>لا يبدأ اسم المتغير برقم.</td></tr><tr><td><span class="inline-code">$first name</span></td><td>غير صحيح</td><td>يحتوي على مسافة.</td></tr></tbody></table></div>
+        <h3>إسناد القيم <span class="term-en">Assignment</span></h3>
+        <p>تُستخدم علامة المساواة <span class="inline-code">=</span> لإسناد قيمة إلى متغير. ويقرأ تعبير الإسناد من الناحية العملية بأن القيمة الموجودة في الطرف الأيمن تُخزن داخل المتغير على الطرف الأيسر.</p>
+        <div class="code-wrap"><div class="code-head"><span>إسناد قيمة إلى متغير</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+$name = 'Mohammed';
+$now = 2012;
+$currentYear = $now;
+$lastYear = $currentYear - 1;
+
+echo $name;
+echo '&lt;br&gt;Current year: ' . $currentYear;
+echo '&lt;br&gt;Previous year: ' . $lastYear;
+?&gt;</code></pre></div>
+        <p>يمكن أن تأتي القيمة من قيمة ثابتة في الشفرة، أو من متغير آخر، أو من عملية حسابية، أو من إدخال المستخدم عبر نموذج HTML كما تشير المحاضرة.</p>
+        <h3>الإسناد بواسطة المرجع <span class="term-en">Assign by Reference</span></h3>
+        <p>في الإسناد العادي يحصل المتغير الثاني على نسخة من القيمة وقت الإسناد. أما الإسناد بالمرجع فيربط المتغيرين بحيث يشيران إلى القيمة نفسها؛ لذلك فإن تعديل القيمة من خلال أحدهما يظهر عند قراءة الآخر.</p>
+        <div class="code-wrap"><div class="code-head"><span>الإسناد بالمرجع</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+$foo = 'Bob';
+$bar = &amp;$foo;     // $bar يشير إلى $foo
+
+$bar = 'My name is ' . $bar;
+
+echo $bar;       // My name is Bob
+echo '&lt;br&gt;';
+echo $foo;       // القيمة نفسها بعد التعديل
+?&gt;</code></pre></div>
+        <h3>حذف المتغير <span class="term-en">unset()</span></h3>
+        <p>تستخدم الدالة <span class="inline-code">unset()</span> لإزالة تعريف المتغير في النطاق الحالي، كما في المثال:</p>
+        <div class="code-wrap"><div class="code-head"><span>حذف متغير</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+$name = 'Ali';
+unset($name);
+?&gt;</code></pre></div>
+        <div class="info-box"><h4>تمييز بين ثلاثة مفاهيم</h4><p style="margin:0"><strong>الإسناد:</strong> وضع قيمة في متغير. <strong>الإسناد بالمرجع:</strong> ربط اسم متغير بمرجع متغير آخر. <strong>unset:</strong> إزالة المتغير من النطاق، وليس وضع نص فارغ داخله.</p></div>
+        <div class="source-ref">مرجع PDF: الصفحات 15–17.</div>
+      </section>
+
+      <section id="data-types">
+        <span class="section-tag">الفصل الثالث — Data Types</span>
+        <h2>🧬 أنواع البيانات في PHP وفرض نوع البيانات</h2>
+        <p>تقسم المحاضرة أنواع البيانات إلى ثلاث فئات رئيسية: أنواع مفردة القيمة (Scalar)، وأنواع مركبة (Composite)، وأنواع خاصة. ويعرض الجدول طبيعة كل نوع كما وردت في المادة مع مثال توضيحي.</p>
+        <div class="table-responsive"><table class="academic-table"><thead><tr><th>الفئة</th><th>النوع</th><th>المعنى</th><th>مثال</th></tr></thead><tbody>
+          <tr><td rowspan="4"><strong>مفردة القيمة</strong><br><span class="term-en">Scalar</span></td><td><span class="inline-code">int</span></td><td>عدد صحيح دون جزء عشري.</td><td><span class="inline-code">4560</span></td></tr>
+          <tr><td><span class="inline-code">float</span></td><td>عدد يحتوي على جزء عشري.</td><td><span class="inline-code">45.325</span></td></tr>
+          <tr><td><span class="inline-code">string</span></td><td>سلسلة نصية؛ وتتعامل PHP مع السلاسل كسلاسل بايتات.</td><td><span class="inline-code">'Ali'</span></td></tr>
+          <tr><td><span class="inline-code">bool / boolean</span></td><td>قيمة منطقية: TRUE أو FALSE.</td><td><span class="inline-code">TRUE</span></td></tr>
+          <tr><td rowspan="2"><strong>مركبة</strong><br><span class="term-en">Composite</span></td><td><span class="inline-code">array</span></td><td>مجموعة قيم مرتبة تحت مفاتيح أو فهارس.</td><td><span class="inline-code">['cs101','cs102']</span></td></tr>
+          <tr><td><span class="inline-code">object</span></td><td>مثيل من صنف يمكن أن يحمل خصائص وطرائق.</td><td><span class="inline-code">new Student()</span></td></tr>
+          <tr><td rowspan="2"><strong>خاصة</strong></td><td><span class="inline-code">NULL</span></td><td>تدل على غياب قيمة للمتغير.</td><td><span class="inline-code">$phone = null;</span></td></tr>
+          <tr><td><span class="inline-code">resource</span></td><td>مرجع إلى مورد خارجي تديره PHP أو إحدى الإضافات.</td><td>مورد ملف أو اتصال وفق نوع المورد.</td></tr>
+        </tbody></table></div>
+        <h3>مثال يجمع الأنواع</h3>
+        <div class="code-wrap"><div class="code-head"><span>قيم متنوعة</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+$valid_student = true;                       // boolean
+$student_id = 181280000;                     // integer
+$student_name = 'Ali Mohammad';              // string
+$student_gpa = 3.75;                         // float
+$student_phone = null;                       // NULL
+$student_courses = array('cs101','cs102');   // array
+?&gt;</code></pre></div>
+        <h3>فرض نوع البيانات <span class="term-en">Type Casting</span></h3>
+        <p>بما أن PHP تستنتج النوع من القيمة، فقد نحتاج أحياناً إلى تحويل قيمة إلى نوع محدد. تشرح المحاضرة ذلك بتحويل ناتج عشري إلى عدد صحيح باستخدام الصياغة <span class="inline-code">(int)</span>.</p>
+        <div class="code-wrap"><div class="code-head"><span>مثال على تحويل float إلى int</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+$value1 = 10;
+$value2 = 20.38;
+$value3 = $value1 + $value2;
+
+echo $value3;          // 30.38
+echo '&lt;br&gt;';
+echo (int) $value3;    // 30
+?&gt;</code></pre></div>
+        <div class="warning-box"><strong>ماذا يحدث؟</strong> التحويل إلى <span class="inline-code">int</span> في المثال يزيل الجزء العشري؛ فتكون النتيجة 30. لا يعني ذلك تقريب العدد إلى أقرب عدد صحيح، بل ينتج التحويل العدد الصحيح وفق قواعد PHP.</div>
+        <div class="source-ref">مرجع PDF: الصفحتان 17–18.</div>
+      </section>
+
+      <section id="constants">
+        <span class="section-tag">الفصل الثالث — Constants & Strings</span>
+        <h2>🔒 الثوابت وربط النصوص</h2>
+        <h3>الثوابت <span class="term-en">Constants</span></h3>
+        <p>الثابت اسم يشير إلى قيمة لا يُقصد تغييرها أثناء تنفيذ البرنامج، بخلاف المتغير الذي يمكن إعادة إسناد قيمة جديدة إليه. تذكر المحاضرة أن تعريف الثابت لا يحتاج إلى علامة الدولار، ويتم باستخدام الدالة <span class="inline-code">define()</span>، ويوصى تقليدياً بكتابة اسم الثابت بأحرف كبيرة لتسهيل تمييزه.</p>
+        <div class="code-wrap"><div class="code-head"><span>تعريف الثوابت باستخدام define()</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+define('COURSE', 'PHP Programming');
+define('YEAR', 1430);
+
+echo COURSE;
+echo '&lt;br&gt;' . YEAR;
+?&gt;</code></pre></div>
+        <div class="table-responsive"><table class="academic-table"><thead><tr><th>المقارنة</th><th>المتغير</th><th>الثابت</th></tr></thead><tbody><tr><td>علامة الدولار</td><td>تبدأ بـ <span class="inline-code">$</span></td><td>لا تبدأ بـ <span class="inline-code">$</span></td></tr><tr><td>تغيير القيمة</td><td>يمكن إعادة إسناد قيمة.</td><td>القيمة ثابتة بعد تعريفه.</td></tr><tr><td>التعريف في المثال</td><td><span class="inline-code">$year = 2026;</span></td><td><span class="inline-code">define('YEAR', 2026);</span></td></tr></tbody></table></div>
+        <h3>ربط النصوص <span class="term-en">String Concatenation</span></h3>
+        <p>تستخدم PHP النقطة <span class="inline-code">.</span> لربط سلسلتين أو أكثر في سلسلة واحدة. وهي ليست علامة جمع حسابي عندما يكون المقصود ربط نصوص.</p>
+        <div class="code-wrap"><div class="code-head"><span>ربط النصوص</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+$name = 'Ali Abdullah';
+$course = 'Web Programming';
+
+echo '&lt;h1&gt;Welcome ' . $name
+   . ', you are enrolled in ' . $course
+   . ' course&lt;/h1&gt;';
+?&gt;</code></pre></div>
+        <div class="success-box"><strong>الناتج المنطقي:</strong> Welcome Ali Abdullah, you are enrolled in Web Programming course.</div>
+        <div class="source-ref">مرجع PDF: الصفحتان 18–19.</div>
+      </section>
+
+      <section id="operators">
+        <span class="section-tag">الفصل الثالث — Operators</span>
+        <h2>🧮 المعاملات في PHP</h2>
+        <p>المعامل (Operator) هو رمز أو كلمة تحدد العملية التي تُجرى على قيمة أو أكثر. وتعرض المحاضرة المعاملات الحسابية، وأسبقية التنفيذ، والزيادة والنقصان، والمقارنة، والمنطق، ومعامل منع عرض الخطأ.</p>
+        <h3>1. المعاملات الحسابية <span class="term-en">Arithmetic Operators</span></h3>
+        <div class="table-responsive"><table class="academic-table"><thead><tr><th>المعامل</th><th>الاسم</th><th>المثال</th><th>الناتج</th></tr></thead><tbody><tr><td><span class="inline-code">+</span></td><td>الجمع (Addition)</td><td><span class="inline-code">20 + 14</span></td><td>34</td></tr><tr><td><span class="inline-code">-</span></td><td>الطرح (Subtraction)</td><td><span class="inline-code">30 - 10</span></td><td>20</td></tr><tr><td><span class="inline-code">*</span></td><td>الضرب (Multiplication)</td><td><span class="inline-code">12 * 10</span></td><td>120</td></tr><tr><td><span class="inline-code">/</span></td><td>القسمة (Division)</td><td><span class="inline-code">30 / 10</span></td><td>3</td></tr><tr><td><span class="inline-code">%</span></td><td>باقي القسمة (Modulus)</td><td><span class="inline-code">10 % 3</span></td><td>1</td></tr></tbody></table></div>
+        <div class="code-wrap"><div class="code-head"><span>مثال حسابي من المحاضرة</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+$num1 = 10;
+$num2 = 3;
+
+echo $num1 * $num2;             // 30
+echo '&lt;br&gt;' . ($num1 / $num2); // 3.333...
+echo '&lt;br&gt;' . ($num1 % $num2); // 1
+?&gt;</code></pre></div>
+        <h3>2. أسبقية المعاملات <span class="term-en">Operator Precedence</span></h3>
+        <p>إذا اجتمعت عدة معاملات في تعبير واحد، فإن PHP لا تنفذها عشوائياً؛ بل تراعي قواعد أسبقية. وتعرض المحاضرة الترتيب الأساسي الآتي من الأعلى إلى الأقل:</p>
+        <div class="table-responsive"><table class="academic-table"><thead><tr><th>الأسبقية</th><th>المعاملات</th><th>التفسير</th></tr></thead><tbody><tr><td>الأعلى ضمن المذكور</td><td><span class="inline-code">( )</span></td><td>ما داخل الأقواس أولاً.</td></tr><tr><td>متوسطة</td><td><span class="inline-code">* / %</span></td><td>الضرب والقسمة وباقي القسمة.</td></tr><tr><td>الأقل ضمن المذكور</td><td><span class="inline-code">+ -</span></td><td>الجمع والطرح.</td></tr></tbody></table></div>
+        <div class="code-wrap"><div class="code-head"><span>أثر الأقواس والأسبقية</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+$result1 = 2 + 3 * 4;     // 14
+$result2 = (2 + 3) * 4;   // 20
+?&gt;</code></pre></div>
+        <h3>3. الزيادة والنقصان <span class="term-en">Increment / Decrement</span></h3>
+        <p>المعامل <span class="inline-code">++</span> يزيد قيمة المتغير بمقدار واحد، والمعامل <span class="inline-code">--</span> ينقصها بمقدار واحد. والفرق بين وضع المعامل قبل المتغير أو بعده يظهر عند استخدامه داخل تعبير:</p>
+        <div class="table-responsive"><table class="academic-table"><thead><tr><th>الصيغة</th><th>الاسم</th><th>سلوك التعبير</th></tr></thead><tbody><tr><td><span class="inline-code">++$x</span></td><td>Pre-increment</td><td>يزيد المتغير أولاً ثم يستخدم القيمة الجديدة.</td></tr><tr><td><span class="inline-code">$x++</span></td><td>Post-increment</td><td>يستخدم القيمة الحالية أولاً ثم يزيد المتغير.</td></tr><tr><td><span class="inline-code">--$x</span></td><td>Pre-decrement</td><td>ينقص المتغير أولاً ثم يستخدم القيمة الجديدة.</td></tr><tr><td><span class="inline-code">$x--</span></td><td>Post-decrement</td><td>يستخدم القيمة الحالية أولاً ثم ينقص المتغير.</td></tr></tbody></table></div>
+        <div class="code-wrap"><div class="code-head"><span>تتبع المثال</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+$num1 = 10;
+$num2 = 3;
+
+echo $num1++;   // يطبع 10 ثم تصبح قيمة num1 هي 11
+echo '&lt;br&gt;';
+echo ++$num1;   // تصبح 12 أولاً ثم تطبع 12
+echo '&lt;br&gt;';
+echo ++$num2;   // تصبح 4 ثم تطبع 4
+?&gt;</code></pre></div>
+        <h3>4. معاملات المقارنة <span class="term-en">Comparison Operators</span></h3>
+        <div class="table-responsive"><table class="academic-table"><thead><tr><th>المعامل</th><th>الاسم</th><th>المعنى</th></tr></thead><tbody><tr><td><span class="inline-code">==</span></td><td>Equality</td><td>مساواة في القيمة بعد قواعد المقارنة والتحويل.</td></tr><tr><td><span class="inline-code">!=</span></td><td>Inequality</td><td>عدم مساواة.</td></tr><tr><td><span class="inline-code">&gt;</span></td><td>Greater than</td><td>أكبر من.</td></tr><tr><td><span class="inline-code">&lt;</span></td><td>Less than</td><td>أقل من.</td></tr><tr><td><span class="inline-code">&gt;=</span></td><td>Greater than or equal</td><td>أكبر من أو يساوي.</td></tr><tr><td><span class="inline-code">&lt;=</span></td><td>Less than or equal</td><td>أقل من أو يساوي.</td></tr><tr><td><span class="inline-code">===</span></td><td>Identical</td><td>نفس القيمة ونفس نوع البيانات.</td></tr><tr><td><span class="inline-code">!==</span></td><td>Not identical</td><td>اختلاف في القيمة أو نوع البيانات.</td></tr></tbody></table></div>
+        <div class="warning-box"><strong>لا تخلط بين الإسناد والمقارنة:</strong> <span class="inline-code">=</span> لإسناد قيمة، و<span class="inline-code">==</span> لمقارنة القيمة، و<span class="inline-code">===</span> للمقارنة الصارمة التي تراعي النوع أيضاً.</div>
+        <h3>5. المعاملات المنطقية <span class="term-en">Logical Operators</span></h3>
+        <p>تُستخدم عند تركيب أكثر من شرط، وتنتج قيمة منطقية <span class="inline-code">TRUE</span> أو <span class="inline-code">FALSE</span>.</p>
+        <div class="table-responsive"><table class="academic-table"><thead><tr><th>المعامل</th><th>المعنى</th><th>متى تكون النتيجة TRUE؟</th><th>مثال مع x=6 و y=4</th></tr></thead><tbody><tr><td><span class="inline-code">and</span> / <span class="inline-code">&amp;&amp;</span></td><td>و (AND)</td><td>عندما يكون الشرطان صحيحين معاً.</td><td><span class="inline-code">(x &gt; 4 &amp;&amp; y &lt; 6)</span> = TRUE</td></tr><tr><td><span class="inline-code">or</span> / <span class="inline-code">||</span></td><td>أو (OR)</td><td>عندما يكون شرط واحد على الأقل صحيحاً.</td><td><span class="inline-code">(x &gt; 5 || y &lt; 3)</span> = TRUE</td></tr><tr><td><span class="inline-code">!</span></td><td>نفي (NOT)</td><td>تعكس القيمة المنطقية للشرط.</td><td><span class="inline-code">!(x &gt; y)</span> = FALSE</td></tr></tbody></table></div>
+        <div class="code-wrap"><div class="code-head"><span>مثال المعاملات المنطقية</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+$x = 6;
+$y = 4;
+
+var_dump($x &gt; 5 and $y &lt; 3);  // false
+var_dump($x &gt; 4 && $y &lt; 6);  // true
+var_dump($x &gt; 5 or $y &lt; 3);   // true
+var_dump($x &gt; 7 || $y &lt; 2);  // false
+var_dump(!($x &gt; $y));          // false
+?&gt;</code></pre></div>
+        <h3>6. معامل منع عرض الخطأ <span class="term-en">Error Control Operator @</span></h3>
+        <p>يعرض المصدر المعامل <span class="inline-code">@</span> قبل التعبير لمحاولة منع ظهور رسالة الخطأ التشخيصية الناتجة عن هذا التعبير للمستخدم.</p>
+        <div class="code-wrap"><div class="code-head"><span>الصيغة العامة</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+$value = @file('optional-file.txt');
+?&gt;</code></pre></div>
+        <div class="danger-box"><strong>تنبيه برمجي وأمني:</strong> إخفاء رسالة الخطأ لا يعالج سبب المشكلة. كما أن المعامل <span class="inline-code">@</span> لا يمنع كل أنواع الأخطاء ولا يلغي بالضرورة عمل معالج أخطاء مخصص. لا تستخدمه لإخفاء الأعطال في التطبيق؛ افحص الحالة، وتعامل مع النتيجة، وسجّل الأخطاء في بيئة الخادم بصورة مناسبة. المثال الوارد في المحاضرة يستخدم <span class="inline-code">@$x = 10 / 0;</span>، وهو مثال تعليمي قد لا يتصرف كما يتوقع القارئ في بيئات PHP الحديثة؛ لذلك استخدمته هنا لشرح الفكرة فقط لا كنمط موصى به. <a href="https://www.php.net/manual/en/language.operators.errorcontrol.php" target="_blank" rel="noopener">وثائق معامل منع عرض الخطأ</a>.</div>
+        <div class="source-ref">مرجع PDF: الصفحات 19–22. تم ضبط ترتيب رموز المقارنة وفق صيغ PHP الصحيحة؛ لأن استخراج النص من ملف PDF قلب اتجاه بعض الرموز.</div>
+      </section>
+
+      <section id="lab">
+        <span class="section-tag">تطبيق عملي</span>
+        <h2>🧪 المختبر التطبيقي: اختبر فهمك للشفرة</h2>
+        <p>اقرأ كل موقف وحدد الإجابة. بعد الاختيار ستظهر لك النتيجة وسببها، ثم يمكنك الانتقال إلى السيناريو التالي.</p>
+        <div class="simulator-box">
+          <h4 id="sim-title">الحالة التطبيقية 1 من 5</h4>
+          <p id="sim-text" style="font-weight:600;color:var(--blue)"></p>
+          <div class="sim-options" id="sim-options"></div>
+          <div class="sim-feedback" id="sim-feedback"></div>
+          <button class="quiz-btn" id="sim-next" style="display:none">الحالة التالية ←</button>
+        </div>
+        <h3>تطبيق ملف variables.php الوارد في نهاية الفصل الثالث</h3>
+        <p>يطلب المصدر تعريف أربعة متغيرات بقيم متنوعة، ثم استخدام <span class="inline-code">gettype()</span> للتعرف على نوع كل قيمة وطباعة النتائج في جدول HTML.</p>
+        <div class="code-wrap"><div class="code-head"><span>variables.php — إعادة كتابة سليمة للمثال التدريبي</span><button class="copy-code">نسخ</button></div><pre><code>&lt;?php
+$a = 'PHP';
+$b = 40;
+$c = 25.32;
+$d = true;
+?&gt;
+&lt;table border="1" dir="ltr"&gt;
+    &lt;tr&gt;&lt;th&gt;Variable&lt;/th&gt;&lt;th&gt;Type&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;$a&lt;/td&gt;&lt;td&gt;&lt;?= gettype($a) ?&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;$b&lt;/td&gt;&lt;td&gt;&lt;?= gettype($b) ?&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;$c&lt;/td&gt;&lt;td&gt;&lt;?= gettype($c) ?&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;$d&lt;/td&gt;&lt;td&gt;&lt;?= gettype($d) ?&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre></div>
+        <div class="info-box"><h4>لماذا أعدنا تنسيق المثال؟</h4><p style="margin:0">النص المستخرج من الـPDF يحتوي تشويشاً في بعض الرموز بسبب اتجاه العربية والشفرة اللاتينية. لذلك أعيدت كتابة المثال بصيغة سليمة مع الحفاظ على المتغيرات والقيم والفكرة التعليمية: تعريف أربعة متغيرات ثم عرض النوع بواسطة <span class="inline-code">gettype()</span>.</p></div>
+        <h3>تمارين التطبيق الواردة في المادة</h3>
+        <ol class="content-list"><li>اكتب برنامجاً يحول المبلغ من الدولار الأمريكي إلى الريال السعودي، مع استخدام سعر الصرف التعليمي الوارد في السؤال: 1 دولار = 3.75 ريال سعودي.</li><li>حدد متى تستخدم المتغيرات ومتى تستخدم الثوابت، مع مثال من برنامج بسيط.</li><li>اشرح الفرق بين <span class="inline-code">=</span> و<span class="inline-code">==</span> و<span class="inline-code">===</span>.</li><li>بيّن كيف تتعامل مع رسائل الخطأ، ولماذا لا يكفي إخفاؤها باستخدام <span class="inline-code">@</span>.</li><li>اكتب صفحة PHP تطبع اسمك داخل HTML، وتضعه في منتصف الصفحة بحجم كبير، كما يطلب سؤال نهاية الفصل الثاني.</li><li>ناقش العبارة: «لا يوجد فرق بين echo وprint» بصيغة صح أو خطأ مع تعليل الإجابة.</li></ol>
+        <div class="warning-box"><strong>تنبيه على التمرين المالي:</strong> سعر 3.75 ريال لكل دولار هو قيمة افتراضية واردة في سؤال المادة، لا سعر صرف حالي أو توصية مالية.</div>
+        <div class="source-ref">مرجع PDF: الصفحة 21 للتطبيق على gettype، والصفحة 22 لأسئلة الفصل الثالث.</div>
+      </section>
+
+      <section id="flashcards">
+        <span class="section-tag">مراجعة المصطلحات</span>
+        <h2>🗂️ بطاقات الاستذكار (Flashcards)</h2>
+        <p>انقر على البطاقة لقلبها وعرض المعنى أو القاعدة. حاول استرجاع التعريف قبل قلبها.</p>
+        <div class="flashcards-grid">
+          <div class="flashcard" role="button" tabindex="0"><div class="flashcard-inner"><div class="flashcard-front">PHP<small>انقر لقلب البطاقة ↺</small></div><div class="flashcard-back">لغة مفتوحة المصدر لتنفيذ منطق تطبيق الويب على الخادم وإرجاع الناتج إلى العميل.</div></div></div>
+          <div class="flashcard" role="button" tabindex="0"><div class="flashcard-inner"><div class="flashcard-front">Server-side<small>انقر لقلب البطاقة ↺</small></div><div class="flashcard-back">تنفيذ الشفرة على الخادم قبل إرسال استجابة الصفحة إلى المتصفح.</div></div></div>
+          <div class="flashcard" role="button" tabindex="0"><div class="flashcard-inner"><div class="flashcard-front">Apache<small>انقر لقلب البطاقة ↺</small></div><div class="flashcard-back">خادم ويب يستقبل طلبات HTTP ويوجه ملفات PHP إلى المحرك ثم يرسل الاستجابة.</div></div></div>
+          <div class="flashcard" role="button" tabindex="0"><div class="flashcard-inner"><div class="flashcard-front">htdocs<small>انقر لقلب البطاقة ↺</small></div><div class="flashcard-back">المجلد الجذر الافتراضي في مثال XAMPP الذي توضع داخله ملفات الموقع المحلية.</div></div></div>
+          <div class="flashcard" role="button" tabindex="0"><div class="flashcard-inner"><div class="flashcard-front">Semicolon ;<small>انقر لقلب البطاقة ↺</small></div><div class="flashcard-back">علامة تنهي معظم تعليمات PHP.</div></div></div>
+          <div class="flashcard" role="button" tabindex="0"><div class="flashcard-inner"><div class="flashcard-front">Variable<small>انقر لقلب البطاقة ↺</small></div><div class="flashcard-back">اسم يبدأ بعلامة $ ويشير إلى قيمة قابلة لإعادة الإسناد.</div></div></div>
+          <div class="flashcard" role="button" tabindex="0"><div class="flashcard-inner"><div class="flashcard-front">Type Casting<small>انقر لقلب البطاقة ↺</small></div><div class="flashcard-back">تحويل قيمة إلى نوع محدد، مثل تحويل float إلى int باستخدام (int).</div></div></div>
+          <div class="flashcard" role="button" tabindex="0"><div class="flashcard-inner"><div class="flashcard-front">Constant<small>انقر لقلب البطاقة ↺</small></div><div class="flashcard-back">معرّف لقيمة ثابتة يعرّف في المثال باستخدام define() دون علامة الدولار.</div></div></div>
+          <div class="flashcard" role="button" tabindex="0"><div class="flashcard-inner"><div class="flashcard-front">Concatenation<small>انقر لقلب البطاقة ↺</small></div><div class="flashcard-back">ربط نصوص باستخدام النقطة (.) لتكوين سلسلة واحدة.</div></div></div>
+          <div class="flashcard" role="button" tabindex="0"><div class="flashcard-inner"><div class="flashcard-front">===<small>انقر لقلب البطاقة ↺</small></div><div class="flashcard-back">مقارنة صارمة تتطلب توافق القيمة ونوع البيانات.</div></div></div>
+          <div class="flashcard" role="button" tabindex="0"><div class="flashcard-inner"><div class="flashcard-front">CLI<small>انقر لقلب البطاقة ↺</small></div><div class="flashcard-back">تشغيل PHP من موجه الأوامر مباشرة دون الحاجة إلى متصفح.</div></div></div>
+          <div class="flashcard" role="button" tabindex="0"><div class="flashcard-inner"><div class="flashcard-front">@ Error Control<small>انقر لقلب البطاقة ↺</small></div><div class="flashcard-back">معامل يكتم تشخيصات التعبير، لكنه لا يصلح الخطأ ولا يغني عن معالجته.</div></div></div>
+        </div>
+      </section>
+
+      <section id="review">
+        <span class="section-tag">أسئلة مقالية ومراجعة</span>
+        <h2>📝 أسئلة المراجعة والتفكير — مع إجابات نموذجية</h2>
+        <p>الأسئلة التالية تجمع بين أسئلة نهاية الفصول في المصدر وأسئلة تفسيرية تساعد على التمييز بين المفاهيم المتقاربة.</p>
+        <div class="accordion-item"><button class="accordion-header"><span>س1: ما الهدف الأساسي من استخدام PHP؟</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>الهدف الأساسي الذي تركز عليه المحاضرة هو إنشاء تطبيقات جهة الخادم (Server-side Applications) لتطوير مواقع وتطبيقات تفاعلية. ينفذ الخادم الشفرة ثم يرسل ناتجاً مثل HTML إلى العميل.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header"><span>س2: اذكر ثلاث مميزات للغة PHP وفق المحاضرة.</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><ul class="content-list"><li>تعمل على أنظمة تشغيل متعددة مثل Windows وLinux وUnix وMac OS X.</li><li>تدعم خوادم ويب متعددة مثل Apache وIIS.</li><li>تتعامل مع أنظمة قواعد بيانات متعددة، وتدعم البرمجة الإجرائية والكائنية.</li></ul></div></div>
+        <div class="accordion-item"><button class="accordion-header"><span>س3: ما المقصود بلغات البرمجة النصية (Scripting Languages)؟</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>وفق تعريف المحاضرة، هي لغات عالية المستوى تُفسر أثناء وقت التشغيل بواسطة برنامج آخر. ومن أمثلتها التي أوردها المصدر PHP وJavaScript وASP وJSP وPerl.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header"><span>س4: أين تحفظ ملفات PHP في مثال XAMPP، وكيف تستدعيها؟</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>تحفظ في <span class="inline-code">C:\xampp\htdocs</span>، ثم تستدعى من المتصفح عبر <span class="inline-code">http://localhost/filename.php</span> بعد تشغيل Apache.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header"><span>س5: لماذا نستخدم الوسوم القياسية &lt;?php ... ?&gt;؟</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>لأنها الصيغة القياسية والأكثر قابلية للتوافق بين بيئات التشغيل. أما بعض الوسوم البديلة الواردة في المادة فقد أصبحت قديمة أو أزيل دعمها.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header"><span>س6: هل يجب إنهاء كل تعليمة PHP بفاصلة منقوطة؟</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>معظم التعليمات تنتهي بفاصلة منقوطة. ويمكن حذفها عن آخر تعليمة قبل وسم إغلاق PHP، كما يمكن في ملفات PHP الخالصة ترك وسم الإغلاق نفسه وعدم كتابته في آخر الملف.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header"><span>س7: ما الفرق بين الاقتباس المفرد والمزدوج؟</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>الاقتباس المفرد يعامل معظم المحتوى كنص حرفي، بينما الاقتباس المزدوج يفسر المتغيرات وتسلسلات خاصة مثل tab. لذلك تختلف نتيجة طباعة <span class="inline-code">'$name'</span> عن <span class="inline-code">"$name"</span>.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header"><span>س8: هل أسماء المتغيرات حساسة لحالة الأحرف؟ اذكر مثالاً.</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>نعم. <span class="inline-code">$number</span> و<span class="inline-code">$Number</span> متغيران مختلفان. ولا تعمم هذه القاعدة على أسماء الدوال، فهي غير حساسة لحالة أحرف ASCII.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header"><span>س9: قارن بين المتغير والثابت.</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>المتغير يبدأ بعلامة الدولار ويمكن تغيير قيمته بإسناد جديد. الثابت لا يسبق اسمه الدولار ويعرّف في مثال المادة باستخدام <span class="inline-code">define()</span>، ولا يُقصد تغيير قيمته أثناء التنفيذ.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header"><span>س10: ما الفرق بين == و=== و= ؟</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><ul class="content-list"><li><span class="inline-code">=</span>: إسناد قيمة.</li><li><span class="inline-code">==</span>: مقارنة مساواة القيمة وفق قواعد التحويل.</li><li><span class="inline-code">===</span>: مقارنة صارمة تشترط تطابق القيمة والنوع.</li></ul></div></div>
+        <div class="accordion-item"><button class="accordion-header"><span>س11: وضح الفرق بين ++$x و $x++.</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>في <span class="inline-code">++$x</span> تتم الزيادة قبل استخدام قيمة التعبير، أما <span class="inline-code">$x++</span> فيستخدم التعبير القيمة الحالية ثم يزيد المتغير بعد ذلك.</p></div></div>
+        <div class="accordion-item"><button class="accordion-header"><span>س12: لماذا لا يُنصح بكتم الأخطاء باستخدام @ بوصفه أسلوباً عاماً؟</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>لأنه يخفي التشخيص ولا يعالج السبب، وقد يحجب معلومات يحتاجها المطور لتصحيح المشكلة. ينبغي فحص النتيجة ومعالجة الحالة وتسجيل الأخطاء بدلاً من إخفائها.</p></div></div>
+      </section>
+
+      <section id="quiz">
+        <span class="section-tag">التقييم الذاتي الشامل</span>
+        <h2>✅ الاختبار التقييمي للمحاضرة الأولى</h2>
+        <p>اختبر استيعابك للمفاهيم الأساسية. اختر إجابة واحدة لكل سؤال، ثم اضغط «احسب النتيجة» لمراجعة الإجابات والتفسيرات.</p>
+        <div class="quiz-container" id="quiz-app"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="site-footer"></div>
+  <button class="back-top" id="backTop" aria-label="العودة إلى أعلى الصفحة">↑</button>
+  <script src="../components/footer.js"></script>
+
+  <script>
+    // Theme, bookmark and reading controls
+    const body = document.body;
+    const themeBtn = document.getElementById('themeToggleBtn');
+    // Storage may be restricted for local file:// pages in some browsers.
+    const safeStorage = { get(key){ try { return localStorage.getItem(key); } catch(e) { return null; } }, set(key,value){ try { localStorage.setItem(key,value); } catch(e) { /* page remains usable without persistence */ } } };
+    const storedTheme = safeStorage.get('secod-php-theme');
+    if (storedTheme === 'dark') body.classList.add('dark-mode');
+    if (storedTheme === 'reading') body.classList.add('reading-mode');
+    function refreshThemeLabel(){
+      themeBtn.innerHTML = body.classList.contains('dark-mode') ? '☀️ <span>الوضع الفاتح</span>' : '🌙 <span>الوضع الليلي</span>';
+    }
+    refreshThemeLabel();
+    themeBtn.addEventListener('click',()=>{
+      body.classList.remove('reading-mode');
+      body.classList.toggle('dark-mode');
+      safeStorage.set('secod-php-theme',body.classList.contains('dark-mode')?'dark':'light');
+      refreshThemeLabel();
+    });
+    document.getElementById('readingBtn').addEventListener('click',e=>{
+      body.classList.remove('dark-mode'); body.classList.toggle('reading-mode');
+      safeStorage.set('secod-php-theme',body.classList.contains('reading-mode')?'reading':'light');
+      e.currentTarget.classList.toggle('active',body.classList.contains('reading-mode')); refreshThemeLabel();
+    });
+    let fontLarge = false;
+    document.getElementById('fontBtn').addEventListener('click',()=>{fontLarge=!fontLarge;document.documentElement.style.setProperty('--text-size',fontLarge?'18px':'16px');});
+    document.getElementById('fullscreenBtn').addEventListener('click',()=>{if(!document.fullscreenElement){document.documentElement.requestFullscreen?.()}else{document.exitFullscreen?.()}});
+    const bookmarkBtn=document.getElementById('bookmarkBtn');
+    if(safeStorage.get('secod-php-bookmark')==='1'){bookmarkBtn.textContent='★ محفوظ';bookmarkBtn.classList.add('active')}
+    bookmarkBtn.addEventListener('click',()=>{const saved=safeStorage.get('secod-php-bookmark')==='1';safeStorage.set('secod-php-bookmark',saved?'0':'1');bookmarkBtn.textContent=saved?'☆ حفظ':'★ محفوظ';bookmarkBtn.classList.toggle('active',!saved)});
+    document.getElementById('shareBtn').addEventListener('click',async()=>{
+      const shareData={title:document.title,text:'المحاضرة الأولى: مدخل إلى PHP وأساسياتها',url:location.href};
+      try{if(navigator.share){await navigator.share(shareData)}else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);alert('تم نسخ رابط الصفحة.')}}catch(err){/* user cancelled sharing */}
+    });
+
+    // Copy code blocks
+    document.querySelectorAll('.copy-code').forEach(btn=>btn.addEventListener('click',async()=>{
+      const code=btn.closest('.code-wrap').querySelector('code').innerText;
+      try{await navigator.clipboard.writeText(code);const old=btn.textContent;btn.textContent='تم النسخ ✓';setTimeout(()=>btn.textContent=old,1300)}
+      catch(e){btn.textContent='تعذر النسخ';setTimeout(()=>btn.textContent='نسخ',1300)}
+    }));
+
+    // Accordion controls
+    document.querySelectorAll('.accordion-header').forEach(btn=>btn.addEventListener('click',()=>btn.closest('.accordion-item').classList.toggle('open')));
+
+    // Flashcards keyboard and pointer support
+    document.querySelectorAll('.flashcard').forEach(card=>{
+      card.addEventListener('click',()=>card.classList.toggle('flipped'));
+      card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.classList.toggle('flipped')}});
+    });
+
+    // Reading progress, active TOC and back-to-top
+    const progressFill=document.getElementById('secodReadingProgressFill');
+    const backTop=document.getElementById('backTop');
+    const tocLinks=[...document.querySelectorAll('#toc-list a')];
+    const sections=tocLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    function updateScroll(){
+      const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+      progressFill.style.width=(scrollable>0?(window.scrollY/scrollable)*100:0)+'%';
+      backTop.style.display=window.scrollY>500?'block':'none';
+      let current='';
+      sections.forEach(s=>{if(window.scrollY>=s.offsetTop-145)current=s.id});
+      tocLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current));
+    }
+    window.addEventListener('scroll',updateScroll,{passive:true});updateScroll();
+    backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+    // Interactive practical lab
+    const scenarios=[
+      {q:'أرسل مستخدم طلباً إلى ملف login.php. أي مكوّن ينفذ تعليمات PHP قبل إعادة الصفحة؟',opts:['المتصفح','محرك PHP على الخادم','لوحة المفاتيح','ملف CSS'],a:1,why:'تعليمات PHP تنفذ على الخادم بواسطة محرك PHP، ثم يرسل الخادم الناتج إلى المتصفح.'},
+      {q:'أين تحفظ test.php في بيئة XAMPP الافتراضية التي تستخدمها المحاضرة؟',opts:['C:\\Windows','C:\\xampp\\htdocs','C:\\Program Files\\Browser','داخل مجلد الصور'],a:1,why:'htdocs هو مجلد الجذر الافتراضي في المثال، ويمكن الوصول إلى الملف عبر localhost.'},
+      {q:'أي وسم ينبغي استخدامه في ملف PHP حديث لضمان أفضل توافق؟',opts:['&lt;% ... %&gt;','&lt;script language="php"&gt;','&lt;?php ... ?&gt;','&lt;? ... ?&gt; دائماً'],a:2,why:'الوسم القياسي &lt;?php هو الخيار الموصى به. وسوم ASP وScript أزيلت، والوسوم القصيرة تعتمد على الإعداد.'},
+      {q:'إذا كانت قيمة $value3 تساوي 30.38، فما الناتج عند تنفيذ (int)$value3؟',opts:['30.38','31','30','خطأ في كل الحالات'],a:2,why:'التحويل إلى int يزيل الجزء العشري في المثال، فتكون القيمة 30.'},
+      {q:'ما الفرق بين $x++ و ++$x داخل تعبير؟',opts:['لا يوجد فرق في أي سياق','الأولى تستخدم القيمة ثم تزيدها، والثانية تزيدها قبل الاستخدام','الأولى تنقص، والثانية تزيد','كلتاهما تقارن القيم'],a:1,why:'Post-increment يعيد القيمة السابقة داخل التعبير ثم يزيد، أما Pre-increment فيزيد أولاً ثم يعيد القيمة الجديدة.'}
+    ];
+    let simIndex=0,simAnswered=false;
+    const simTitle=document.getElementById('sim-title'),simText=document.getElementById('sim-text'),simOptions=document.getElementById('sim-options'),simFeedback=document.getElementById('sim-feedback'),simNext=document.getElementById('sim-next');
+    function loadScenario(){const s=scenarios[simIndex];simTitle.textContent=`الحالة التطبيقية ${simIndex+1} من ${scenarios.length}`;simText.textContent=s.q;simOptions.innerHTML='';simFeedback.style.display='none';simNext.style.display='none';simAnswered=false;s.opts.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='sim-btn';b.innerHTML=o;b.addEventListener('click',()=>answerScenario(i));simOptions.appendChild(b)})}
+    function answerScenario(choice){if(simAnswered)return;simAnswered=true;const s=scenarios[simIndex];const buttons=[...simOptions.querySelectorAll('button')];buttons.forEach((b,i)=>{b.disabled=true;if(i===s.a){b.style.borderColor='var(--success)';b.style.background='var(--success-bg)'}else if(i===choice){b.style.borderColor='var(--danger)';b.style.background='var(--danger-bg)'}});simFeedback.style.display='block';simFeedback.style.background=choice===s.a?'var(--success-bg)':'var(--danger-bg)';simFeedback.style.border='1px solid '+(choice===s.a?'var(--success)':'var(--danger)');simFeedback.innerHTML=(choice===s.a?'✅ إجابة صحيحة. ':'❌ إجابة غير صحيحة. ')+s.why;simNext.style.display='inline-block';simNext.textContent=simIndex===scenarios.length-1?'إعادة المختبر ↺':'الحالة التالية ←'}
+    simNext.addEventListener('click',()=>{simIndex=simIndex===scenarios.length-1?0:simIndex+1;loadScenario()});loadScenario();
+
+    // Final assessment quiz
+    const quizData=[
+      {q:'1. أين تنفذ شفرة PHP في نموذج الويب الذي تشرحه المحاضرة؟',o:['داخل المتصفح فقط','على الخادم بواسطة محرك PHP','داخل ملف CSS','داخل قاعدة البيانات'],a:1,e:'PHP في هذا السياق لغة جهة خادم؛ يرسل الخادم الناتج إلى المتصفح.'},
+      {q:'2. ما وظيفة Apache الأساسية في البيئة الموضحة؟',o:['تخزين المتغيرات','إدارة تصميم CSS','استقبال HTTP وتوجيه ملفات PHP ثم إعادة الاستجابة','ترجمة JavaScript'],a:2,e:'Apache يستقبل الطلب ويوجه ملف PHP إلى المحرك ثم يرسل الاستجابة.'},
+      {q:'3. ما المسار الذي يمثل مجلد الجذر في مثال XAMPP؟',o:['C:\\xampp\\htdocs','C:\\xampp\\mysql\\bin','C:\\Windows\\System32','C:\\Users\\Public'],a:0,e:'المسار المعتمد في المثال هو C:\\xampp\\htdocs.'},
+      {q:'4. أي صيغة وسوم PHP هي الأكثر توافقاً والمُوصى بها؟',o:['&lt;% ... %&gt;','&lt;script language="php"&gt;','&lt;? ... ?&gt; دائماً','&lt;?php ... ?&gt;'],a:3,e:'الصيغة القياسية هي <?php ... ?>، بينما الوسوم القصيرة تعتمد على الإعداد وبعض البدائل أزيلت.'},
+      {q:'5. ما الرمز المستخدم لتعليق متعدد الأسطر؟',o:['//','/* ... */','# فقط','&lt;!-- ... --&gt; داخل PHP'],a:1,e:'يستخدم /* لبدء التعليق متعدد الأسطر و*/ لإنهائه.'},
+      {q:'6. ما الفرق المتوقع بين طباعة $name داخل اقتباس مفرد ومزدوج؟',o:['كلاهما يفسر المتغير دائماً','المفرد حرفي غالباً والمزدوج يفسر المتغير','المفرد يمنع الطباعة','المزدوج يحذف المتغير'],a:1,e:'الاقتباس المزدوج يتيح إدراج قيمة المتغير داخل السلسلة؛ والمفرد يعاملها كنص حرفي غالباً.'},
+      {q:'7. أي اسم متغير مما يلي صحيح؟',o:['$2name','$first name','$_name','$-name'],a:2,e:'يمكن أن يبدأ الاسم بحرف أو شرطة سفلية، ولا يبدأ برقم أو يحتوي مسافة.'},
+      {q:'8. ما نوع القيمة 25.32؟',o:['int','float','boolean','NULL'],a:1,e:'هي قيمة عددية ذات جزء عشري، فتكون float.'},
+      {q:'9. أي صيغة تعرّف ثابتاً وفق المثال في المحاضرة؟',o:['$define YEAR = 1430;','define(\'YEAR\', 1430);','const $YEAR = 1430;','YEAR := 1430;'],a:1,e:'يعرض المصدر define() لتعريف الثابت دون علامة الدولار.'},
+      {q:'10. ماذا تعني المقارنة === ؟',o:['إسناد قيمة','مساواة القيمة فقط مع تجاهل النوع','تطابق القيمة ونوع البيانات','عدم مساواة'],a:2,e:'المعامل === مقارنة صارمة تراعي القيمة ونوع البيانات.'},
+      {q:'11. ما قيمة 10 % 3 ؟',o:['3','1','0','10'],a:1,e:'المعامل % يعيد باقي القسمة؛ وباقي قسمة 10 على 3 هو 1.'},
+      {q:'12. لماذا لا يُنصح باستخدام @ لإخفاء كل الأخطاء؟',o:['لأنه يزيد سرعة الإنترنت','لأنه يصلح الخطأ تلقائياً','لأنه قد يخفي التشخيص دون معالجة السبب','لأنه يعرّف الثوابت'],a:2,e:'كتم الرسائل لا يعالج السبب؛ الأفضل فحص النتيجة ومعالجة الحالة وتسجيل الخطأ.'}
+    ];
+    const quizApp=document.getElementById('quiz-app');
+    function renderQuiz(){
+      quizApp.innerHTML='';
+      quizData.forEach((q,qi)=>{
+        const wrap=document.createElement('div');wrap.className='quiz-question';wrap.dataset.q=qi;
+        const title=document.createElement('h4');title.textContent=q.q;wrap.appendChild(title);
+        const opts=document.createElement('div');opts.className='quiz-options';
+        q.o.forEach((option,oi)=>{const b=document.createElement('button');b.type='button';b.className='quiz-option';b.innerHTML=option;b.addEventListener('click',()=>{if(wrap.classList.contains('answered'))return;opts.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');wrap.dataset.choice=oi});opts.appendChild(b)});
+        wrap.appendChild(opts);const explanation=document.createElement('div');explanation.className='quiz-explanation';explanation.textContent=q.e;wrap.appendChild(explanation);quizApp.appendChild(wrap);
+      });
+      const actions=document.createElement('div');actions.style.marginTop='15px';actions.innerHTML='<button type="button" class="quiz-btn" id="gradeQuiz">احسب النتيجة</button> <button type="button" class="quiz-btn" id="resetQuiz" style="background:#64748b">إعادة المحاولة</button><div class="quiz-result" id="quizResult" aria-live="polite"></div>';quizApp.appendChild(actions);
+      document.getElementById('gradeQuiz').addEventListener('click',gradeQuiz);document.getElementById('resetQuiz').addEventListener('click',renderQuiz);
+    }
+    function gradeQuiz(){let score=0,answered=0;quizApp.querySelectorAll('.quiz-question').forEach((wrap,i)=>{const choice=Number(wrap.dataset.choice);const has=Number.isInteger(choice);if(has)answered++;wrap.classList.add('answered');const buttons=wrap.querySelectorAll('.quiz-option');buttons.forEach((b,j)=>{b.disabled=true;if(j===quizData[i].a)b.classList.add('correct');if(has&&j===choice&&choice!==quizData[i].a)b.classList.add('wrong')});if(has&&choice===quizData[i].a)score++});const result=document.getElementById('quizResult');result.style.display='block';result.innerHTML=`نتيجتك: ${score} من ${quizData.length} — أجبت عن ${answered} سؤالاً.<br><span style="font-weight:500;color:var(--muted)">${score===quizData.length?'إتقان كامل للمفاهيم المختبرة.':score>=9?'استيعاب جيد؛ راجع الأسئلة التي أخطأت فيها.':score>=6?'مستوى متوسط؛ أعد مراجعة أقسام المتغيرات والمعاملات.':'أعد دراسة الفصول ثم حاول مرة أخرى.'}</span>`}
+    renderQuiz();
+  </script>
+</body>
+</html>

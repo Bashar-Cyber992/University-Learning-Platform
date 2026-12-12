@@ -23,7 +23,7 @@
         if (course !== "") return true;
 
         const path = window.location.pathname || "";
-        return /[\/\\](Software-Development-Fundamentals|Security-Software-Design|Cloud-Computing|IT-Project-Management|Digital-Forensics|Systems-Analysis-and-Design)[\/\\]/i.test(path);
+        return /[\/\\](Software-Development-Fundamentals|Security-Software-Design|Cloud-Computing|IT-Project-Management|Digital-Forensics|Systems-Analysis-and-Design|Web-Security-and-Development)[\/\\]/i.test(path);
     }
 
     function resolveRelativeUrl(targetPath) {

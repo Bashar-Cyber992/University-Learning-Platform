@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحاضرة الثانية: مهنة الطب الشرعي الرقمي وتاريخه | البحث الجنائي والتحري الرقمي | SECOD</title>
+    <!-- Favicon Suite -->
+    <link rel="icon" type="image/x-icon" href="../assets/brand/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/brand/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/favicon/apple-touch-icon.png">
+
+    <!-- Fonts: IBM Plex Sans Arabic + Inter with Cairo Fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body data-course="digital-forensics-investigation">
+
+    <!-- الشريط العلوي ومسار التنقل -->
+    <!-- ==============================================================================
+         SECOD INTERACTIVE LECTURE HEADER EXPERIENCE
+         Brand: SECOD — Understand. Learn. Apply.
+         Component: Platform Navigation Layer + Editorial Hero + Cyber Visual + Action Bar
+         ============================================================================== -->
+    <div class="secod-lecture-experience" id="secodLectureExperience">
+        
+        <!-- Platform Navigation Spacer (Zero CLS on sticky scroll) -->
+        <div class="secod-platform-nav-spacer" id="secodNavSpacer"></div>
+
+        <!-- Layer A: Platform Navigation Layer (Sticky / Smart Scroll) -->
+        <nav class="secod-platform-nav" id="secodPlatformNav" aria-label="شريط تنقل المنصة والمحاضرة">
+            <div class="secod-platform-nav-inner">
+                <!-- Brand & Breadcrumb Navigation -->
+                <div class="secod-nav-identity">
+                    <a href="../index.html" class="secod-nav-brand" title="الرئيسية | SECOD Platform">
+                        <img src="../assets/brand/logo/secod-logo-dark.png" alt="SECOD Logo" class="secod-nav-logo">
+                        <span>SECOD</span>
+                    </a>
+                    <span class="secod-nav-sep">/</span>
+                    <div class="secod-nav-breadcrumbs">
+                        <a href="index.html" class="secod-nav-course-link">
+                            <span>🔍</span>
+                            <span>البحث الجنائي والتحري الرقمي</span>
+                        </a>
+                        <span class="secod-nav-sep">/</span>
+                        <span class="secod-nav-current">المحاضرة 02</span>
+                    </div>
+                    <!-- Compact title shown while scrolling sticky -->
+                    <span class="secod-nav-sticky-title">المحاضرة الثانية: مهنة الطب الشرعي الرقمي وتاريخه</span>
+                </div>
+
+                <!-- Lecture Action Bar & View Controls -->
+                <div class="secod-nav-actions">
+                    <button type="button" class="secod-nav-btn secod-tooltip" id="secodBookmarkBtn" data-tooltip="حفظ المحاضرة في المفضلة" aria-label="حفظ في المفضلة">
+                        <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+                        <span>حفظ</span>
+                    </button>
+                    <button type="button" class="secod-nav-btn secod-tooltip" id="secodShareBtn" data-tooltip="مشاركة رابط المحاضرة" aria-label="مشاركة المحاضرة">
+                        <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+                        <span>مشاركة</span>
+                    </button>
+                    <button type="button" class="secod-nav-btn secod-tooltip" id="secodFontBtn" data-tooltip="تكبير أو تصغير الخط" aria-label="تغيير حجم الخط">
+                        <svg viewBox="0 0 24 24"><path d="M2.5 4v3h5v12h3V7h5V4h-13zm19 5h-9v3h3v7h3v-7h3V9z"/></svg>
+                        <span>الخط</span>
+                    </button>
+                    <button type="button" class="secod-nav-btn secod-tooltip" id="secodReadingBtn" data-tooltip="وضع القراءة الهادئ المريح" aria-label="وضع القراءة">
+                        <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                        <span>قراءة</span>
+                    </button>
+                    <button type="button" class="secod-nav-btn secod-nav-btn-icon-only secod-tooltip" id="secodFullscreenBtn" data-tooltip="ملء الشاشة" aria-label="ملء الشاشة">
+                        <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+                    </button>
+                    <!-- Theme Toggle Compatible with Platform Engine -->
+                    <button type="button" class="theme-toggle-btn secod-nav-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="تبديل مظهر المنصة">
+                        <span id="themeIcon">🌙</span> <span id="themeText">الوضع الليلي</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Layer G: Reading Progress System (Content-Aware) -->
+            <div class="secod-reading-progress-track" aria-hidden="true">
+                <div class="secod-reading-progress-fill" id="secodReadingProgressFill"></div>
+            </div>
+        </nav>
+
+        <!-- Layer B: Interactive Lecture Hero (Editorial Layout) -->
+        <header class="secod-lecture-hero">
+            <!-- Subtle Watermark Numeral -->
+            <div class="secod-hero-watermark" aria-hidden="true">02</div>
+
+            <div class="secod-hero-container">
+                <!-- Information Column (Right in RTL) -->
+                <div class="secod-hero-info">
+                    <!-- Badges -->
+                    <div class="secod-hero-badges">
+                        <span class="secod-badge-course">🔍 DIGITAL FORENSICS &amp; INVESTIGATION</span>
+                        <span class="secod-badge-lecture-num">LECTURE 02</span>
+                        <span class="secod-badge-verified">🛡️ معتمد أكاديمياً</span>
+                    </div>
+
+                    <!-- Main Arabic Title -->
+                    <h1 class="secod-hero-title-ar">المحاضرة الثانية: مهنة الطب الشرعي الرقمي وتاريخه</h1>
+
+                    <!-- Technical English Title -->
+                    <div class="secod-hero-title-en">Digital Forensics Profession, History, Legal Frameworks &amp; Sector Investigations</div>
+
+                    <!-- Editorial Description -->
+                    <p class="secod-hero-desc">دراسة شاملة لماهية مهنة الأدلة الجنائية الرقمية وتمييزها عن استعادة البيانات، مثلث التحقيقات (<span class="term-en">Investigations Triad</span>)، التطور التاريخي والتشريعي والمعايير الدولية (<span class="term-en">ISO 27037</span>)، الأطر القانونية والسوابق القضائية، والفرق بين تحقيقات القطاع العام والقطاع الخاص وأخلاقيات السلوك المهني.</p>
+
+                    <!-- Layer D: Academic Context Layer -->
+                    <div class="secod-academic-strip">
+                        <div class="secod-meta-card">
+                            <span class="secod-meta-icon">👨‍🏫</span>
+                            <span class="secod-meta-label">المقرر:</span>
+                            <span class="secod-meta-value">البحث الجنائي والتحري الرقمي</span>
+                        </div>
+                        <div class="secod-meta-card">
+                            <span class="secod-meta-icon">👥</span>
+                            <span class="secod-meta-label">القسم:</span>
+                            <span class="secod-meta-value">الأمن السيبراني والشبكات • تكنولوجيا المعلومات</span>
+                        </div>
+                        <div class="secod-meta-card">
+                            <span class="secod-meta-icon">📑</span>
+                            <span class="secod-meta-label">المصدر:</span>
+                            <span class="secod-meta-value">Guide to Computer Forensics &amp; Investigations (Cengage)</span>
+                        </div>
+                    </div>
+
+                    <!-- Layer E: Key Concept Experience (Core Insight Accordion) -->
+                    <div class="secod-key-concept-container">
+                        <div class="secod-key-concept-card">
+                            <button type="button" class="secod-key-concept-header" aria-expanded="false" aria-controls="keyConceptBody-02">
+                                <span class="secod-key-concept-badge">⚡ KEY CONCEPT</span>
+                                <span class="secod-key-concept-title">الجوهر القانوني والتقني: «الأدلة الجنائية الرقمية لا تكتفي باستعادة الملفات؛ بل تحافظ على سلامتها وتثبت مصدرها للمحكمة...»</span>
+                                <span class="secod-key-concept-trigger">
+                                    <span>تفاصيل</span>
+                                    <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                                </span>
+                            </button>
+                            <div class="secod-key-concept-body" id="keyConceptBody-02">
+                                «الفارق الجوهري بين استعادة البيانات (<span class="term-en">Data Recovery</span>) والأدلة الجنائية الرقمية (<span class="term-en">Digital Forensics</span>) هو أن الاستعادة تهدف لإنقاذ الملفات المفقودة لإعادة استخدامها، بينما الطب الشرعي الرقمي يجمع البيانات المشبوهة بأسلوب آمن محكم، ويفحصها لتحديد مصدرها ومحتواها، ويقدّمها كدليل مقبول قانونياً أمام القضاء مع الحفاظ الصارم على سلسلة الحيازة وسلامة الدليل!»
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layer C: Interactive Cyber Visual Column -->
+                <div class="secod-cyber-visual-col">
+                    <div class="secod-cyber-card" id="secodCyberCard">
+                        <div class="secod-cyber-ambient-glow" aria-hidden="true"></div>
+                        <svg class="secod-cyber-svg" viewBox="0 0 460 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="forensicGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#00F6E4" stop-opacity="0.22"/>
+                                    <stop offset="100%" stop-color="#00F6E4" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <g opacity="0.12">
+                                <path d="M40 0V340M120 0V340M200 0V340M280 0V340M360 0V340M420 0V340" stroke="#00F6E4" stroke-width="1" stroke-dasharray="4 6"/>
+                                <path d="M0 60H460M0 130H460M0 200H460M0 270H460" stroke="#00F6E4" stroke-width="1" stroke-dasharray="4 6"/>
+                            </g>
+                            <circle cx="230" cy="160" r="115" fill="url(#forensicGlow)"/>
+                            <!-- Investigations Triad Visualization -->
+                            <polygon points="230,52 105,235 355,235" fill="rgba(7, 26, 43, 0.88)" stroke="#00F6E4" stroke-width="2"/>
+                            <circle cx="230" cy="52" r="7" fill="#00F6E4"/>
+                            <circle cx="105" cy="235" r="7" fill="#2563EB"/>
+                            <circle cx="355" cy="235" r="7" fill="#16A34A"/>
+                            <!-- Central Shield / Evidence Node -->
+                            <rect x="172" y="135" width="116" height="58" rx="8" fill="#001C32" stroke="#00F6E4" stroke-width="1.4"/>
+                            <text x="230" y="159" text-anchor="middle" fill="#00F6E4" font-family="'Inter', monospace" font-size="9.5" font-weight="700">INVESTIGATIONS</text>
+                            <text x="230" y="177" text-anchor="middle" fill="#FFFFFF" font-family="'Inter', monospace" font-size="10" font-weight="700">TRIAD // ISO 27037</text>
+                            <!-- Vertex Labels -->
+                            <text x="230" y="36" text-anchor="middle" fill="#E2E8F0" font-family="'Inter', monospace" font-size="9" font-weight="600">VULNERABILITY &amp; RISK MGMT</text>
+                            <text x="85" y="256" text-anchor="middle" fill="#93C5FD" font-family="'Inter', monospace" font-size="8.5" font-weight="600">INTRUSION &amp; IR</text>
+                            <text x="375" y="256" text-anchor="middle" fill="#86EFAC" font-family="'Inter', monospace" font-size="8.5" font-weight="600">DIGITAL FORENSICS</text>
+                            <!-- Bottom Pulse Line -->
+                            <path class="secod-trace-pulse" d="M60 285H180L210 310H300L330 285H400" stroke="#00F6E4" stroke-width="2" fill="none"/>
+                            <circle cx="180" cy="285" r="5" fill="#001C32" stroke="#00F6E4" stroke-width="2"/>
+                            <circle cx="210" cy="310" r="5" fill="#001C32" stroke="#2563EB" stroke-width="2"/>
+                            <circle cx="300" cy="310" r="5" fill="#001C32" stroke="#2563EB" stroke-width="2"/>
+                            <circle cx="330" cy="285" r="5" fill="#001C32" stroke="#16A34A" stroke-width="2"/>
+                        </svg>
+                        <div class="secod-visual-status-pill">
+                            <span class="secod-live-dot"></span>
+                            <span>CHAIN OF CUSTODY // EVIDENCE VERIFIED</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Layer I: Lecture Navigation Strip -->
+        <div class="secod-lecture-nav-strip">
+            <div class="secod-lecture-nav-inner">
+                <a href="Lecture-01.html" class="secod-nav-step-link"><span>→ المحاضرة السابقة (01)</span></a>
+                <a href="index.html" class="secod-nav-step-link">
+                    <span>📚 فهرس مقرر البحث الجنائي والتحري الرقمي</span>
+                </a>
+                <span class="secod-nav-step-link disabled" aria-disabled="true"><span>المحاضرة التالية →</span></span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="container">
+        <!-- الفهرس الجانبي -->
+        <aside class="sidebar">
+            <h3>📑 فهرس المحاضرة</h3>
+            <ul id="toc-list">
+                <li><a href="#intro-objectives">0. المقدمة والأهداف التعليمية</a></li>
+                <li><a href="#topic-1">1. ماهية المهنة واستعادة البيانات</a></li>
+                <li><a href="#topic-2">2. مثلث التحقيقات (Triad)</a></li>
+                <li><a href="#topic-3">3. نبذة تاريخية وتطور الأدوات</a></li>
+                <li><a href="#topic-4">4. التعديل الرابع والسوابق القضائية</a></li>
+                <li><a href="#topic-5">5. تحقيقات القطاع العام وإنفاذ القانون</a></li>
+                <li><a href="#topic-6">6. تحقيقات القطاع الخاص والسياسات</a></li>
+                <li><a href="#topic-7">7. السلوك المهني وأخلاقيات المحقق</a></li>
+                <li><a href="#practical-lab">8. المختبر التفاعلي والسيناريوهات</a></li>
+                <li><a href="#tools-references">9. الأدوات والقاموس والمراجع</a></li>
+                <li><a href="#comprehensive-review">10. بنك الأسئلة والملخص الشامل</a></li>
+                <li><a href="#flashcards">11. بطاقات الاستذكار (12 بطاقة)</a></li>
+                <li><a href="#quiz">12. الكوز التقييمي (10 أسئلة)</a></li>
+            </ul>
+        </aside>
+
+        <!-- المحتوى التعليمي الرئيسي -->
+        <main class="content-area">
+
+            <!-- 0. المقدمة والأهداف -->
+            <section id="intro-objectives">
+                <span class="section-tag">مدخل المحاضرة التأسيسي</span>
+                <h2>🚀 0. المقدمة العامة، المحاور الرئيسية، وأهداف التعلم</h2>
+
+                <div class="info-box">
+                    <h4>🎓 مدخل المحاضرة: لماذا يُعد الطب الشرعي الرقمي ركيزة العدالة الحديثة؟</h4>
+                    <p>في عصر تعتمد فيه المعاملات المالية، والاتصالات، وإدارة المؤسسات، وحتى الجرائم التقليدية على الحواسيب والهواتف الذكية والشبكات، لم يعد مسرح الجريمة مقتصراً على الآثار المادية كالبصمات أو الوثائق الورقية؛ بل أصبح كل جهاز رقمي <strong>صندوقاً أسود</strong> يوثق تحركات المستخدم، واتصالاته، وملفاته المحذوفة، وسجلات دخوله.</p>
+                    <p style="margin-bottom:0;">تهدف هذه المحاضرة إلى تأسيس فهم أكاديمي وعملي رصين لمهنة <strong>الأدلة الجنائية الرقمية (<span class="term-en">Digital Forensics</span>)</strong>؛ بدءاً من تعريف مهام المحقق وتمييز عمله عن استعادة البيانات التقليدية، مروراً بموقعه ضمن منظومة الأمن السيبراني (مثلث التحقيقات) وتاريخ تطوره التشريعي والتقني، وصولاً إلى الفروق الجوهرية بين تحقيقات القطاع العام والقطاع الخاص، وأخلاقيات السلوك المهني التي تمنح الدليل الرقمي مصداقيته أمام المحاكم.</p>
+                </div>
+
+                <h3>🔄 مستكشف المحاور السبعة المترابطة في المحاضرة</h3>
+                <p>تتدرج هذه المحاضرة عبر سبعة محاور علمية متكاملة تنقلك من المفهوم العام إلى الممارسة القانونية والمهنية الدقيقة:</p>
+
+                <div class="stages-stepper" id="lifecycle-stepper">
+                    <button class="stage-btn active" onclick="showLifecycleStage(0, this)">1. ماهية المهنة</button>
+                    <button class="stage-btn" onclick="showLifecycleStage(1, this)">2. مثلث التحقيقات</button>
+                    <button class="stage-btn" onclick="showLifecycleStage(2, this)">3. التطور التاريخي</button>
+                    <button class="stage-btn" onclick="showLifecycleStage(3, this)">4. الإطار القانوني</button>
+                    <button class="stage-btn" onclick="showLifecycleStage(4, this)">5. القطاع العام</button>
+                    <button class="stage-btn" onclick="showLifecycleStage(5, this)">6. القطاع الخاص</button>
+                    <button class="stage-btn" onclick="showLifecycleStage(6, this)">7. السلوك المهني</button>
+                </div>
+                <div class="stage-panel" id="lifecycle-panel"></div>
+
+                <div class="cards-grid">
+                    <div class="feature-card">
+                        <h4>📋 خريطة موضوعات المحاضرة</h4>
+                        <ol class="content-list" style="margin-bottom:0;">
+                            <li>مفهوم التحقيق في الأجهزة الرقمية والفرق عن <span class="term-en">Data Recovery</span>.</li>
+                            <li>عناصر مثلث التحقيقات (<span class="term-en">The Investigations Triad</span>) وتكامل الأدوار.</li>
+                            <li>المسار التاريخي: القوانين، الوكالات (<span class="term-en">CART/DCFL</span>)، المعايير (<span class="term-en">ISO 27037</span>)، والأدوات.</li>
+                            <li>التعديل الرابع للدستور الأمريكي (<span class="term-en">Fourth Amendment</span>) والسوابق القضائية.</li>
+                            <li>تحقيقات القطاع العام (<span class="term-en">Public-Sector</span>): البلاغ، <span class="term-en">DEFR</span>، <span class="term-en">DES</span>، و<span class="term-en">Affidavit</span>.</li>
+                            <li>تحقيقات القطاع الخاص (<span class="term-en">Private-Sector</span>): <span class="term-en">AUP</span>، لافتات التحذير، <span class="term-en">BYOD</span>، وخط السلطة.</li>
+                            <li>السلوك المهني (<span class="term-en">Professional Conduct</span>): الموضوعية، السرية، والتدريب المستمر.</li>
+                        </ol>
+                    </div>
+                    <div class="feature-card" style="border-top-color: var(--accent);">
+                        <h4>🎯 أهداف المحاضرة (مخرجات التعلم المستهدفة)</h4>
+                        <ol class="content-list" style="margin-bottom:0;">
+                            <li>توضيح الركائز الأربع للتحقيق الجنائي في الأجهزة الرقمية.</li>
+                            <li>التمييز الدقيق بين الأدلة الجنائية الرقمية واستعادة البيانات.</li>
+                            <li>شرح أضلاع مثلث التحقيقات ودور كل فريق داخل المؤسسة.</li>
+                            <li>تتبع المحطات التاريخية والتشريعية والمعيارية لعلم الطب الشرعي الرقمي.</li>
+                            <li>تحليل دور التعديل الرابع والسوابق القضائية (<span class="term-en">Case Law</span>) في قبول الأدلة.</li>
+                            <li>المقارنة الشاملة بين تحقيقات القطاع العام وتحقيقات القطاع الخاص.</li>
+                            <li>تحديد أدوار كل من <span class="term-en">DEFR</span> و<span class="term-en">DES</span> ومتطلبات الإفادة الخطية.</li>
+                            <li>تطبيق ضوابط حماية الشركات من التقاضي عبر السياسات ولافتات التحذير.</li>
+                            <li>الالتزام بمعايير السلوك المهني والموضوعية والسرية للمحقق الرقمي.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. المحور الأول -->
+            <section id="topic-1">
+                <span class="section-tag">المحور الأول — الصفحة 2</span>
+                <h2>🔬 1. الأدلة الجنائية الرقمية والتخصصات الأخرى ذات الصلة</h2>
+
+                <p>يُعرَّف علم <strong>الأدلة الجنائية الرقمية (<span class="term-en">Digital Forensics</span>)</strong> بأنه العلم والتطبيق العملي الذي يجمع بين التقنية والقانون لاستخلاص الحقائق من الوسائط الرقمية. ويشمل التحقيق في الأجهزة الرقمية (<span class="term-en">Investigating digital devices</span>) أربع ركائز أساسية متكاملة:</p>
+
+                <div class="cards-grid">
+                    <div class="feature-card">
+                        <div class="card-badge-num">1</div>
+                        <h4>جمع البيانات بشكل آمن<br><span class="term-en">Collecting data securely</span></h4>
+                        <p>عزل الجهاز أو أخذ صورة جنائية (<span class="term-en">Forensic Image</span>) مطابقة تماماً للأصل دون تعديل أي بت (<span class="term-en">Bit</span>) أو طابع زمني، مع توثيق سلسلة الحيازة (<span class="term-en">Chain of Custody</span>).</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="card-badge-num">2</div>
+                        <h4>فحص البيانات المشبوهة<br><span class="term-en">Examining suspect data</span></h4>
+                        <p>تحليل الملفات، السجلات، والبيانات الوصفية لتحديد تفاصيل حاسمة مثل <strong>المصدر (<span class="term-en">Origin</span>)</strong> و<strong>المحتوى (<span class="term-en">Content</span>)</strong> وتوقيت الإنشاء أو التعديل.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="card-badge-num">3</div>
+                        <h4>تقديم المعلومات إلى المحاكم<br><span class="term-en">Presenting digital information to courts</span></h4>
+                        <p>صياغة النتائج الفنية المعقدة في تقارير واضحة ومحايدة، والشهادة أمام القضاء كشاهد خبير لإثبات موثوقية الدليل وسلامة استخراجه.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="card-badge-num">4</div>
+                        <h4>تطبيق القوانين على الأجهزة الرقمية<br><span class="term-en">Applying laws to digital device practices</span></h4>
+                        <p>ضمان أن جميع إجراءات التفتيش والمصادرة والتحليل تتم ضمن الحدود الدستورية والتشريعية حتى لا يُستبعد الدليل لبطلان الإجراءات.</p>
+                    </div>
+                </div>
+
+                <h3>1.1 التمييز الحاسم: الأدلة الجنائية الرقمية مقابل استعادة البيانات</h3>
+                <p>يخلط الكثيرون بين <strong>الأدلة الجنائية الرقمية (<span class="term-en">Digital Forensics</span>)</strong> و<strong>استعادة البيانات (<span class="term-en">Data Recovery</span>)</strong>. فرغم أن كليهما قد يتعامل مع أقراص صلبة أو ملفات محذوفة، إلا أن الهدف والمنهجية والأثر القانوني مختلفان جذرياً:</p>
+
+                <div class="table-responsive">
+                    <table class="academic-table">
+                        <thead>
+                            <tr>
+                                <th>وجه المقارنة</th>
+                                <th>الأدلة الجنائية الرقمية (<span class="term-en">Digital Forensics</span>)</th>
+                                <th>استعادة البيانات (<span class="term-en">Data Recovery</span>)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>الهدف الأساسي</strong></td>
+                                <td>البحث عن أدلة تثبت أو تنفي وقوع جريمة أو انتهاك سياسة وتقديمها للقضاء أو الإدارة.</td>
+                                <td>استرجاع المعلومات التي <strong>حُذفت عن طريق الخطأ</strong> أو فُقدت بسبب انقطاع التيار الكهربائي (<span class="term-en">Power Surge</span>) أو تعطل الخادم (<span class="term-en">Server Crash</span>).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>التعامل مع الوسيط الأصلي</strong></td>
+                                <td>ممنوع الكتابة أو التعديل على القرص الأصلي نهائياً (يُستخدم حواجز الكتابة <span class="term-en">Write Blockers</span> ونسخ طبق الأصل).</td>
+                                <td>يُسمح بتشغيل أدوات الإصلاح والكتابة على القرص لإعادة بناء نظام الملفات وتشغيله للمستخدم.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>نطاق البحث</strong></td>
+                                <td>يشمل الملفات النشطة، المحذوفة، المساحات غير المخصصة (<span class="term-en">Unallocated Space</span>)، والسجلات المخفية.</td>
+                                <td>يركز فقط على الملفات التي طلب المالك استعادتها لمتابعة عمله اليومي.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>التوثيق القانوني</strong></td>
+                                <td>صارم للغاية (سلسلة الحيازة، التجزئة الرقمية <span class="term-en">Hashing</span>، الإفادات الخطية).</td>
+                                <td>غير مطلوب؛ يكفي تسليم الملفات المسترجعة لصاحب الجهاز.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box warning-box">
+                    <h4>⚠️ تنبيه امتحاني وعملي مهم!</h4>
+                    <p style="margin-bottom:0;">إذا قام فني دعم تقني بتشغيل برنامج استعادة بيانات تقليدي مباشرة على حاسوب مشتبه به دون عزل القرص، فإنه <strong>يُتلف الأدلة الجنائية الرقمية</strong>؛ لأن عملية الاستعادة تكتب بيانات جديدة فوق القطاعات غير المخصصة وتُغيّر الطوابع الزمنية للملفات!</p>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>📌 أسئلة مراجعة المحور الأول (مع الإجابات النموذجية)</span>
+                        <span class="accordion-icon">▼</span>
+                    </button>
+                    <div class="accordion-body">
+                        <ol class="content-list" style="margin-bottom:0;">
+                            <li><strong>ما المهام الأربع الرئيسية للتحقيق في الأجهزة الرقمية؟</strong> جمع البيانات بشكل آمن، فحص البيانات المشبوهة لتحديد المصدر والمحتوى، تقديم المعلومات الرقمية إلى المحاكم، وتطبيق القوانين على ممارسات الأجهزة الرقمية.</li>
+                            <li><strong>كيف يختلف الطب الشرعي الرقمي عن استعادة البيانات؟</strong> استعادة البيانات تعيد المعلومات المحذوفة بالخطأ أو المفقودة بسبب تعطل الخادم أو انقطاع الكهرباء لإعادة استخدامها، بينما الأدلة الجنائية الرقمية تحفظ الدليل دون تعديل وتثبت مصدره ومحتواه لأغراض قانونية وقضائية.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. المحور الثاني -->
+            <section id="topic-2">
+                <span class="section-tag">المحور الثاني — الصفحات 3–5</span>
+                <h2>🔺 2. مثلث التحقيقات (The Investigations Triad)</h2>
+
+                <p>لا يعمل محقق الطب الشرعي الرقمي في عزلة داخل المؤسسات الحديثة، بل يعمل غالباً كجزء من منظومة متكاملة من ثلاثة فرق متخصصة تُعرف باسم <strong>مثلث التحقيقات (<span class="term-en">The Investigations Triad</span>)</strong> — (الشكل 1-2 في المرجع). يضمن هذا المثلث الوقاية الاستباقية، والاكتشاف الفوري للهجمات، والتحقيق الجنائي الدقيق بعد وقوع الحادث.</p>
+
+                <!-- SVG Diagram matching Figure 1-2 -->
+                <div class="figure-box">
+                    <svg viewBox="0 0 820 310" width="820" height="310" role="img" aria-label="الشكل 1-2: مثلث التحقيقات The Investigations Triad">
+                        <defs>
+                            <linearGradient id="triadBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ebf8ff"/>
+                                <stop offset="100%" stop-color="#f0fff4"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Main Triangle -->
+                        <polygon points="410,35 160,245 660,245" fill="url(#triadBg)" stroke="#1a365d" stroke-width="3.5"/>
+                        
+                        <!-- Left Edge Label: Vulnerability/Threat Assessment and Risk Management -->
+                        <g transform="translate(245,125) rotate(-40)">
+                            <rect x="-155" y="-22" width="310" height="42" rx="8" fill="#1a365d"/>
+                            <text x="0" y="-4" fill="#ffffff" text-anchor="middle" font-size="12" font-weight="bold">تقييم الثغرات/التهديدات وإدارة المخاطر</text>
+                            <text x="0" y="13" fill="#bfdbfe" text-anchor="middle" font-size="10">Vulnerability / Threat Assessment &amp; Risk Mgmt</text>
+                        </g>
+
+                        <!-- Right Edge Label: Network Intrusion Detection and Incident Response -->
+                        <g transform="translate(575,125) rotate(40)">
+                            <rect x="-155" y="-22" width="310" height="42" rx="8" fill="#2b6cb0"/>
+                            <text x="0" y="-4" fill="#ffffff" text-anchor="middle" font-size="12" font-weight="bold">كشف اختراق الشبكة والاستجابة للحوادث</text>
+                            <text x="0" y="13" fill="#dbeafe" text-anchor="middle" font-size="10">Network Intrusion Detection &amp; Incident Response</text>
+                        </g>
+
+                        <!-- Bottom Edge Label: Digital Investigations -->
+                        <g transform="translate(410,255)">
+                            <rect x="-175" y="-18" width="350" height="42" rx="8" fill="#38a169"/>
+                            <text x="0" y="0" fill="#ffffff" text-anchor="middle" font-size="13" font-weight="bold">التحقيقات الرقمية (Digital Investigations)</text>
+                            <text x="0" y="17" fill="#c6f6d5" text-anchor="middle" font-size="10.5">إدارة التحقيقات والتحليل الجنائي للأنظمة المشتبه بها</text>
+                        </g>
+
+                        <!-- Center Core -->
+                        <circle cx="410" cy="168" r="46" fill="#ffffff" stroke="#ed8936" stroke-width="2.5"/>
+                        <text x="410" y="164" fill="#1a365d" text-anchor="middle" font-size="12" font-weight="bold">مثلث التحقيقات</text>
+                        <text x="410" y="181" fill="#dd6b20" text-anchor="middle" font-size="10" font-weight="bold">Investigations Triad</text>
+                    </svg>
+                    <div class="figure-caption">الشكل (1-2): مثلث التحقيقات (The Investigations Triad) — التكامل بين الوقاية والكشف والتحقيق الجنائي</div>
+                </div>
+
+                <h3>2.1 شرح أضلاع مثلث التحقيقات الثلاثة ووظيفة كل فريق</h3>
+                <div class="cards-grid">
+                    <div class="feature-card" style="border-top-color: #1a365d;">
+                        <div class="card-badge-num">1</div>
+                        <h4>تقييم نقاط الضعف/التهديدات وإدارة المخاطر<br><span class="term-en">Vulnerability/Threat Assessment &amp; Risk Management</span></h4>
+                        <p><strong>الدور الوقائي الاستباقي:</strong> يختبر ويتحقق من سلامة محطات العمل المستقلة (<span class="term-en">Stand-alone workstations</span>) وخوادم الشبكة (<span class="term-en">Network servers</span>)، ويكتشف الثغرات قبل استغلالها، ويضع سياسات تقليل المخاطر.</p>
+                    </div>
+                    <div class="feature-card" style="border-top-color: #2b6cb0;">
+                        <div class="card-badge-num">2</div>
+                        <h4>الكشف عن اختراقات الشبكة والاستجابة للحوادث<br><span class="term-en">Network Intrusion Detection &amp; Incident Response</span></h4>
+                        <p><strong>الدور الرصدي والاحتوائي:</strong> يكشف عن هجمات المتسللين (<span class="term-en">Intruder attacks</span>) باستخدام أدوات آلية (<span class="term-en">IDS/IPS</span>) ومراقبة سجلات جدار الحماية (<span class="term-en">Firewall logs</span>)، ويستجيب لاحتواء الاختراق فور حدوثه.</p>
+                    </div>
+                    <div class="feature-card" style="border-top-color: #38a169;">
+                        <div class="card-badge-num">3</div>
+                        <h4>التحقيقات الرقمية<br><span class="term-en">Digital Investigations</span></h4>
+                        <p><strong>الدور الجنائي التحليلي:</strong> يدير التحقيقات ويجري التحليلات الجنائية (<span class="term-en">Forensics analysis</span>) للأنظمة المشتبه في احتوائها على أدلة لتحديد الجاني وكيفية وقوع الحادث وتوثيقه قانونياً.</p>
+                    </div>
+                </div>
+
+                <div class="info-box dev-box">
+                    <h4>💡 سيناريو تطبيقي يوضح عمل مثلث التحقيقات</h4>
+                    <p style="margin-bottom:0;">عند تعرض خادم مالي للاختراق: يقوم فريق <strong>كشف الاختراق والاستجابة للحوادث</strong> برصد الشذوذ في سجلات جدار الحماية وعزل الخادم المصاب؛ ثم يتدخل فريق <strong>التحقيقات الرقمية</strong> لأخذ صورة جنائية للقرص وتتبع أثر المهاجم؛ وبعدها يتولى فريق <strong>تقييم الثغرات وإدارة المخاطر</strong> سد الثغرة التي تسلل منها المهاجم وتحديث ضوابط الحماية.</p>
+                </div>
+            </section>
+
+            <!-- 3. المحور الثالث -->
+            <section id="topic-3">
+                <span class="section-tag">المحور الثالث — الصفحات 6–9</span>
+                <h2>📜 3. نبذة تاريخية عن الأدلة الجنائية الرقمية (A Brief History)</h2>
+
+                <p>لم يظهر علم الأدلة الجنائية الرقمية فجأة، بل تطور عبر أربعة عقود استجابةً لانتشار الحواسيب الشخصية ثم الإنترنت والهواتف الذكية. يمكن تتبع هذا التطور عبر أربعة مسارات متوازية:</p>
+
+                <!-- Interactive Timeline Stepper -->
+                <div class="stages-stepper" id="history-stepper">
+                    <button class="stage-btn active" onclick="showHistoryEra(0, this)">1. التشريعات المبكرة (1978–1986)</button>
+                    <button class="stage-btn" onclick="showHistoryEra(1, this)">2. نمو المجال (1980s–1990s)</button>
+                    <button class="stage-btn" onclick="showHistoryEra(2, this)">3. وضع المعايير (2000s–2012)</button>
+                    <button class="stage-btn" onclick="showHistoryEra(3, this)">4. تطور الأدوات البرمجية</button>
+                </div>
+                <div class="stage-panel" id="history-panel"></div>
+
+                <h3>3.1 الجدول الزمني الشامل للمحطات التاريخية والتقنية</h3>
+                <div class="table-responsive">
+                    <table class="academic-table">
+                        <thead>
+                            <tr>
+                                <th>الحقبة / السنة</th>
+                                <th>الحدث أو المعيار أو الأداة</th>
+                                <th>الأهمية التاريخية والعملية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1978</strong></td>
+                                <td>قانون جرائم الحاسوب في فلوريدا<br><span class="term-en">Florida Computer Crime Act</span></td>
+                                <td>أول تشريع يتضمن نصوصاً صريحة ضد التعديل أو الحذف غير المصرح به للبيانات على نظام حاسوبي.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1984</strong></td>
+                                <td>تشكيل فريق FBI CART<br><span class="term-en">Computer Analysis and Response Team</span></td>
+                                <td>أنشأه مكتب التحقيقات الفيدرالي للتعامل المنهجي مع القضايا الجنائية التي تتضمن أدلة رقمية.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1986</strong></td>
+                                <td>قانون الاحتيال وإساءة استخدام الحاسوب<br><span class="term-en">Computer Fraud and Abuse Act (CFAA)</span></td>
+                                <td>أهم قانون فيدرالي أمريكي لتجريم الاختراق والاحتيال الحاسوبي، وتبعته لاحقاً قوانين الولايات.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1986</strong></td>
+                                <td>تحقيق كليف ستول مع القرصان ماركوس هيس<br><span class="term-en">Cliff Stoll vs. Markus Hess</span></td>
+                                <td>أشهر تحقيق مبكر في تتبع المتسللين عبر الشبكات، حيث اعتمد الممارسون الهواة على أدوات وتقنيات مخصصة (<span class="term-en">Ad-hoc tools</span>).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>أواخر التسعينيات</strong></td>
+                                <td>تعاون <span class="term-en">CART</span> مع <span class="term-en">DCFL</span> + انتشار تحليل الهواتف</td>
+                                <td>تعاون فريق FBI CART مع مختبر الطب الشرعي الحاسوبي لوزارة الدفاع (<span class="term-en">DCFL</span>)، وبدأت الأهمية المتزايدة للتحليل الرقمي للهواتف.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>التسعينيات</strong></td>
+                                <td>تطوير أدوات الطب الشرعي والتدريب</td>
+                                <td>قدمت <span class="term-en">IACIS</span> تدريباً متخصصاً؛ وأنشأت مصلحة الضرائب (<span class="term-en">IRS</span>) برامج أوامر التفتيش وصانت برنامج <span class="term-en">ILook</span>؛ وأنتجت <span class="term-en">ASR Data</span> برنامج <span class="term-en">Expert Witness</span> للماكنتوش؛ وظهرت أدوات تجارية شهيرة مثل <span class="term-en">EnCase</span> و<span class="term-en">FTK</span>.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2002</strong></td>
+                                <td>ورقة أفضل الممارسات من <span class="term-en">SWGDE</span><br><span class="term-en">Best Practices for Computer Forensics</span></td>
+                                <td>أعدتها المجموعة العلمية العاملة المعنية بالأدلة الرقمية لتوحيد إجراءات الفحص والتعامل مع الأدلة، مع تحول التركيز نحو جرائم الإنترنت.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>أكتوبر 2012</strong></td>
+                                <td>اعتماد المعيار الدولي <span class="term-en">ISO 27037</span></td>
+                                <td>أول معيار ISO دولي للأدلة الجنائية الرقمية (تكنولوجيا المعلومات — تقنيات الأمن: إرشادات تحديد الأدلة الرقمية وجمعها واقتنائها وحفظها).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box">
+                    <h4>📌 تطور التشريعات المواكبة للجرائم المستحدثة</h4>
+                    <p style="margin-bottom:0;">بعد قانون فلوريدا 1978 وقانون CFAA 1986، سُنّت تشريعات متخصصة للتعامل مع قضايا <strong>حقوق النشر (<span class="term-en">Copyright</span>)</strong>، و<strong>الخصوصية والتحرش الإلكتروني (<span class="term-en">Privacy/Harassment</span>)</strong> مثل التنمر الإلكتروني (<span class="term-en">Cyber bullying</span>) والمطاردة الإلكترونية (<span class="term-en">Cyber stalking</span>)، ومكافحة <strong>استغلال الأطفال جنسياً عبر الإنترنت (<span class="term-en">Child pornography</span>)</strong>.</p>
+                </div>
+            </section>
+
+            <!-- 4. المحور الرابع -->
+            <section id="topic-4">
+                <span class="section-tag">المحور الرابع — الصفحات 10–11</span>
+                <h2>⚖️ 4. التعديل الرابع للدستور وفهم السوابق القضائية</h2>
+
+                <p>لا تكفي المهارة التقنية وحدها لنجاح المحقق؛ فالدليل الذي يُجمع بالمخالفة للقانون يُستبعد أمام المحكمة مهما كانت قوته التقنية. وهنا يبرز مفهومان قانونيان جوهريان:</p>
+
+                <div class="cards-grid">
+                    <div class="feature-card" style="border-top-color: #1a365d;">
+                        <h4>🛡️ التعديل الرابع للدستور الأمريكي<br><span class="term-en">Fourth Amendment to the U.S. Constitution</span></h4>
+                        <ul class="content-list" style="margin-bottom:0;">
+                            <li>يحمي حق كل فرد في أن يكون آمناً من <strong>التفتيش والمصادرة التعسفية (<span class="term-en">Search and Seizure</span>)</strong>.</li>
+                            <li><strong>أوامر التفتيش المنفصلة (<span class="term-en">Separate search warrants</span>):</strong> قد تكون أوامر تفتيش منفصلة ضرورية للأدلة الرقمية؛ فامتلاك أمر بتفتيش منزل عن مسروقات مادية لا يُجيز تلقائياً تفتيش محتويات الحاسوب أو الهاتف دون إذن محدد يوضح نطاق البيانات المراد فحصها.</li>
+                            <li>لكل ولاية قضائية أمريكية سوابق قضائية تتعلق بقبول (<span class="term-en">Admissibility</span>) الأدلة المستخرجة من الحواسيب والأجهزة الرقمية الأخرى.</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card" style="border-top-color: #ed8936;">
+                        <h4>📚 فهم السوابق القضائية<br><span class="term-en">Understanding Case Law</span></h4>
+                        <ul class="content-list" style="margin-bottom:0;">
+                            <li><strong>بطء التشريع مقارنة بالتقنية:</strong> لا تستطيع القوانين المكتوبة الحالية مواكبة وتيرة التغير التكنولوجي المتسارعة.</li>
+                            <li><strong>دور السوابق القضائية:</strong> عندما لا توجد قوانين نصية (<span class="term-en">Statutes</span>) تغطي حالة تقنية مستجدة، يتم اللجوء إلى <strong>السوابق القضائية (<span class="term-en">Case Law</span>)</strong>.</li>
+                            <li>تسمح السوابق القضائية للمستشارين القانونيين بتطبيق أحكام قضايا مماثلة سابقة على القضية الحالية لمعالجة الغموض في القوانين.</li>
+                            <li><strong>واجب الفاحص الرقمي:</strong> يجب أن يكون الفاحصون على دراية مستمرة بأحدث أحكام المحاكم بشأن التفتيش والمصادرة في البيئة الإلكترونية.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-box warning-box">
+                    <h4>🔍 ملاحظة دقيقة حول أوامر التفتيش المنفصلة</h4>
+                    <p style="margin-bottom:0;">في الشريحة العاشرة نجد صياغة النص الإنجليزي (<span class="term-en">Separate search warrants might not be necessary</span>) مقابل الترجمة العربية المعتمدة في المقرر (<strong>أوامر التفتيش المنفصلة ضرورية للأدلة الرقمية</strong>)؛ والقاعدة العملية للمحقق هي: <strong>لا تفترض شمول إذن التفتيش التقليدي للأجهزة الرقمية</strong>، بل تأكد دائماً من وجود تفويض قضائي صريح ومحدد لنطاق الفحص الرقمي تجنباً لبطلان الدليل.</p>
+                </div>
+            </section>
+
+            <!-- 5. المحور الخامس -->
+            <section id="topic-5">
+                <span class="section-tag">المحور الخامس — الصفحات 12–16</span>
+                <h2>🏛️ 5. الاستعداد للتحقيقات الرقمية: القطاع العام وإنفاذ القانون</h2>
+
+                <p>تنقسم التحقيقات الرقمية بصفة عامة إلى فئتين رئيسيتين تختلفان في الجهة القائمة بالتحقيق، والهدف القانوني، والقيود الدستورية:</p>
+                <ul class="content-list">
+                    <li><strong>تحقيقات القطاع العام (<span class="term-en">Public-sector investigations</span>):</strong> تتولاها الوكالات الحكومية وجهات إنفاذ القانون المسؤولة عن التحقيقات الجنائية والملاحقة القضائية (تخضع للتعديل الرابع في أمريكا أو المادة 8 من ميثاق الحقوق الكندي).</li>
+                    <li><strong>تحقيقات القطاع الخاص (<span class="term-en">Private-sector investigations</span>):</strong> تتولاها الشركات والمؤسسات الخاصة ومحاموها لمعالجة انتهاكات سياسات العمل والنزاعات المدنية.</li>
+                </ul>
+
+                <h3>5.1 متطلبات تحقيقات وكالات إنفاذ القانون (<span class="term-en">Law Enforcement Agency Investigations</span>)</h3>
+                <p>عند إجراء تحقيقات في القطاع العام، يجب على المحقق الإلمام التام بقوانين الجرائم الإلكترونية (مثل قانون <span class="term-en">CFAA 1986</span> وقوانين الولايات)، وتحديثات وزارة العدل (<span class="term-en">DOJ</span>) حول تفتيش ومصادرة الحواسيب، ويشمل ذلك:</p>
+                <ol class="content-list">
+                    <li><strong>الإجراءات القانونية القياسية (<span class="term-en">Standard legal processes</span>)</strong> منذ لحظة البلاغ حتى المحاكمة.</li>
+                    <li><strong>إرشادات التفتيش والمصادرة (<span class="term-en">Guidelines on search and seizure</span>)</strong> وضوابط استصدار الأوامر القضائية.</li>
+                    <li><strong>كيفية بناء قضية جنائية متماسكة (<span class="term-en">How to build a criminal case</span>)</strong> تربط الأدلة الرقمية بالمتهم دون ثغرات.</li>
+                </ol>
+
+                <h3>5.2 تسلسل الإجراءات القانونية في التحقيق الجنائي (<span class="term-en">Following Legal Processes</span>)</h3>
+                <div class="figure-box">
+                    <svg viewBox="0 0 820 210" width="820" height="210" role="img" aria-label="خطوات الإجراءات القانونية في التحقيق الجنائي">
+                        <defs>
+                            <marker id="arrLaw" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+                                <path d="M0,0 L8,3 L0,6 Z" fill="#2b6cb0"/>
+                            </marker>
+                        </defs>
+                        <!-- Step 1 -->
+                        <g transform="translate(650,35)">
+                            <rect width="150" height="82" rx="10" fill="#1a365d"/>
+                            <text x="75" y="28" fill="#ffffff" text-anchor="middle" font-size="12.5" font-weight="bold">1. وقوع الجريمة والبلاغ</text>
+                            <text x="75" y="48" fill="#bfdbfe" text-anchor="middle" font-size="10.5">شاهد أو ضحية يقدم</text>
+                            <text x="75" y="65" fill="#bfdbfe" text-anchor="middle" font-size="10.5">ادعاءً (Allegation) للشرطة</text>
+                        </g>
+                        <line x1="650" y1="76" x2="622" y2="76" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arrLaw)"/>
+
+                        <!-- Step 2 -->
+                        <g transform="translate(465,35)">
+                            <rect width="150" height="82" rx="10" fill="#2b6cb0"/>
+                            <text x="75" y="28" fill="#ffffff" text-anchor="middle" font-size="12.5" font-weight="bold">2. المقابلة والتقرير</text>
+                            <text x="75" y="48" fill="#dbeafe" text-anchor="middle" font-size="10.5">مقابلة المُبلّغ (Complainant)</text>
+                            <text x="75" y="65" fill="#dbeafe" text-anchor="middle" font-size="10.5">وكتابة تقرير الجريمة</text>
+                        </g>
+                        <line x1="465" y1="76" x2="437" y2="76" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arrLaw)"/>
+
+                        <!-- Step 3 -->
+                        <g transform="translate(275,35)">
+                            <rect width="155" height="82" rx="10" fill="#ed8936"/>
+                            <text x="77" y="28" fill="#ffffff" text-anchor="middle" font-size="12.5" font-weight="bold">3. المعالجة والقرار</text>
+                            <text x="77" y="48" fill="#fffaf0" text-anchor="middle" font-size="10.5">بدء تحقيق جنائي</text>
+                            <text x="77" y="65" fill="#fffaf0" text-anchor="middle" font-size="10.5">أو الحفظ في Police Blotter</text>
+                        </g>
+                        <line x1="275" y1="76" x2="247" y2="76" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arrLaw)"/>
+
+                        <!-- Step 4 -->
+                        <g transform="translate(20,35)">
+                            <rect width="220" height="82" rx="10" fill="#38a169"/>
+                            <text x="110" y="26" fill="#ffffff" text-anchor="middle" font-size="12.5" font-weight="bold">4. الميدان، المختبر، والإفادة</text>
+                            <text x="110" y="47" fill="#c6f6d5" text-anchor="middle" font-size="10.5">DEFR (المسرح) ← DES (التحليل)</text>
+                            <text x="110" y="65" fill="#c6f6d5" text-anchor="middle" font-size="10.5">← Affidavit (إفادة خطية + مرفقات)</text>
+                        </g>
+
+                        <text x="410" y="160" fill="#1a365d" text-anchor="middle" font-size="12.5" font-weight="bold">ملاحظة: سجل الجرائم (Police Blotter) هو قاعدة بيانات تاريخية للجرائم السابقة</text>
+                    </svg>
+                    <div class="figure-caption">شكل (3): مسار الإجراءات القانونية من تلقي البلاغ إلى تقديم الإفادة الخطية</div>
+                </div>
+
+                <h3>5.3 الأدوار الميدانية والوثائق القانونية الأساسية</h3>
+                <div class="cards-grid">
+                    <div class="feature-card">
+                        <h4>🚨 المستجيب الأول للأدلة الرقمية<br><span class="term-en">Digital Evidence First Responder (DEFR)</span></h4>
+                        <p>هو أول مختص يصل إلى موقع الحادث (<span class="term-en">Incident scene</span>)؛ يتولى <strong>تقييم الوضع</strong>، وتأمين المسرح، واتخاذ الاحتياطات اللازمة <strong>لجمع الأدلة الرقمية والحفاظ عليها</strong> (<span class="term-en">Acquire and preserve evidence</span>) ومنع العبث بها.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔬 أخصائي الأدلة الرقمية<br><span class="term-en">Digital Evidence Specialist (DES)</span></h4>
+                        <p>يمتلك المهارات التقنية المتقدمة <strong>لتحليل البيانات المستخرجة</strong> (<span class="term-en">Analyze the data</span>) في المختبر، وتحديد متى يجب استدعاء متخصص آخر (<span class="term-en">Another specialist</span>) للمساعدة في أنظمة معقدة أو مشفرة.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📜 الإفادة الخطية<br><span class="term-en">Affidavit</span></h4>
+                        <p>هي <strong>بيان محلف (<span class="term-en">Sworn statement</span>)</strong> يقدمه المحقق تحت القسم لدعم الحقائق المتعلقة بجريمة أو لتبرير طلب أمر تفتيش، و<strong>يجب أن يتضمن مرفقات وأدلة (<span class="term-en">Exhibits</span>)</strong> تدعم الادعاء.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. المحور السادس -->
+            <section id="topic-6">
+                <span class="section-tag">المحور السادس — الصفحات 17–23</span>
+                <h2>🏢 6. فهم التحقيقات في القطاع الخاص (Private-Sector Investigations)</h2>
+
+                <p>تشمل تحقيقات القطاع الخاص الشركات والمؤسسات الخاصة والمحامين الذين يتولون معالجة <strong>انتهاكات سياسات الشركة (<span class="term-en">Company policy violations</span>)</strong> و<strong>النزاعات القضائية (<span class="term-en">Litigation disputes</span>)</strong> مثل قضايا الفصل التعسفي (<span class="term-en">Wrongful termination</span>). وتتمثل المهمة الجوهرية للمحقق في القطاع الخاص في <strong>تقليل المخاطر التي تتعرض لها الشركة (<span class="term-en">Minimize risk to the company</span>)</strong> وتجنب التقاضي قدر الإمكان.</p>
+
+                <h3>6.1 أنواع الجرائم والانتهاكات الشائعة في القطاع الخاص</h3>
+                <div class="cards-grid">
+                    <div class="feature-card">
+                        <h4>📋 الجرائم والسلوكيات غير القانونية</h4>
+                        <ul class="content-list" style="margin-bottom:0;">
+                            <li>التحرش عبر البريد الإلكتروني (<span class="term-en">E-mail harassment</span>).</li>
+                            <li>تزوير البيانات (<span class="term-en">Falsification of data</span>).</li>
+                            <li>التمييز على أساس الجنس والعمر (<span class="term-en">Gender and age discrimination</span>).</li>
+                            <li>الاختلاس (<span class="term-en">Embezzlement</span>).</li>
+                            <li>التخريب (<span class="term-en">Sabotage</span>).</li>
+                            <li>التجسس الصناعي وسرقة الأسرار التجارية (<span class="term-en">Industrial espionage</span>).</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card" style="border-top-color: #ed8936;">
+                        <h4>⚠️ المواقف الثلاثة الأكثر شيوعاً في التحقيقات الخاصة</h4>
+                        <ol class="content-list" style="margin-bottom:0;">
+                            <li><strong>إساءة استخدام أو استغلال الأصول الحاسوبية:</strong> (<span class="term-en">Abuse or misuse of computing assets</span>) مثل تثبيت برامج غير مرخصة أو تعدين العملات على أجهزة الشركة.</li>
+                            <li><strong>إساءة استخدام البريد الإلكتروني:</strong> (<span class="term-en">E-mail abuse</span>) مثل إرسال رسائل مسيئة أو تسريب بيانات داخلية.</li>
+                            <li><strong>إساءة استخدام الإنترنت:</strong> (<span class="term-en">Internet abuse</span>) مثل تصفح مواقع محظورة أو تحميل ملفات ضارة أثناء العمل.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <h3>6.2 آليات حماية الشركة من التقاضي وتحديد الصلاحيات</h3>
+                <p>تستطيع الشركات تقليل مخاطر الدعاوى القضائية (خاصة دعاوى انتهاك الخصوصية أو الفصل التعسفي) عبر تطبيق أربع ركائز تنظيمية واضحة:</p>
+
+                <div class="table-responsive">
+                    <table class="academic-table">
+                        <thead>
+                            <tr>
+                                <th>الآلية التنظيمية</th>
+                                <th>المفهوم والوظيفة</th>
+                                <th>الأثر القانوني</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. سياسة الاستخدام المقبول</strong><br><span class="term-en">Acceptable Use Policy (AUP)</span></td>
+                                <td>وثيقة واضحة وسهلة القراءة تحدد قواعد استخدام أجهزة الكمبيوتر والشبكات والإنترنت الخاصة بالشركة.</td>
+                                <td>تثبت علم الموظف المسبق بالمحظورات وتزيل حجة الجهل بالنظام عند المخالفة.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. لافتة التحذير على الشاشات</strong><br><span class="term-en">Warning Banner</span></td>
+                                <td>رسالة تظهر عند تسجيل الدخول تُعلم المستخدم أن النظام للأعمال الرسمية وأن المنظمة تحتفظ بحق المراقبة والفحص.</td>
+                                <td>تُلغي <strong>توقع الخصوصية (<span class="term-en">Expectation of privacy</span>)</strong> وتجعل استخدام النظام موافقة ضمنية على المراقبة.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. خط السلطة</strong><br><span class="term-en">Line of Authority</span></td>
+                                <td>يحدد بدقة: من له الحق القانوني في <strong>بدء التحقيق</strong>، ومن يمكنه <strong>حيازة الأدلة</strong>، ومن يُسمح له <strong>بالوصول إليها</strong>.</td>
+                                <td>يمنع الفوضى والتسريب ويحافظ على سلامة سلسلة الحيازة وسرية التحقيق.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. جهة الطلب المعتمدة</strong><br><span class="term-en">Authorized Requester</span></td>
+                                <td>تحديد الجهات المخولة بطلب فتح تحقيق (مثل: التحقيقات الأمنية، مكتب الأخلاقيات، تكافؤ الفرص، التدقيق الداخلي، المستشار العام/الإدارة القانونية).</td>
+                                <td>يمنع التحقيقات الكيدية أو الفردية غير المصرح بها من المديرين المباشرين.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>6.3 نموذج لافتة التحذير (Warning Banner — الشكل 1-8) والنص النموذجي الداخلي</h3>
+                <div class="code-compare-grid">
+                    <div class="code-window good-code">
+                        <div class="code-window-bar">
+                            <div class="code-bar-left">
+                                <span class="code-dots"><span class="code-dot" style="background:#ef4444;"></span><span class="code-dot" style="background:#f59e0b;"></span><span class="code-dot" style="background:#10b981;"></span></span>
+                                <span>الشكل (1-8): نموذج لافتة تحذير حكومية / مؤسسية (English)</span>
+                            </div>
+                            <button class="copy-code-btn" onclick="copyCode(this)">نسخ النص</button>
+                        </div>
+                        <pre><span class="code-kw">[ US Government Facility — Warning Banner ]</span>
+
+You are about to access a United States government computer network that is intended for <span class="code-str">authorized users only</span>. You should have <span class="code-err">no expectation of privacy</span> in your use of this network. Use of this network constitutes <span class="code-str">consent to monitoring, retrieval, and disclosure</span> of any information stored within the network for any purpose including criminal prosecution.
+
+[ OK ]</pre>
+                    </div>
+                    <div class="code-window good-code">
+                        <div class="code-window-bar">
+                            <div class="code-bar-left">
+                                <span class="code-dots"><span class="code-dot" style="background:#ef4444;"></span><span class="code-dot" style="background:#f59e0b;"></span><span class="code-dot" style="background:#10b981;"></span></span>
+                                <span>البنود الأربعة النموذجية للافتات التحذير الداخلية</span>
+                            </div>
+                            <button class="copy-code-btn" onclick="copyCode(this)">نسخ النص</button>
+                        </div>
+                        <pre>1. يُسمح باستخدام هذا النظام والشبكة للأعمال الرسمية فقط.
+   (Use of this system and network is for official business only)
+
+2. تخضع الأنظمة والشبكات للمراقبة في أي وقت من قبل المالك.
+   (Systems and networks are subject to monitoring at any time by the owner)
+
+3. استخدام هذا النظام يعني موافقة المستخدم على المراقبة من قِبل المالك.
+   (Using this system implies consent to monitoring by the owner)
+
+4. سيخضع المستخدمون غير المصرح لهم أو غير القانونيين لإجراءات تأديبية أو للملاحقة القضائية.
+   (Unauthorized or illegal users will be subject to discipline or prosecution)</pre>
+                    </div>
+                </div>
+
+                <div class="info-box danger-box">
+                    <h4>📱 تحدي بيئة إحضار الأجهزة الشخصية: BYOD (Bring Your Own Device)</h4>
+                    <p style="margin-bottom:0;">أصبح التمييز بين ممتلكات الحاسوب الشخصية وممتلكات الشركة صعباً مع انتشار الهواتف المحمولة والذكية (<span class="term-en">Smartphones</span>)، والحواسيب المحمولة الشخصية (<span class="term-en">Personal notebooks</span>)، والأجهزة اللوحية (<span class="term-en">Tablets</span>). ولحل هذا الإشكال في بيئة <strong><span class="term-en">BYOD</span></strong>، تنص سياسات بعض الشركات صراحةً على أنه <strong>إذا قام الموظف بتوصيل جهازه الشخصي بشبكة العمل، فإن الجهاز يخضع لنفس قواعد التفتيش والمراقبة الخاصة بممتلكات الشركة</strong>.</p>
+                </div>
+            </section>
+
+            <!-- 7. المحور السابع -->
+            <section id="topic-7">
+                <span class="section-tag">المحور السابع — الصفحة 24</span>
+                <h2>🧭 7. الحفاظ على السلوك المهني (Maintaining Professional Conduct)</h2>
+
+                <p>يشمل <strong>السلوك المهني (<span class="term-en">Professional Conduct</span>)</strong> منظومة <strong>الأخلاق (<span class="term-en">Ethics</span>)، والقيم (<span class="term-en">Morals</span>)، ومعايير السلوك (<span class="term-en">Standards of behavior</span>)</strong>. فمحقق الأدلة الجنائية الرقمية يتعامل مع أسرار الأفراد والمؤسسات وقد تتوقف على شهادته حرية إنسان أو سمعة شركة؛ لذا يجب أن يُظهر أعلى مستوى من السلوك المهني في جميع الأوقات.</p>
+
+                <div class="cards-grid">
+                    <div class="feature-card" style="border-top-color: #1a365d;">
+                        <div class="card-badge-num">1</div>
+                        <h4>الحفاظ على الموضوعية<br><span class="term-en">Maintain Objectivity</span></h4>
+                        <p>الالتزام بالحياد العلمي التام، وعرض الحقائق كما تكشفها الأدلة الرقمية دون تحيز لاتهام أو دفاع، ودون القفز لاستنتاجات غير مدعومة بالأدلة.</p>
+                    </div>
+                    <div class="feature-card" style="border-top-color: #38a169;">
+                        <div class="card-badge-num">2</div>
+                        <h4>حفظ المصداقية عبر السرية<br><span class="term-en">Maintain Credibility by Maintaining Confidentiality</span></h4>
+                        <p>صون سرية البيانات والمعلومات الحساسة التي يطلع عليها المحقق أثناء الفحص؛ فإفشاء الأسرار يُدمر المصداقية المهنية ويعرض المحقق للمساءلة القانونية.</p>
+                    </div>
+                    <div class="feature-card" style="border-top-color: #2b6cb0;">
+                        <div class="card-badge-num">3</div>
+                        <h4>التدريب المستمر ومواكبة التطور<br><span class="term-en">Continuous Training &amp; Staying Current</span></h4>
+                        <p>حضور دورات تدريبية مستمرة لمواكبة أحدث التغييرات التقنية في <strong>أجهزة الحاسوب (<span class="term-en">Hardware</span>)، والبرمجيات (<span class="term-en">Software</span>)، والشبكات (<span class="term-en">Networking</span>)، وأدوات الطب الشرعي الرقمي (<span class="term-en">Forensic tools</span>)</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. المختبر التفاعلي والسيناريوهات -->
+            <section id="practical-lab">
+                <span class="section-tag">المختبر التفاعلي والتطبيقي</span>
+                <h2>🧪 8. محاكي اتخاذ القرار الجنائي ومقارنة القطاعين</h2>
+                <p>اختبر قدرتك على تطبيق مفاهيم المحاضرة في مواقف ميدانية وقانونية واقعية، واستعرض المقارنة الشاملة بين القطاع العام والقطاع الخاص:</p>
+
+                <div class="tabs-wrapper">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" onclick="openTab(event, 'lab-simulator', 'lab-group')">1. محاكي قرارات المحقق</button>
+                        <button class="tab-btn" onclick="openTab(event, 'lab-comparison', 'lab-group')">2. مقارنة القطاع العام والخاص</button>
+                        <button class="tab-btn" onclick="openTab(event, 'lab-checklist', 'lab-group')">3. قائمة تدقيق المحقق</button>
+                    </div>
+
+                    <div id="lab-simulator" class="tab-content lab-group active">
+                        <div class="interactive-widget">
+                            <h4 style="margin-top:0; color:var(--primary);">🕵️‍♂️ مختبر تفاعلي: شخص الإجراء القانوني أو الدور الصحيح</h4>
+                            <div id="forensic-detector-app"></div>
+                        </div>
+                    </div>
+
+                    <div id="lab-comparison" class="tab-content lab-group">
+                        <div class="table-responsive">
+                            <table class="academic-table">
+                                <thead>
+                                    <tr>
+                                        <th>معيار المقارنة</th>
+                                        <th>تحقيقات القطاع العام (<span class="term-en">Public-Sector</span>)</th>
+                                        <th>تحقيقات القطاع الخاص (<span class="term-en">Private-Sector</span>)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>الجهة المنفذة</strong></td>
+                                        <td>الوكالات الحكومية وأجهزة إنفاذ القانون (مثل الشرطة، FBI).</td>
+                                        <td>الشركات الخاصة، فرق الأمن الداخلي، والمحامون.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>الهدف الأساسي</strong></td>
+                                        <td>التحقيق الجنائي والملاحقة القضائية وبناء قضية جنائية.</td>
+                                        <td>معالجة انتهاكات سياسات الشركة، وتقليل المخاطر والتقاضي.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>الإطار القانوني الحاكم</strong></td>
+                                        <td>الدستور (التعديل الرابع الأمريكي / المادة 8 الكندية) والقوانين الجنائية مثل CFAA.</td>
+                                        <td>سياسة الاستخدام المقبول (AUP)، لافتات التحذير، وقوانين العمل.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>شرط التفتيش</strong></td>
+                                        <td>يتطلب عادةً أمراً قضائياً بالتفتيش (<span class="term-en">Search Warrant</span>) مدعوماً بإفادة خطية (<span class="term-en">Affidavit</span>).</td>
+                                        <td>يعتمد على تفويض خط السلطة (<span class="term-en">Line of Authority</span>) وموافقة الموظف المسبقة عبر لافتة التحذير وAUP.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>أمثلة القضايا</strong></td>
+                                        <td>القرصنة الفيدرالية، الاحتيال الإلكتروني، استغلال الأطفال، الجرائم الجنائية.</td>
+                                        <td>الاختلاس، التجسس الصناعي، التحرش البريدي، الفصل التعسفي، سوء استخدام الإنترنت.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="lab-checklist" class="tab-content lab-group">
+                        <p><strong>قائمة التحقق الميدانية والقانونية للمحقق الرقمي:</strong></p>
+                        <div id="hw-checklist">
+                            <label class="checklist-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked', this.checked)"><span>1. التحقق من وجود التفويض القانوني (أمر تفتيش في القطاع العام أو طلب من جهة معتمدة في القطاع الخاص).</span></label>
+                            <label class="checklist-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked', this.checked)"><span>2. التمييز بين الحاجة لاستعادة البيانات العادية وبين متطلبات الحفظ الجنائي الصارم.</span></label>
+                            <label class="checklist-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked', this.checked)"><span>3. التنسيق مع أضلاع مثلث التحقيقات (فريق الاستجابة للحوادث وفريق إدارة المخاطر).</span></label>
+                            <label class="checklist-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked', this.checked)"><span>4. الالتزام بالمعايير الدولية مثل ISO 27037 وأفضل ممارسات SWGDE.</span></label>
+                            <label class="checklist-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked', this.checked)"><span>5. توثيق كل خطوة لدعم الإفادة الخطية (Affidavit) والمرفقات (Exhibits).</span></label>
+                            <label class="checklist-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked', this.checked)"><span>6. الالتزام التام بالموضوعية والسرية طوال مراحل الفحص والشهادة.</span></label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. الأدوات والقاموس والمراجع -->
+            <section id="tools-references">
+                <span class="section-tag">الأدوات والقاموس والمراجع</span>
+                <h2>🧰 9. الأدوات والمنظمات المذكورة في المحاضرة وقاموس المصطلحات</h2>
+
+                <h3>9.1 أبرز الأدوات والمنظمات والمعايير في المحاضرة</h3>
+                <div class="cards-grid">
+                    <div class="feature-card"><h4>EnCase &amp; FTK</h4><p>من أشهر المنتجات التجارية الرائدة عالمياً في فحص وتحليل الأدلة الجنائية الرقمية (<span class="term-en">Forensic Toolkit</span>).</p></div>
+                    <div class="feature-card"><h4>ILook &amp; Expert Witness</h4><p>برنامج <span class="term-en">ILook</span> الذي تصونه إدارة التحقيقات الجنائية بـ <span class="term-en">IRS</span>، وبرنامج <span class="term-en">Expert Witness</span> من <span class="term-en">ASR Data</span> لنظام ماكنتوش.</p></div>
+                    <div class="feature-card"><h4>FBI CART &amp; DoD DCFL</h4><p>فريق تحليل واستجابة الحاسوب بـ FBI (1984) ومختبر الطب الشرعي الحاسوبي لوزارة الدفاع الأمريكية.</p></div>
+                    <div class="feature-card"><h4>SWGDE &amp; IACIS</h4><p>المجموعة العلمية العاملة للأدلة الرقمية (2002) والرابطة الدولية لمتخصصي التحقيقات الحاسوبية (التدريب).</p></div>
+                    <div class="feature-card"><h4>ISO/IEC 27037 (2012)</h4><p>المعيار الدولي المعتمد لإرشادات تحديد الأدلة الرقمية وجمعها واقتنائها وحفظها.</p></div>
+                </div>
+
+                <h3>9.2 قاموس مصطلحات المحاضرة الثنائية اللغة</h3>
+                <div class="table-responsive">
+                    <table class="academic-table">
+                        <thead><tr><th>English Term</th><th>المعنى العربي</th><th>English Term</th><th>المعنى العربي</th></tr></thead>
+                        <tbody>
+                            <tr><td><span class="term-en">Digital Forensics</span></td><td>الأدلة الجنائية الرقمية / الطب الشرعي الرقمي</td><td><span class="term-en">Data Recovery</span></td><td>استعادة البيانات</td></tr>
+                            <tr><td><span class="term-en">Investigations Triad</span></td><td>مثلث التحقيقات</td><td><span class="term-en">Fourth Amendment</span></td><td>التعديل الرابع للدستور (التفتيش والمصادرة)</td></tr>
+                            <tr><td><span class="term-en">Case Law</span></td><td>السوابق القضائية</td><td><span class="term-en">Police Blotter</span></td><td>سجل الجرائم التاريخي للشرطة</td></tr>
+                            <tr><td><span class="term-en">DEFR</span></td><td>المستجيب الأول للأدلة الرقمية</td><td><span class="term-en">DES</span></td><td>أخصائي الأدلة الرقمية</td></tr>
+                            <tr><td><span class="term-en">Affidavit &amp; Exhibits</span></td><td>الإفادة الخطية المحلفة والمرفقات الداعمة</td><td><span class="term-en">Acceptable Use Policy (AUP)</span></td><td>سياسة الاستخدام المقبول</td></tr>
+                            <tr><td><span class="term-en">Line of Authority</span></td><td>خط السلطة (تحديد صلاحيات التحقيق والأدلة)</td><td><span class="term-en">Warning Banner</span></td><td>لافتة التحذير على الشاشات</td></tr>
+                            <tr><td><span class="term-en">BYOD</span></td><td>بيئة إحضار الأجهزة الشخصية للعمل</td><td><span class="term-en">Professional Conduct</span></td><td>السلوك المهني (الأخلاق، الموضوعية، السرية)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>9.3 المراجع العلمية المعتمدة</h3>
+                <ul class="content-list" style="margin-bottom:0;">
+                    <li><strong>Guide to Computer Forensics and Investigations:</strong> Bill Nelson, Amelia Phillips, Christopher Steuart — Cengage Learning.</li>
+                    <li><strong>ISO/IEC 27037:2012:</strong> Information technology — Security techniques — Guidelines for identification, collection, acquisition and preservation of digital evidence.</li>
+                    <li><strong>SWGDE:</strong> Best Practices for Computer Forensics (2002).</li>
+                </ul>
+            </section>
+
+            <!-- 10. الأسئلة الشاملة والملخص -->
+            <section id="comprehensive-review">
+                <span class="section-tag">المراجعة الشاملة والتلخيص</span>
+                <h2>📚 10. بنك الأسئلة الشاملة والملخص الختامي السريع</h2>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>📖 القسم الأول: أسئلة الفهم والتحليل النظري (8 أسئلة مع الإجابات النموذجية)</span>
+                        <span class="accordion-icon">▼</span>
+                    </button>
+                    <div class="accordion-body">
+                        <ol class="content-list" style="margin-bottom:0;">
+                            <li><strong>ما الفرق الجوهري بين الأدلة الجنائية الرقمية واستعادة البيانات؟</strong> استعادة البيانات تهدف لإنقاذ الملفات المحذوفة بالخطأ أو المفقودة بسبب عطل خادم أو انقطاع كهرباء لإعادة استخدامها؛ أما الأدلة الجنائية الرقمية فتجمع البيانات المشبوهة بأسلوب آمن دون تعديل وتفحصها لتحديد مصدرها ومحتواها وتقديمها كدليل قانوني للمحاكم.</li>
+                            <li><strong>اذكر أضلاع مثلث التحقيقات (Investigations Triad) ودور كل ضلع:</strong> (1) تقييم الثغرات/التهديدات وإدارة المخاطر: يختبر سلامة محطات العمل والخوادم. (2) كشف اختراق الشبكة والاستجابة للحوادث: يراقب سجلات جدار الحماية ويكشف الهجمات بأدوات آلية. (3) التحقيقات الرقمية: يدير التحقيقات ويحلل الأنظمة المشتبه في احتوائها على أدلة.</li>
+                            <li><strong>ما أهمية قانون فلوريدا 1978 وقانون CFAA 1986؟</strong> قانون فلوريدا 1978 كان أول تشريع يجرم التعديل أو الحذف غير المصرح به للبيانات؛ وقانون CFAA 1986 وضع الإطار الفيدرالي لمكافحة الاحتيال وإساءة استخدام الحاسوب.</li>
+                            <li><strong>متى يتم اللجوء إلى السوابق القضائية (Case Law)؟</strong> عندما تعجز القوانين النصية القائمة عن مواكبة التغير التكنولوجي السريع أو يكتنفها الغموض، فيُطبق المستشارون القانونيون أحكام قضايا مماثلة سابقة.</li>
+                            <li><strong>قارن بين دور DEFR ودور DES:</strong> المستجيب الأول (DEFR) يصل لمسرح الحادث ويقيّم الوضع ويجمع الأدلة ويحفظها؛ بينما أخصائي الأدلة الرقمية (DES) يمتلك المهارة لتحليل البيانات ويقرر متى يستدعي متخصصاً آخر للمساعدة.</li>
+                            <li><strong>ما هو سجل الجرائم (Police Blotter) وما هي الإفادة الخطية (Affidavit)؟</strong> Police Blotter قاعدة بيانات تاريخية للجرائم السابقة؛ وAffidavit بيان محلف يدعم الحقائق المتعلقة بجريمة ويجب أن يتضمن مرفقات (Exhibits) تدعم الادعاء.</li>
+                            <li><strong>كيف تقلل الشركات من مخاطر التقاضي عند التحقيق مع موظفيها؟</strong> بنشر سياسة استخدام مقبول (AUP) واضحة، وعرض لافتة تحذير (Warning Banner) تُلغي توقع الخصوصية، وتحديد خط السلطة (Line of Authority)، وحصر طلب التحقيق بجهة معتمدة (Authorized Requester).</li>
+                            <li><strong>ما ركائز السلوك المهني للمحقق الرقمي؟</strong> الالتزام بالأخلاق والقيم، والحفاظ على الموضوعية والحياد، وصون المصداقية عبر الحفاظ على السرية، وحضور التدريب المستمر لمواكبة تطور الأجهزة والبرمجيات والشبكات وأدوات الطب الشرعي.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>🛠️ القسم الثاني: أسئلة السيناريوهات التطبيقية (4 حالات محلولة)</span>
+                        <span class="accordion-icon">▼</span>
+                    </button>
+                    <div class="accordion-body">
+                        <ol class="content-list" style="margin-bottom:0;">
+                            <li><strong>حالة 1 (مدير قسم يريد تفتيش حاسوب موظف فوراً دون إذن):</strong> لا يحق له ذلك مباشرة؛ يجب الرجوع إلى <strong>خط السلطة (Line of Authority)</strong> وتقديم طلب عبر <strong>جهة طلب معتمدة (Authorized Requester)</strong> مثل الإدارة القانونية أو الأمن المؤسسي.</li>
+                            <li><strong>حالة 2 (موظف يعترض على فحص هاتفه الشخصي المتصل بشبكة الشركة):</strong> إذا كانت الشركة تطبق سياسة <strong>BYOD</strong> تنص على أن توصيل الجهاز الشخصي بشبكة العمل يُخضعه لقواعد ممتلكات الشركة، مع وجود لافتة تحذير واضحة، فإن الفحص يكون مغطى بالسياسة.</li>
+                            <li><strong>حالة 3 (ضابط شرطة يحمل أمر تفتيش للبحث عن مسروقات ورقية فوجد حاسوباً محمولاً):</strong> وفق مبادئ التعديل الرابع، يجب استصدار <strong>أمر تفتيش منفصل ومحدد</strong> للأدلة الرقمية قبل فحص محتوى الحاسوب حتى لا يُبطل الدليل.</li>
+                            <li><strong>حالة 4 (اكتشاف المحقق بيانات مالية سرية لا علاقة لها بالقضية):</strong> يلتزم بمبدأ <strong>الحفاظ على السرية (Confidentiality)</strong> والموضوعية، فلا يفشي أي معلومات خارج النطاق القانوني المأذون به.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="info-box success-box">
+                    <h4>📝 ملخص ختامي سريع للمحاضرة في 8 نقاط مركزة</h4>
+                    <ol class="content-list" style="margin-bottom:0.8rem;">
+                        <li><strong>الأدلة الجنائية الرقمية</strong> تجمع البيانات بأمان وتفحص مصدرها ومحتواها وتقدمها للمحاكم وفق القانون، وتختلف جذرياً عن <strong>استعادة البيانات</strong>.</li>
+                        <li>يعمل المحقق ضمن <strong>مثلث التحقيقات</strong> المتكامل مع فريقي تقييم المخاطر وكشف الاختراق والاستجابة للحوادث.</li>
+                        <li>تطور المجال تشريعياً (فلوريدا 1978، CFAA 1986)، ومؤسسياً (FBI CART 1984، DCFL)، ومعيارياً (SWGDE 2002، ISO 27037 في 2012)، وتقنياً (EnCase، FTK، ILook).</li>
+                        <li>يحمي <strong>التعديل الرابع</strong> الأفراد من التفتيش التعسفي، وتُستخدم <strong>السوابق القضائية (Case Law)</strong> لسد فجوة تأخر القوانين عن التقنية.</li>
+                        <li>في <strong>القطاع العام</strong>، يبدأ التحقيق ببلاغ وتقرير، ويؤمن <strong>DEFR</strong> المسرح ويحلل <strong>DES</strong> البيانات وتُقدَّم <strong>Affidavit</strong> مدعومة بالمرفقات.</li>
+                        <li>في <strong>القطاع الخاص</strong>، الهدف تقليل المخاطر وحماية الشركة عبر <strong>AUP</strong>، و<strong>لافتات التحذير</strong>، و<strong>خط السلطة</strong>، وسياسات <strong>BYOD</strong>.</li>
+                        <li>تشمل قضايا القطاع الخاص الشائعة: إساءة استخدام الأصول الحاسوبية، والبريد الإلكتروني، والإنترنت، والاختلاس والتجسس الصناعي.</li>
+                        <li><strong>السلوك المهني</strong> يقوم على الموضوعية، والسرية، والتدريب المستمر لمواكبة المستجدات التقنية.</li>
+                    </ol>
+                    <p style="margin-bottom:0;"><strong>القاعدة الذهبية للمحقق:</strong> الدليل الرقمي القوي هو الذي يجمع بين <strong>الدقة التقنية</strong> في الاستخراج والتحليل، و<strong>السلامة القانونية والأخلاقية</strong> في الإجراءات والحيازة.</p>
+                </div>
+            </section>
+
+            <!-- 11. بطاقات الاستذكار -->
+            <section id="flashcards">
+                <span class="section-tag">تثبيت المفاهيم النشط</span>
+                <h2>🗂️ 11. بطاقات الاستذكار التفاعلية (12 بطاقة)</h2>
+                <p>انقر على أي بطاقة لقلبها ومراجعة المصطلحات الأساسية للمحاضرة الثانية:</p>
+                <div class="flashcards-grid" id="flashcards-grid"></div>
+            </section>
+
+            <!-- 12. الكوز التقييمي -->
+            <section id="quiz">
+                <span class="section-tag">الكوز التقييمي للمحاضرة — 10 أسئلة</span>
+                <h2>✅ 12. اختبر فهمك (Quiz — 10 أسئلة)</h2>
+                <p>أجب عن الأسئلة العشرة الشاملة لمحاضرة مهنة الطب الشرعي الرقمي وتاريخه؛ ويتم حفظ أعلى نتيجة تلقائياً في متصفحك:</p>
+
+                <div class="quiz-container" id="quiz-app"></div>
+            </section>
+
+            <!-- التنقل السفلي -->
+            <div class="lecture-footer-nav">
+                <a href="Lecture-01.html" class="quiz-btn" style="text-decoration:none; margin:0; background:#4a5568;">👉 المحاضرة السابقة: 01 مدخل إلى التحري الرقمي</a>
+                <a href="index.html" class="quiz-btn" style="text-decoration:none; margin:0; background:var(--secondary);">📚 العودة لفهرس مقرر البحث الجنائي والتحري الرقمي</a>
+                <span class="quiz-btn" style="text-decoration:none; margin:0; opacity:0.55; cursor:not-allowed;" aria-disabled="true">المحاضرة التالية: 03 (قيد الإعداد) 👈</span>
+                <a href="../index.html" class="quiz-btn" style="text-decoration:none; margin:0;">🏠 البوابة الرئيسية للمنصة</a>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="site-footer"></div>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/lecture-header.js"></script>
+    <script src="../assets/js/quiz.js"></script>
+    <script>
+        // 1. 7-Topic Interactive Stepper
+        const lifecycleStages = [
+            { title: '1. ماهية المهنة والفرق عن استعادة البيانات', desc: 'الأدلة الجنائية الرقمية تجمع البيانات بشكل آمن وتفحص مصدرها ومحتواها وتقدمها للمحاكم وفق القوانين، بخلاف استعادة البيانات التي تنقذ الملفات المحذوفة بالخطأ أو المفقودة بسبب تعطل الخادم أو انقطاع الكهرباء.' },
+            { title: '2. مثلث التحقيقات (The Investigations Triad)', desc: 'منظومة عمل جماعية تضم: (1) تقييم الثغرات/التهديدات وإدارة المخاطر، (2) كشف اختراق الشبكة والاستجابة للحوادث، و(3) التحقيقات الرقمية.' },
+            { title: '3. نبذة تاريخية وتطور الأدوات والمعايير', desc: 'من قانون فلوريدا 1978 وCFAA 1986 وفريق FBI CART (1984)، إلى معايير SWGDE (2002) واعتماد ISO 27037 (2012) وأدوات EnCase وFTK وILook.' },
+            { title: '4. التعديل الرابع والسوابق القضائية (Case Law)', desc: 'التعديل الرابع يحمي من التفتيش والمصادرة التعسفية؛ وعندما تتأخر القوانين عن التطور التقني يُلجأ للسوابق القضائية لتفسير حالات البحث الإلكتروني.' },
+            { title: '5. تحقيقات القطاع العام وإنفاذ القانون', desc: 'تتولاها الوكالات الحكومية للملاحقة الجنائية؛ تبدأ ببلاغ وتقرير وتمر عبر DEFR (المسرح) وDES (التحليل) وتُختم بإفادة خطية (Affidavit) مدعومة بالمرفقات.' },
+            { title: '6. تحقيقات القطاع الخاص والسياسات المؤسسية', desc: 'تعالج انتهاكات السياسات والنزاعات وتقلل مخاطر التقاضي عبر سياسة الاستخدام المقبول (AUP)، ولافتات التحذير، وخط السلطة، وضوابط BYOD.' },
+            { title: '7. الحفاظ على السلوك المهني (Professional Conduct)', desc: 'التزام المحقق بالأخلاق والقيم، والحفاظ على الموضوعية، وصون المصداقية عبر السرية، والتدريب المستمر لمواكبة المستجدات التقنية.' }
+        ];
+
+        function showLifecycleStage(idx, btn) {
+            document.querySelectorAll('#lifecycle-stepper .stage-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            const s = lifecycleStages[idx];
+            document.getElementById('lifecycle-panel').innerHTML =
+                `<h4 style="margin-top:0; color:var(--primary); font-size:1.15rem;">${s.title}</h4>` +
+                `<p style="margin-bottom:0;">${s.desc}</p>`;
+        }
+        showLifecycleStage(0, document.querySelector('#lifecycle-stepper .stage-btn'));
+
+        // 2. Historical Eras Interactive Stepper
+        const historyEras = [
+            { title: '1978 – 1986: التشريعات المبكرة وتأسيس القواعد القانونية', desc: 'صدر قانون جرائم الحاسوب في فلوريدا عام 1978 ضد التعديل أو الحذف غير المصرح به للبيانات، وتبعه القانون الفيدرالي للاحتيال وإساءة استخدام الحاسوب (CFAA) عام 1986، ثم قوانين حقوق النشر والخصوصية والتحرش الإلكتروني واستغلال الأطفال.' },
+            { title: 'الثمانينيات والتسعينيات: نمو المجال وتأسيس الفرق المتخصصة', desc: 'تأسس فريق تحليل واستجابة الحاسوب بـ FBI (CART) عام 1984 وتعاون لاحقاً مع مختبر وزارة الدفاع (DCFL). وفي 1986 حقق كليف ستول مع القرصان ماركوس هيس، وطور الممارسون الهواة أدوات مخصصة (Ad-hoc tools).' },
+            { title: 'العقد الأول من القرن 21 – 2012: وضع المعايير الدولية', desc: 'أعدت مجموعة SWGDE ورقة "أفضل الممارسات في الأدلة الجنائية الرقمية" عام 2002، وتزايدت أهمية تحليل الهواتف وجرائم الإنترنت، وتُوجت الجهود باعتماد المعيار الدولي ISO 27037 في أكتوبر 2012.' },
+            { title: 'التسعينيات وما بعدها: تطور أدوات الطب الشرعي والتدريب', desc: 'قدمت منظمة IACIS تدريباً متخصصاً؛ وأنشأت مصلحة الضرائب الأمريكية (IRS) برامج أوامر التفتيش وتصون حالياً أداة ILook؛ وأنشأت ASR Data أداة Expert Witness للماكنتوش؛ وانتشرت أدوات EnCase وForensic Toolkit (FTK).' }
+        ];
+
+        function showHistoryEra(idx, btn) {
+            document.querySelectorAll('#history-stepper .stage-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            const h = historyEras[idx];
+            document.getElementById('history-panel').innerHTML =
+                `<h4 style="margin-top:0; color:var(--primary); font-size:1.15rem;">${h.title}</h4>` +
+                `<p style="margin-bottom:0;">${h.desc}</p>`;
+        }
+        showHistoryEra(0, document.querySelector('#history-stepper .stage-btn'));
+
+        // 3. Interactive Forensic Scenario Detector
+        const forensicCases = [
+            {
+                scenario: 'وصل مختص إلى مكتب مشتبه به فور وقوع حادث اختراق، فقام بتقييم الوضع وعزل الأجهزة وتصوير الأقراص للحفاظ على سلامة الأدلة دون تحليلها مخبرياً بعد.',
+                question: 'ما المسمى الوظيفي الدقيق لهذا المختص وفق المنهج؟',
+                choices: ['المستجيب الأول للأدلة الرقمية (DEFR)', 'أخصائي الأدلة الرقمية (DES)', 'مدقق داخلي (Internal Auditor)'],
+                correct: 0,
+                explain: 'المستجيب الأول للأدلة الرقمية (DEFR) هو المسؤول عن الوصول لموقع الحادث وتقييم الوضع وجمع الأدلة والحفاظ عليها.'
+            },
+            {
+                scenario: 'تعطل خادم الشركة بسبب انقطاع مفاجئ في التيار الكهربائي، فطلب مدير تقنية المعلومات استرجاع ملفات المحاسبة التالفة لمتابعة العمل اليومي دون وجود شبهة جريمة.',
+                question: 'أي تخصص ينطبق على هذه الحالة؟',
+                choices: ['الأدلة الجنائية الرقمية (Digital Forensics)', 'استعادة البيانات (Data Recovery)', 'تحقيقات القطاع العام'],
+                correct: 1,
+                explain: 'استعادة البيانات (Data Recovery) تختص باسترجاع المعلومات المحذوفة بالخطأ أو المفقودة نتيجة انقطاع الكهرباء أو تعطل الخادم.'
+            },
+            {
+                scenario: 'رغبت شركة خاصة في تقليل مخاطر التقاضي ومنع الموظفين من الاحتجاج بالخصوصية عند مراقبة بريدهم الإلكتروني الرسمي على شبكة العمل.',
+                question: 'ما الإجراء الوقائي المباشر الذي يظهر على شاشات الحاسوب لتحقيق ذلك؟',
+                choices: ['سجل الجرائم (Police Blotter)', 'لافتة التحذير (Warning Banner) مع AUP', 'الإفادة الخطية (Affidavit)'],
+                correct: 1,
+                explain: 'عرض لافتة تحذير (Warning Banner) على الشاشات يُعلم المستخدمين بأن النظام للمراقبة ويلغي توقع الخصوصية ويجعل الاستخدام موافقة ضمنية.'
+            },
+            {
+                scenario: 'واجه المحامون في قضية اختراق سحابي تقنية حديثة لا يوجد نص تشريعي صريح يعالجها بعد في القوانين المكتوبة.',
+                question: 'إلى ماذا يلجأ المستشارون القانونيون لمعالجة هذا الغموض؟',
+                choices: ['السوابق القضائية (Case Law)', 'استعادة البيانات (Data Recovery)', 'تقييم الثغرات (Vulnerability Assessment)'],
+                correct: 0,
+                explain: 'عندما لا تواكب القوانين المكتوبة التغير التكنولوجي السريع، تُستخدم السوابق القضائية (Case Law) لتطبيق أحكام قضايا مماثلة سابقة.'
+            }
+        ];
+        let forensicIndex = 0;
+
+        function renderForensicDetector(feedbackHtml) {
+            const fc = forensicCases[forensicIndex];
+            const btns = fc.choices.map((c, i) =>
+                `<button class="sim-btn" onclick="checkForensic(${i})">${c}</button>`
+            ).join('');
+            document.getElementById('forensic-detector-app').innerHTML =
+                `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">` +
+                `<strong>سيناريو تطبيقي ${forensicIndex + 1} من ${forensicCases.length}</strong>` +
+                `<button class="sim-btn" onclick="nextForensic()">سيناريو آخر ↻</button></div>` +
+                `<div class="info-box" style="margin:0.8rem 0;"><p style="margin:0;">${fc.scenario}</p></div>` +
+                `<div class="sim-output"><p style="font-weight:700; margin-bottom:0.6rem;">${fc.question}</p>` +
+                `<div class="sim-btn-row">${btns}</div>${feedbackHtml || ''}</div>`;
+        }
+
+        function checkForensic(choiceIdx) {
+            const fc = forensicCases[forensicIndex];
+            const isOk = choiceIdx === fc.correct;
+            const fb = isOk
+                ? `<div class="info-box success-box" style="margin:0.8rem 0 0;"><strong>✅ إجابة صحيحة!</strong> ${fc.explain}</div>`
+                : `<div class="info-box danger-box" style="margin:0.8rem 0 0;"><strong>❌ راجع التحليل:</strong> ${fc.explain}</div>`;
+            renderForensicDetector(fb);
+        }
+
+        function nextForensic() {
+            forensicIndex = (forensicIndex + 1) % forensicCases.length;
+            renderForensicDetector('');
+        }
+        renderForensicDetector('');
+
+        // 4. Flashcards (12 Cards)
+        const flashcardsData = [
+            { q: 'Digital Forensics<br>(الأدلة الجنائية الرقمية)', a: 'جمع البيانات بشكل آمن، فحصها لتحديد المصدر والمحتوى، تقديمها للمحاكم، وتطبيق القوانين على الأجهزة الرقمية.' },
+            { q: 'Data Recovery<br>(استعادة البيانات)', a: 'استرجاع المعلومات المحذوفة عن طريق الخطأ أو المفقودة بسبب انقطاع الكهرباء أو تعطل الخادم (تختلف عن الطب الشرعي).' },
+            { q: 'Investigations Triad<br>(مثلث التحقيقات)', a: 'فريق ثلاثي يضم: تقييم الثغرات وإدارة المخاطر، كشف اختراق الشبكة والاستجابة للحوادث، والتحقيقات الرقمية.' },
+            { q: 'Florida Act 1978 &amp; CFAA 1986', a: 'فلوريدا 1978 أول تشريع ضد تعديل أو حذف البيانات؛ وCFAA 1986 قانون الاحتيال وإساءة استخدام الحاسوب الفيدرالي.' },
+            { q: 'ISO 27037 &amp; SWGDE', a: 'SWGDE أعدت ورقة أفضل الممارسات عام 2002، واعتُمد معيار ISO 27037 للأدلة الجنائية الرقمية في أكتوبر 2012.' },
+            { q: 'Fourth Amendment<br>(التعديل الرابع)', a: 'يحمي حق الأفراد من التفتيش والمصادرة التعسفية؛ وتتطلب الأدلة الرقمية أوامر تفتيش منفصلة ومحددة.' },
+            { q: 'Case Law<br>(السوابق القضائية)', a: 'تطبيق أحكام قضايا مماثلة سابقة لمعالجة غموض القوانين عندما لا تواكب التشريعات التغير التكنولوجي.' },
+            { q: 'DEFR vs. DES', a: 'DEFR المستجيب الأول يجمع الأدلة ويحفظها في المسرح؛ وDES الأخصائي يحلل البيانات ويستدعي الخبراء عند الحاجة.' },
+            { q: 'Affidavit &amp; Police Blotter', a: 'Affidavit بيان محلف مدعوم بمرفقات (Exhibits)؛ وPolice Blotter سجل تاريخي للجرائم السابقة لدى الشرطة.' },
+            { q: 'AUP &amp; Warning Banner', a: 'سياسة الاستخدام المقبول ولافتة التحذير تُلغيان توقع الخصوصية وتثبتان موافقة المستخدم على المراقبة لتجنب التقاضي.' },
+            { q: 'Line of Authority &amp; BYOD', a: 'خط السلطة يحدد من يبدأ التحقيق ويحوز الأدلة؛ وسياسة BYOD تُخضع الأجهزة الشخصية المتصلة بشبكة العمل لقواعد الشركة.' },
+            { q: 'Professional Conduct<br>(السلوك المهني)', a: 'التزام المحقق بالأخلاق والموضوعية والسرية للحفاظ على المصداقية، مع التدريب المستمر لمواكبة التطور التقني.' }
+        ];
+
+        document.getElementById('flashcards-grid').innerHTML = flashcardsData.map(c =>
+            `<div class="flashcard" onclick="this.classList.toggle('flipped')">` +
+            `<div class="flashcard-inner">` +
+            `<div class="flashcard-front">${c.q}<small>انقر لقلب البطاقة ↺</small></div>` +
+            `<div class="flashcard-back">${c.a}</div>` +
+            `</div></div>`
+        ).join('');
+
+        // 5. Official 10-Question Lecture Quiz (saved under quiz_df_lec02)
+        const quizData = [
+            {
+                question: '1. أي مما يلي يميّز "استعادة البيانات (Data Recovery)" عن "الأدلة الجنائية الرقمية"؟',
+                options: [
+                    'تقديم الأدلة الرقمية إلى المحاكم الجنائية',
+                    'استرجاع المعلومات المحذوفة بالخطأ أو المفقودة بسبب تعطل الخادم أو انقطاع الكهرباء',
+                    'تطبيق القوانين على ممارسات الأجهزة الرقمية',
+                    'فحص البيانات المشبوهة لإثبات مصدرها الجنائي'
+                ],
+                correct: 1,
+                explanation: 'استعادة البيانات تركز على استرجاع الملفات المحذوفة عن طريق الخطأ أو المفقودة نتيجة انقطاع التيار الكهربائي أو تعطل الخادم.'
+            },
+            {
+                question: '2. ما الأضلاع الثلاثة المكونة لـ "مثلث التحقيقات (The Investigations Triad)"؟',
+                options: [
+                    'الشرطة، المحكمة، والمحامي',
+                    'تقييم الثغرات وإدارة المخاطر، كشف اختراق الشبكة والاستجابة للحوادث، والتحقيقات الرقمية',
+                    'استعادة البيانات، التشفير، والنسخ الاحتياطي',
+                    'القطاع العام، القطاع الخاص، والمحاكم الدولية'
+                ],
+                correct: 1,
+                explanation: 'يتكون مثلث التحقيقات (الشكل 1-2) من: تقييم الثغرات/التهديدات وإدارة المخاطر، وكشف اختراق الشبكة والاستجابة للحوادث، والتحقيقات الرقمية.'
+            },
+            {
+                question: '3. أي ضلع في مثلث التحقيقات يختص بمراقبة سجلات جدار الحماية والكشف عن هجمات المتسللين بأدوات آلية؟',
+                options: [
+                    'التحقيقات الرقمية (Digital Investigations)',
+                    'تقييم نقاط الضعف وإدارة المخاطر',
+                    'الكشف عن اختراقات الشبكة والاستجابة للحوادث',
+                    'إدارة التدقيق الداخلي'
+                ],
+                correct: 2,
+                explanation: 'فريق كشف اختراقات الشبكة والاستجابة للحوادث يكشف هجمات المتسللين باستخدام أدوات آلية ومراقبة سجلات جدار الحماية.'
+            },
+            {
+                question: '4. في أي عام تم اعتماد معيار ISO 27037 الدولي للأدلة الجنائية الرقمية؟',
+                options: [
+                    '1978',
+                    '1986',
+                    '2002',
+                    'أكتوبر 2012'
+                ],
+                correct: 3,
+                explanation: 'تم اعتماد معيار ISO 27037 (تكنولوجيا المعلومات - تقنيات الأمن) في أكتوبر 2012.'
+            },
+            {
+                question: '5. لماذا يلجأ المستشارون القانونيون إلى "السوابق القضائية (Case Law)" في القضايا الرقمية؟',
+                options: [
+                    'لأن القوانين المكتوبة الحالية لا تستطيع مواكبة وتيرة التغير التكنولوجي السريع',
+                    'لإلغاء الحاجة إلى أوامر التفتيش نهائياً',
+                    'لاستبدال الأدلة الرقمية بشهادات الشهود فقط',
+                    'لأن الأدلة الرقمية لا تُقبل في المحاكم الفيدرالية'
+                ],
+                correct: 0,
+                explanation: 'عندما تعجز القوانين عن مواكبة سرعة التطور التكنولوجي وتغيب النصوص المباشرة، تُستخدم السوابق القضائية لتطبيق أحكام قضايا مماثلة سابقة.'
+            },
+            {
+                question: '6. ما الدور الرئيسي للمستجيب الأول للأدلة الرقمية (DEFR)؟',
+                options: [
+                    'إصدار الأحكام القضائية في المحكمة',
+                    'الوصول إلى موقع الحادث وتقييم الوضع واتخاذ الاحتياطات لجمع الأدلة والحفاظ عليها',
+                    'كتابة سياسة الاستخدام المقبول للشركة',
+                    'صيانة برنامج ILook في مصلحة الضرائب'
+                ],
+                correct: 1,
+                explanation: 'يصل DEFR إلى موقع الحادث، ويقيّم الوضع، ويتخذ الاحتياطات اللازمة لجمع الأدلة الرقمية والحفاظ عليها.'
+            },
+            {
+                question: '7. ما المقصود بـ "الإفادة الخطية (Affidavit)" في الإجراءات القانونية؟',
+                options: [
+                    'قاعدة بيانات تاريخية للجرائم السابقة لدى الشرطة',
+                    'بيان محلف لدعم الحقائق المتعلقة بجريمة ويجب أن يتضمن مرفقات (Exhibits) تدعم الادعاء',
+                    'رسالة تحذير تظهر على شاشة الحاسوب عند تسجيل الدخول',
+                    'تقرير سنوي عن أداء موظفي الشركة'
+                ],
+                correct: 1,
+                explanation: 'الإفادة الخطية (Affidavit) هي بيان محلف لدعم الحقائق المتعلقة بجريمة ويجب أن تتضمن الأدلة والمرفقات (Exhibits) الداعمة للادعاء.'
+            },
+            {
+                question: '8. ما الهدف الأساسي لتحقيقات القطاع الخاص (Private-Sector Investigations)؟',
+                options: [
+                    'توجيه الاتهامات الجنائية وتنفيذ العقوبات السجنية',
+                    'معالجة انتهاكات سياسات الشركة والنزاعات القضائية وتقليل المخاطر التي تتعرض لها الشركة',
+                    'تعديل نصوص الدستور والتعديل الرابع',
+                    'مراقبة الشبكات الحكومية الفيدرالية'
+                ],
+                correct: 1,
+                explanation: 'تركز تحقيقات القطاع الخاص على انتهاكات سياسات الشركة والنزاعات (مثل الفصل التعسفي)، وتتمثل مهمة المحقق في تقليل المخاطر التي تتعرض لها الشركة.'
+            },
+            {
+                question: '9. كيف تساعد "لافتة التحذير (Warning Banner)" الشركات في تجنب التقاضي؟',
+                options: [
+                    'تقوم بتشفير القرص الصلب تلقائياً',
+                    'تُعلم المستخدمين أن النظام للمراقبة وتُلغي توقع الخصوصية وتجعل الاستخدام موافقة على المراقبة',
+                    'تمنع الموظفين من استخدام البريد الإلكتروني نهائياً',
+                    'تستبدل الحاجة إلى الإدارة القانونية'
+                ],
+                correct: 1,
+                explanation: 'تُعلم لافتة التحذير المستخدمين بأن المنظمة تحتفظ بحق المراقبة والفحص، مما يُلغي توقع الخصوصية ويجعل استخدام الشبكة موافقة ضمنية.'
+            },
+            {
+                question: '10. كيف يحافظ محقق الأدلة الجنائية الرقمية على مصداقيته وفق معايير السلوك المهني؟',
+                options: [
+                    'من خلال نشر تفاصيل التحقيقات للعامة فور انتهائها',
+                    'من خلال الحفاظ على السرية (Confidentiality) والموضوعية والتدريب المستمر',
+                    'من خلال الاكتفاء بالأدوات القديمة دون تدريب',
+                    'من خلال الانحياز للجهة التي تدفع أتعابه'
+                ],
+                correct: 1,
+                explanation: 'يحافظ المحقق على مصداقيته من خلال الحفاظ على السرية، والالتزام بالموضوعية والأخلاق، وحضور الدورات التدريبية لمواكبة التغييرات التقنية.'
+            }
+        ];
+
+        initLectureQuiz(quizData, 'quiz_df_lec02');
+    </script>
+</body>
+</html>
