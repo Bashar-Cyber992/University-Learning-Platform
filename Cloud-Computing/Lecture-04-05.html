@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="المحاضرتان الرابعة والخامسة من مقرر الحوسبة السحابية: أمن الحوسبة السحابية وحماية البيانات وإدارتها.">
+  <meta name="theme-color" content="#001C32">
+  <title>المحاضرة الرابعة والخامسة: أمن الحوسبة السحابية وحماية البيانات وإدارتها | SECOD</title>
+  <link rel="icon" type="image/x-icon" href="../assets/brand/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/brand/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/favicon/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:#0b2235; --muted:#607487; --primary:#001C32; --primary-2:#082d49;
+      --accent:#00cfc4; --accent-2:#00F6E4; --blue:#2563EB; --danger:#dc424e;
+      --warning:#d28a17; --success:#16845b; --surface:#ffffff; --surface-2:#f3f8fb;
+      --surface-3:#eaf1f6; --line:#dce6ed; --shadow:0 16px 44px rgba(0,28,50,.09);
+      --radius:18px; --reading-scale:1; --nav-h:72px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{margin:0;background:#eef3f7;color:var(--ink);font-family:"IBM Plex Sans Arabic","Cairo",Arial,sans-serif;line-height:1.9;font-size:16px}
+    body.dark-mode{background:#071725;color:#dce9f2;--surface:#0c2234;--surface-2:#102b40;--surface-3:#17364d;--line:#29475c;--ink:#e7f1f7;--muted:#a3b8c7;--shadow:0 18px 50px rgba(0,0,0,.28)}
+    body.reading-mode .hero-visual,body.reading-mode .sidebar,body.reading-mode .secod-platform-nav,body.reading-mode .lecture-nav-strip{display:none}
+    body.reading-mode .container{grid-template-columns:1fr;max-width:980px}
+    body.reading-mode .content-area{max-width:100%}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    code,.mono,.latin{font-family:Inter,"JetBrains Mono",monospace;direction:ltr;unicode-bidi:isolate}
+    .secod-platform-nav{position:sticky;top:0;z-index:1000;background:rgba(0,28,50,.97);backdrop-filter:blur(15px);color:#eafcff;border-bottom:1px solid rgba(0,246,228,.16);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+    .secod-platform-nav-inner{max-width:1440px;margin:auto;min-height:var(--nav-h);padding:10px 28px;display:flex;gap:22px;align-items:center;justify-content:space-between}
+    .nav-identity{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand{display:flex;align-items:center;gap:9px;color:#fff;font:800 1.05rem Inter,sans-serif;letter-spacing:.7px;white-space:nowrap}
+    .brand-logo{height:32px;width:auto;object-fit:contain;display:block}
+    .nav-sep{color:#527287}
+    .breadcrumbs{display:flex;align-items:center;gap:10px;color:#b5cbd8;font-size:.88rem;min-width:0}
+    .breadcrumbs a:hover{color:var(--accent-2)}
+    .crumb-current{color:#fff;white-space:nowrap}
+    .nav-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .nav-btn{border:1px solid rgba(220,245,255,.14);background:rgba(255,255,255,.055);color:#e9f7fb;border-radius:10px;padding:7px 10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.8rem;transition:.2s}
+    .nav-btn:hover,.nav-btn[aria-pressed="true"]{border-color:var(--accent);background:rgba(0,246,228,.12);color:#fff}
+    .nav-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+    .reading-progress-track{height:3px;background:rgba(255,255,255,.08);width:100%}
+    .reading-progress-fill{height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--accent-2));transition:width .12s linear}
+    .lecture-hero{position:relative;overflow:hidden;background:radial-gradient(circle at 18% 20%,rgba(0,246,228,.13),transparent 31%),linear-gradient(135deg,#001321 0%,#052d48 58%,#071f36 100%);color:#f3fbff;padding:55px 28px 48px}
+    .hero-watermark{position:absolute;left:4%;top:-55px;font:800 17rem/1 Inter,sans-serif;color:rgba(255,255,255,.025);pointer-events:none}
+    .hero-container{max-width:1360px;margin:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:44px;align-items:center;position:relative;z-index:1}
+    .hero-badges{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:17px}
+    .badge{font:700 .72rem Inter,sans-serif;letter-spacing:.7px;padding:6px 11px;border-radius:7px;background:rgba(0,246,228,.1);border:1px solid rgba(0,246,228,.27);color:#7efff3}
+    .badge-number{background:rgba(37,99,235,.18);border-color:rgba(95,144,255,.35);color:#b7d0ff}
+    .badge-verified{font-family:inherit;color:#d7e9f2;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);letter-spacing:0}
+    .hero-title-ar{font-size:clamp(2rem,4vw,3.35rem);line-height:1.35;margin:0 0 8px;font-weight:800;letter-spacing:-.7px}
+    .hero-title-en{font:600 clamp(1rem,1.6vw,1.25rem)/1.6 Inter,sans-serif;color:var(--accent-2);direction:ltr;text-align:right;margin-bottom:15px}
+    .hero-desc{max-width:850px;margin:0;color:#c1d5e1;font-size:1.07rem}
+    .academic-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+    .meta-card{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(255,255,255,.045);font-size:.82rem;color:#d6e6ef}
+    .meta-card strong{color:#fff}
+    .key-concept{margin-top:21px;border:1px solid rgba(0,246,228,.24);border-radius:14px;background:rgba(0,246,228,.055);overflow:hidden}
+    .key-concept button{width:100%;display:flex;align-items:center;gap:12px;text-align:right;color:#efffff;border:0;background:transparent;padding:13px 15px;cursor:pointer}
+    .key-concept .key-label{font:700 .68rem Inter,sans-serif;letter-spacing:1px;color:var(--accent-2);white-space:nowrap}
+    .key-concept .key-title{font-weight:700;flex:1}
+    .key-concept .key-body{display:none;padding:0 17px 15px;color:#cde3e9}
+    .key-concept.open .key-body{display:block}
+    .hero-visual{min-height:320px;border:1px solid rgba(0,246,228,.22);border-radius:24px;background:linear-gradient(145deg,rgba(8,57,79,.64),rgba(3,21,37,.76));display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 25px 70px rgba(0,0,0,.22)}
+    .hero-visual:before,.hero-visual:after{content:"";position:absolute;border:1px dashed rgba(0,246,228,.15);border-radius:50%;width:260px;height:260px}
+    .hero-visual:after{width:340px;height:340px}
+    .hero-visual svg{width:min(92%,430px);position:relative;z-index:1}
+    .visual-status{position:absolute;bottom:15px;left:15px;border:1px solid rgba(0,246,228,.22);border-radius:999px;background:rgba(0,17,31,.72);color:#bdfbf4;padding:5px 10px;font:600 .65rem Inter,sans-serif;letter-spacing:.5px}
+    .live-dot{display:inline-block;width:7px;height:7px;background:#19e3aa;border-radius:50%;margin-left:6px;box-shadow:0 0 12px #19e3aa}
+    .lecture-nav-strip{background:#fff;border-bottom:1px solid #dce6ed}
+    body.dark-mode .lecture-nav-strip{background:#0c2234;border-color:#29475c}
+    .lecture-nav-inner{max-width:1360px;margin:auto;padding:11px 28px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+    .lecture-nav-inner a{font-size:.85rem;color:#426277;padding:5px 8px;border-radius:8px}
+    body.dark-mode .lecture-nav-inner a{color:#c4d9e5}
+    .lecture-nav-inner a:hover{background:rgba(0,207,196,.09);color:var(--blue)}
+    .container{max-width:1440px;margin:32px auto 60px;padding:0 26px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start}
+    .sidebar{position:sticky;top:92px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px 16px;box-shadow:var(--shadow);max-height:calc(100vh - 115px);overflow:auto}
+    .sidebar h3{margin:0 0 13px;font-size:1rem;color:var(--primary);display:flex;align-items:center;gap:8px}
+    body.dark-mode .sidebar h3{color:#eefaff}
+    .sidebar ul{list-style:none;padding:0;margin:0;display:grid;gap:3px}
+    .sidebar a{display:block;padding:8px 10px;border-radius:9px;font-size:.83rem;color:var(--muted);line-height:1.55;border-right:3px solid transparent;transition:.18s}
+    .sidebar a:hover,.sidebar a.active{background:rgba(0,207,196,.09);color:var(--blue);border-right-color:var(--accent);font-weight:700}
+    body.dark-mode .sidebar a:hover,body.dark-mode .sidebar a.active{color:#69f4e9}
+    .content-area{min-width:0}
+    section{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,3vw,38px);margin-bottom:23px;box-shadow:0 7px 24px rgba(0,28,50,.035);scroll-margin-top:105px;font-size:calc(1rem * var(--reading-scale))}
+    section h2{margin:5px 0 15px;font-size:clamp(1.35rem,2.3vw,1.85rem);line-height:1.5;color:var(--primary);font-weight:800}
+    body.dark-mode section h2{color:#ecf8ff}
+    section h3{font-size:1.18rem;margin:25px 0 12px;color:var(--primary-2)}
+    body.dark-mode section h3{color:#a9d8ef}
+    section h4{margin:0 0 8px;font-size:1.02rem}
+    section p{margin:10px 0 15px}
+    .section-tag{display:inline-flex;align-items:center;gap:6px;color:#087c82;background:rgba(0,207,196,.10);border:1px solid rgba(0,207,196,.2);padding:4px 10px;border-radius:999px;font-size:.74rem;font-weight:700}
+    body.dark-mode .section-tag{color:#6ff9ed}
+    .source-tag{font-size:.7rem;color:var(--muted);margin-right:8px;font-weight:500}
+    .scenario-card,.concept-card,.info-box{border-radius:14px;padding:18px 20px;margin:18px 0;border:1px solid var(--line);background:var(--surface-2)}
+    .scenario-card{border-right:4px solid var(--blue);background:linear-gradient(120deg,rgba(37,99,235,.06),var(--surface-2))}
+    .scenario-card h4{color:var(--blue);margin-bottom:10px}
+    .concept-card{border-right:4px solid var(--accent);background:linear-gradient(120deg,rgba(0,207,196,.07),var(--surface-2))}
+    .concept-card h4{color:#087c82}
+    body.dark-mode .concept-card h4{color:#73f4e9}
+    .info-box{border-right:4px solid var(--blue)}
+    .info-box.warning{border-right-color:var(--warning);background:rgba(210,138,23,.07)}
+    .info-box.success{border-right-color:var(--success);background:rgba(22,132,91,.07)}
+    .info-box.danger{border-right-color:var(--danger);background:rgba(220,66,78,.07)}
+    .info-box strong{color:var(--primary)}
+    body.dark-mode .info-box strong{color:#fff}
+    .cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:17px 18px;transition:transform .2s,border-color .2s;min-width:0}
+    .card:hover{transform:translateY(-2px);border-color:rgba(0,207,196,.55)}
+    .card-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+    .card-icon{width:39px;height:39px;flex:0 0 39px;border-radius:12px;display:grid;place-items:center;background:rgba(0,207,196,.1);font-size:1.2rem}
+    .card h4{margin:0;color:var(--primary)}
+    body.dark-mode .card h4{color:#eaf8ff}
+    .card p{margin:5px 0 0;font-size:.94rem;color:var(--muted)}
+    .card ul{margin:8px 0 0;padding-right:19px;color:var(--muted);font-size:.91rem}
+    .table-responsive{width:100%;overflow-x:auto;margin:17px 0;border:1px solid var(--line);border-radius:13px}
+    table{width:100%;border-collapse:collapse;min-width:580px;background:var(--surface);font-size:.9rem}
+    th,td{padding:12px 14px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+    th{background:#062a43;color:#eaffff;font-weight:700}
+    td{color:var(--ink)}
+    tbody tr:nth-child(even){background:var(--surface-2)}
+    tbody tr:last-child td{border-bottom:0}
+    .flow-container{background:var(--surface-2);border:1px solid var(--line);border-radius:15px;padding:18px;margin:18px 0}
+    .flow-container h4{color:#087c82}
+    .flow-steps{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap}
+    .flow-node{flex:1 1 145px;min-width:130px;background:var(--surface);border:1px solid #b9d8df;border-radius:12px;padding:12px;text-align:center;font-weight:700;font-size:.89rem}
+    .flow-node small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
+    .flow-arrow{align-self:center;color:var(--blue);font-size:1.45rem;font-weight:800;padding:0 2px}
+    .step-list{counter-reset:step;list-style:none;padding:0;margin:15px 0;display:grid;gap:10px}
+    .step-list li{counter-increment:step;position:relative;padding:12px 54px 12px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}
+    .step-list li:before{content:counter(step);position:absolute;right:13px;top:11px;width:29px;height:29px;border-radius:9px;background:var(--primary);color:var(--accent-2);display:grid;place-items:center;font:700 .85rem Inter,sans-serif}
+    .term{font-weight:700;color:var(--primary-2)}
+    body.dark-mode .term{color:#8edcf6}
+    .pill{display:inline-block;direction:ltr;unicode-bidi:isolate;font:600 .74rem Inter,sans-serif;background:rgba(37,99,235,.09);color:var(--blue);padding:3px 8px;border-radius:6px;margin:2px}
+    .inline-note{color:var(--muted);font-size:.87rem}
+    details.accordion{border:1px solid var(--line);border-radius:12px;margin:11px 0;background:var(--surface);overflow:hidden}
+    details.accordion summary{padding:13px 16px;cursor:pointer;font-weight:700;color:var(--primary);list-style:none;display:flex;justify-content:space-between;gap:12px}
+    body.dark-mode details.accordion summary{color:#e7f6ff}
+    details.accordion summary::-webkit-details-marker{display:none}
+    details.accordion summary:after{content:"＋";color:var(--blue);font-size:1.1rem}
+    details.accordion[open] summary:after{content:"−"}
+    .accordion-body{padding:0 17px 16px;color:var(--muted)}
+    .comparison-highlight{font-weight:700;color:var(--success)}
+    .callout-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+    .callout{background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:15px;text-align:center}
+    .callout strong{display:block;font:800 1.55rem Inter,sans-serif;color:var(--blue);direction:ltr}
+    .callout span{font-size:.82rem;color:var(--muted)}
+    .source-note{border-top:1px dashed var(--line);margin-top:22px;padding-top:11px;color:var(--muted);font-size:.75rem}
+    .flashcards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:18px}
+    .flashcard{min-height:190px;perspective:900px;cursor:pointer;outline:none;border:0;padding:0;width:100%;background:transparent;color:inherit;text-align:inherit}
+    .flashcard-inner{height:100%;min-height:190px;position:relative;transform-style:preserve-3d;transition:transform .55s}
+    .flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+    .flashcard:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:14px}
+    .flashcard-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:17px;background:var(--surface-2)}
+    .flashcard-front{font-weight:800;color:var(--primary)}
+    body.dark-mode .flashcard-front{color:#ecfaff}
+    .flashcard-front small{display:block;font-weight:500;color:var(--muted);margin-top:12px}
+    .flashcard-back{transform:rotateY(180deg);background:linear-gradient(145deg,rgba(0,207,196,.12),var(--surface-2));color:var(--ink);font-size:.9rem}
+    .quiz-container{border:1px solid var(--line);border-radius:15px;background:var(--surface-2);padding:20px;margin-top:17px}
+    .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.85rem}
+    .quiz-progress{height:7px;background:var(--surface-3);border-radius:99px;overflow:hidden;margin:12px 0 20px}
+    .quiz-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--accent));transition:width .25s}
+    .quiz-question{font-size:1.08rem;font-weight:800;margin:0 0 15px;color:var(--primary)}
+    body.dark-mode .quiz-question{color:#effaff}
+    .quiz-options{display:grid;gap:9px}
+    .quiz-option{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:11px 13px;border-radius:10px;text-align:right;cursor:pointer;transition:.15s}
+    .quiz-option:hover:not(:disabled){border-color:var(--blue);background:rgba(37,99,235,.06)}
+    .quiz-option.correct{border-color:var(--success);background:rgba(22,132,91,.12)}
+    .quiz-option.wrong{border-color:var(--danger);background:rgba(220,66,78,.1)}
+    .quiz-option:disabled{cursor:default;opacity:1}
+    .quiz-feedback{margin-top:13px;border-radius:10px;padding:11px 13px;font-size:.9rem;display:none}
+    .quiz-feedback.show{display:block}
+    .quiz-feedback.good{background:rgba(22,132,91,.1);color:var(--success)}
+    .quiz-feedback.bad{background:rgba(220,66,78,.1);color:var(--danger)}
+    .quiz-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+    .primary-btn,.secondary-btn{border:0;border-radius:10px;padding:10px 17px;cursor:pointer;font-weight:700}
+    .primary-btn{background:var(--primary);color:#eaffff}
+    .primary-btn:disabled{opacity:.4;cursor:not-allowed}
+    .secondary-btn{background:var(--surface-3);color:var(--ink)}
+    .quiz-result{text-align:center;padding:20px}
+    .quiz-result strong{display:block;font:800 2.2rem Inter,sans-serif;color:var(--blue);direction:ltr}
+    .footer{background:#001321;color:#a8c3d1;padding:30px 24px;text-align:center;border-top:3px solid var(--accent)}
+    .footer strong{color:#e7fbff}
+    .footer small{display:block;margin-top:5px;color:#7f9eaf}
+    .back-top{position:fixed;bottom:20px;left:20px;z-index:900;width:43px;height:43px;border:0;border-radius:13px;background:var(--primary);color:var(--accent-2);box-shadow:var(--shadow);cursor:pointer;display:none}
+    .back-top.show{display:grid;place-items:center}
+    .ltr-box{direction:ltr;text-align:left}
+    .lecture-divider-banner{scroll-margin-top:105px;background:linear-gradient(135deg,#001C32 0%,#082d49 100%);color:#f3fbff;border:1px solid rgba(0,246,228,.28);border-right:5px solid var(--accent-2);border-radius:var(--radius);padding:22px 26px;margin:0 0 23px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .lecture-divider-banner .ldb-badge{font:700 .75rem Inter,sans-serif;letter-spacing:.8px;padding:5px 12px;border-radius:999px;background:rgba(0,246,228,.12);border:1px solid rgba(0,246,228,.35);color:var(--accent-2);display:inline-block;margin-bottom:8px}
+    .lecture-divider-banner h2{margin:0;font-size:clamp(1.25rem,2.2vw,1.7rem);color:#ffffff;font-weight:800}
+    .lecture-divider-banner p{margin:6px 0 0;color:#b8d0de;font-size:.92rem}
+    .toc-lecture-jump{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+    .toc-lecture-jump a{text-align:center;padding:8px 6px;border-radius:10px;background:rgba(0,207,196,.1);border:1px solid rgba(0,207,196,.28);color:var(--primary);font-weight:700;font-size:.8rem;border-right:1px solid rgba(0,207,196,.28)}
+    body.dark-mode .toc-lecture-jump a{color:#7efaf0;background:rgba(0,246,228,.08)}
+    .toc-lecture-jump a:hover{background:rgba(0,207,196,.2);color:var(--blue)}
+    .site-footer,footer.site-footer{text-align:right;direction:rtl;background:var(--surface);border-top:1px solid var(--line);color:var(--muted);margin-top:auto;font-size:.875rem;width:100%}
+    .footer-inner{max-width:1200px;margin:0 auto;padding:40px 24px 24px}
+    .footer-academic-grid{display:grid;grid-template-columns:2fr 1fr 1.25fr;gap:32px;align-items:start}
+    .footer-col-header{display:flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:700;color:var(--primary);margin:0 0 12px;letter-spacing:-.01em}
+    body.dark-mode .footer-col-header,body.dark-mode .footer-brand-title,body.dark-mode .footer-institutional-list li strong{color:#eefaff}
+    .footer-col-header span.footer-col-icon{font-size:1.1rem;line-height:1}
+    .footer-brand-title{font-size:1.35rem;font-weight:800;color:var(--primary);letter-spacing:-.02em;line-height:1.1;margin:0}
+    .footer-brand-tagline{font-size:.78rem;color:var(--blue);font-weight:700;font-family:Inter,sans-serif;letter-spacing:.02em;margin-top:.2rem;display:block}
+    body.dark-mode .footer-brand-tagline{color:var(--accent-2)}
+    .footer-desc-text{font-size:.88rem;color:var(--muted);line-height:1.75;margin:12px 0 0;max-width:480px}
+    .footer-nav-list,.footer-institutional-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem}
+    .footer-nav-list li a{color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;gap:.4rem;transition:color .15s ease,transform .15s ease}
+    .footer-nav-list li a:hover{color:var(--blue);transform:translateX(-3px)}
+    body.dark-mode .footer-nav-list li a:hover{color:var(--accent-2)}
+    .footer-institutional-list li{font-size:.88rem;color:var(--muted);line-height:1.6;display:flex;align-items:center;gap:.45rem}
+    .footer-institutional-list li strong{color:var(--primary);font-weight:700}
+    .footer-bottom-bar{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted)}
+    .footer-bottom-bar p{margin:0}
+    @media(max-width:900px){.footer-academic-grid{grid-template-columns:1fr 1fr;gap:24px}.footer-identity-col{grid-column:1 / -1}}
+    @media(max-width:600px){.footer-academic-grid{grid-template-columns:1fr;gap:24px}.footer-inner{padding:32px 16px 20px}.footer-bottom-bar{flex-direction:column;text-align:center;justify-content:center}}
+    @media(max-width:1080px){.hero-container{grid-template-columns:1fr .65fr;gap:25px}.nav-actions .nav-btn span{display:none}.container{grid-template-columns:245px minmax(0,1fr)}}
+    @media(max-width:820px){.secod-platform-nav-inner{padding:10px 15px}.breadcrumbs{display:none}.hero-container{grid-template-columns:1fr}.hero-visual{min-height:235px;max-width:520px;width:100%;margin:auto}.container{grid-template-columns:1fr;padding:0 15px;margin-top:18px}.sidebar{position:relative;top:auto;max-height:none}.sidebar ul{grid-template-columns:repeat(2,minmax(0,1fr))}.lecture-hero{padding:38px 18px}.lecture-nav-inner{padding:10px 15px}.flashcards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.nav-actions{gap:4px}.nav-btn{padding:7px 8px}.nav-btn span{display:none}.brand{font-size:.9rem}.hero-title-ar{font-size:1.75rem}.hero-title-en{text-align:right;font-size:.9rem}.academic-strip{display:grid}.meta-card{font-size:.75rem}.sidebar ul{grid-template-columns:1fr}.cards-grid{grid-template-columns:1fr}.callout-grid{grid-template-columns:1fr}.flashcards-grid{grid-template-columns:1fr 1fr}section{padding:20px 16px}.flow-steps{display:grid;grid-template-columns:1fr}.flow-arrow{transform:rotate(-90deg);justify-self:center}.quiz-container{padding:14px}.hero-watermark{font-size:10rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body data-course="cloud-computing">
+  <div class="secod-lecture-experience" id="secodLectureExperience">
+    <nav class="secod-platform-nav" id="secodPlatformNav" aria-label="شريط تنقل المنصة والمحاضرة">
+      <div class="secod-platform-nav-inner">
+        <div class="nav-identity">
+          <a class="brand" href="../index.html" title="الرئيسية | SECOD Platform"><img src="../assets/brand/logo/secod-logo-dark.png" alt="SECOD Logo" class="brand-logo"><span>SECOD</span></a>
+          <span class="nav-sep">/</span>
+          <div class="breadcrumbs"><a href="index.html">☁️ الحوسبة السحابية</a><span class="nav-sep">/</span><span class="crumb-current">المحاضرتان 04–05</span></div>
+        </div>
+        <div class="nav-actions" aria-label="أدوات الصفحة">
+          <button class="nav-btn" id="bookmarkBtn" type="button" aria-label="حفظ المحاضرة"><svg viewBox="0 0 24 24"><path d="M6 3.8A1.8 1.8 0 0 1 7.8 2h8.4A1.8 1.8 0 0 1 18 3.8V22l-6-3.7L6 22z"/></svg><span>حفظ</span></button>
+          <button class="nav-btn" id="shareBtn" type="button" aria-label="مشاركة المحاضرة"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 9 6.6 4.4"/></svg><span>مشاركة</span></button>
+          <button class="nav-btn" id="fontBtn" type="button" aria-label="تغيير حجم الخط">A± <span>الخط</span></button>
+          <button class="nav-btn" id="readingBtn" type="button" aria-pressed="false" aria-label="وضع القراءة">◉ <span>قراءة</span></button>
+          <button class="nav-btn" id="fullscreenBtn" type="button" aria-label="ملء الشاشة">⛶</button>
+          <button class="nav-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="تبديل المظهر">☾ <span>المظهر</span></button>
+        </div>
+      </div>
+      <div class="reading-progress-track" aria-hidden="true"><div class="reading-progress-fill" id="readingProgressFill"></div></div>
+    </nav>
+
+    <header class="lecture-hero">
+      <div class="hero-watermark" aria-hidden="true">04–05</div>
+      <div class="hero-container">
+        <div class="hero-info">
+          <div class="hero-badges">
+            <span class="badge">☁ CLOUD COMPUTING</span>
+            <span class="badge badge-number">LECTURE 04–05</span>
+            <span class="badge badge-verified">🛡️ مادة المحاضرة الرسمية</span>
+          </div>
+          <h1 class="hero-title-ar">المحاضرة الرابعة والخامسة: أمن الحوسبة السحابية وحماية البيانات وإدارتها</h1>
+          <div class="hero-title-en">Cloud Computing Security, Data Protection and Management</div>
+          <p class="hero-desc">من فهم التهديدات الأمنية إلى حماية الهوية والبيانات، ومراقبة الأنظمة والاستجابة للحوادث، ثم تنظيم المسؤوليات والحوكمة والامتثال والتكاليف في البيئة السحابية.</p>
+          <div class="academic-strip">
+            <div class="meta-card">👨‍🏫 <span>أستاذ المقرر:</span> <strong>Prof. Abdo Nasser Shewia</strong></div>
+            <div class="meta-card">👥 <span>القسم:</span> <strong>الأمن السيبراني والشبكات • IT</strong></div>
+            <div class="meta-card">📑 <span>المصدر:</span> <strong>السلايدات الرسمية - 22 نوفمبر 2026</strong></div>
+          </div>
+          <div class="key-concept" id="keyConcept">
+            <button type="button" aria-expanded="false" aria-controls="keyConceptBody"><span class="key-label">⚡ KEY CONCEPT</span><span class="key-title">أمن السحابة مسؤولية مشتركة تبدأ من الهوية ولا تنتهي عند التشفير.</span><span>⌄</span></button>
+            <div class="key-body" id="keyConceptBody">تتحقق الحماية بتكامل السرية والسلامة والتوافر، وإدارة الهويات والصلاحيات، وتشفير البيانات ومفاتيحها، والنسخ الاحتياطي والمراقبة والاستجابة للحوادث، مع وضوح التزامات مزود الخدمة والعميل والالتزام بالحوكمة واتفاقية مستوى الخدمة.</div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="رسم توضيحي لحماية البيئة السحابية">
+          <svg viewBox="0 0 460 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="سحابة محاطة بدرع أمني واتصالات">
+            <defs><radialGradient id="g1"><stop stop-color="#00F6E4" stop-opacity=".28"/><stop offset="1" stop-color="#00F6E4" stop-opacity="0"/></radialGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00F6E4"/><stop offset="1" stop-color="#2563EB"/></linearGradient></defs>
+            <circle cx="230" cy="158" r="128" fill="url(#g1)"/>
+            <path d="M76 72v190M154 38v264M306 38v264M384 72v190M38 112h384M38 190h384M38 268h384" stroke="#00F6E4" stroke-opacity=".12" stroke-dasharray="4 7"/>
+            <path d="M128 176c0-19 15-34 34-34 5-30 31-52 62-52 24 0 45 13 56 33 5-2 10-3 16-3 24 0 44 20 44 44 0 24-20 43-44 43H170c-23 0-42-14-42-31Z" fill="#062C45" stroke="url(#g2)" stroke-width="3"/>
+            <path d="M230 111 279 130v37c0 39-23 60-49 73-26-13-49-34-49-73v-37l49-19Z" fill="#092D48" stroke="#00F6E4" stroke-width="2.5"/>
+            <path d="m207 168 16 16 33-37" stroke="#00F6E4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M230 34V82M97 104l53 35M363 104l-53 35M91 249l63-35M369 249l-63-35" stroke="#00F6E4" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="5 5"/>
+            <circle cx="97" cy="104" r="7" fill="#001C32" stroke="#00F6E4" stroke-width="2"/><circle cx="363" cy="104" r="7" fill="#001C32" stroke="#00F6E4" stroke-width="2"/><circle cx="230" cy="34" r="7" fill="#001C32" stroke="#00F6E4" stroke-width="2"/>
+            <rect x="143" y="276" width="174" height="25" rx="6" fill="#001C32" stroke="#00F6E4" stroke-opacity=".55"/><text x="230" y="293" fill="#83fff4" text-anchor="middle" font-family="Inter,Arial" font-size="10" letter-spacing="1.4">CLOUD SECURITY LAYER</text>
+          </svg>
+          <div class="visual-status"><span class="live-dot"></span>CLOUD SECURITY // CIA + IAM + MONITORING</div>
+        </div>
+      </div>
+    </header>
+    <div class="lecture-nav-strip"><div class="lecture-nav-inner"><a href="Lecture-03.html">→ المحاضرة السابقة: 03</a><a href="index.html">📚 فهرس مقرر الحوسبة السحابية</a><a href="#lecture-04">📘 المحاضرة الرابعة</a><a href="#lecture-05">📗 المحاضرة الخامسة</a></div></div>
+  </div>
+
+  <div class="container">
+    <aside class="sidebar" aria-label="فهرس المحاضرة">
+      <h3>📑 محتويات المحاضرتين</h3>
+      <div class="toc-lecture-jump" aria-label="الانتقال السريع بين المحاضرتين">
+        <a href="#lecture-04">📘 المحاضرة 04</a>
+        <a href="#lecture-05">📗 المحاضرة 05</a>
+      </div>
+      <ul>
+        <li><a href="#intro" class="active">🚀 0. المقدمة وأهداف التعلم</a></li>
+        <li><a href="#security-basics">🛡️ 1. مفهوم الأمن ومثلث CIA</a></li>
+        <li><a href="#threats">⚠️ 2. التهديدات الأمنية السحابية</a></li>
+        <li><a href="#iam">🪪 3. إدارة الهوية والوصول IAM</a></li>
+        <li><a href="#encryption">🔐 4. التشفير وإدارة المفاتيح</a></li>
+        <li><a href="#backup">💾 5. النسخ الاحتياطي والتعافي</a></li>
+        <li><a href="#monitoring">📡 6. مراقبة الأنظمة السحابية</a></li>
+        <li><a href="#incident-response">🚨 7. إدارة الحوادث والاستجابة</a></li>
+        <li><a href="#shared-responsibility">🤝 8. المسؤولية المشتركة</a></li>
+        <li><a href="#sla">📄 9. اتفاقية مستوى الخدمة SLA</a></li>
+        <li><a href="#governance">⚖️ 10. الحوكمة والامتثال</a></li>
+        <li><a href="#cost">💰 11. إدارة التكاليف</a></li>
+        <li><a href="#lab">🧪 12. التطبيق العملي</a></li>
+        <li><a href="#activities">🎯 13. الأنشطة والحلول</a></li>
+        <li><a href="#summary">📌 14. الملخص الختامي</a></li>
+        <li><a href="#flashcards">🗂️ 15. بطاقات الاستذكار</a></li>
+        <li><a href="#quiz">📝 16. الاختبار التفاعلي</a></li>
+      </ul>
+    </aside>
+
+    <main class="content-area">
+      <div class="lecture-divider-banner" id="lecture-04">
+        <div>
+          <span class="ldb-badge">LECTURE 04 • المحاضرة الرابعة</span>
+          <h2>📘 المحاضرة الرابعة: أمن الحوسبة السحابية، التهديدات، الهوية وحماية البيانات</h2>
+          <p>مفهوم الأمن ومثلث CIA، التهديدات السحابية، إدارة الهوية والوصول (IAM)، التشفير وإدارة المفاتيح، والنسخ الاحتياطي والتعافي.</p>
+        </div>
+      </div>
+      <section id="intro">
+        <span class="section-tag">مدخل استراتيجي <span class="source-tag">ملف المحاضرة: ص 1–2</span></span>
+        <h2>🚀 0. المقدمة، سيناريو الانطلاق، وأهداف التعلم</h2>
+        <div class="scenario-card">
+          <h4>🎬 سيناريو واقعي: جامعة تعتمد على منصة سحابية</h4>
+          <p>تستخدم جامعة منصة تعليم إلكتروني تحتوي على حسابات 10,000 طالب و500 عضو هيئة تدريس، وتخزن المحاضرات والاختبارات والدرجات والبيانات الأكاديمية. المنصة متاحة عبر الإنترنت، لكن مجرد استضافة البيانات في مركز بيانات تابع لمزود سحابي لا يجعلها آمنة تلقائياً.</p>
+          <p>قد ينكشف سجل طالب بسبب صلاحيات زائدة، أو يتوقف الاختبار بسبب هجوم حجب خدمة، أو تُفقد البيانات بسبب خلل لا توجد له نسخة قابلة للاستعادة. السؤال الهندسي: كيف نصمم منظومة تمنع الوصول غير المصرح به، وتكشف الحوادث، وتحد من أثرها، وتحافظ على استمرارية الخدمة؟</p>
+        </div>
+        <div class="info-box warning"><strong>سياق المقدمة في ملف المصدر:</strong> تربط السلايدات أهمية أمن السحابة بحوادث واضطرابات تقنية وتسريب بيانات، وتذكر أمثلة باسمَي SkyWest Airlines وEnvoy Air وتواريخ في 2025 و2026. تُعرض هذه الوقائع هنا بوصفها أمثلة منقولة من ملف المحاضرة، ولم يجرِ في هذه الصفحة تحقق خارجي مستقل من تفاصيلها أو أرقامها.</div>
+        <h3>🎯 مخرجات التعلم المستهدفة (Learning Outcomes)</h3>
+        <div class="cards-grid">
+          <article class="card"><div class="card-header"><span class="card-icon">🛡️</span><h4>1. فهم أمن السحابة</h4></div><p>تعريف Cloud Computing Security وفهم السرية والسلامة والتوافر (CIA Triad)، وربط كل هدف بالمخاطر التي يواجهها.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">⚠️</span><h4>2. تحليل التهديدات</h4></div><p>تمييز الوصول غير المصرح به، وتسريب البيانات، والبرمجيات الخبيثة، وهجمات DoS/DDoS، وسوء ضبط الإعدادات.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">🪪</span><h4>3. حماية الهوية والوصول</h4></div><p>التمييز بين Identification وAuthentication وAuthorization، وتطبيق MFA وPoLP وRBAC.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">🔐</span><h4>4. حماية البيانات</h4></div><p>شرح التشفير في مراحل التخزين والنقل والمعالجة، وإدارة مفاتيح التشفير عبر KMS.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">💾</span><h4>5. الاستمرارية والتعافي</h4></div><p>مقارنة أنواع النسخ الاحتياطي وفهم Backup وData Recovery وDisaster Recovery.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">📡</span><h4>6. المراقبة والاستجابة</h4></div><p>قراءة مؤشرات الأداء والسجلات والتنبيهات، وفهم مراحل Incident Management.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">🤝</span><h4>7. الحوكمة والعقود</h4></div><p>تحديد مسؤوليات المزود والعميل، وقراءة عناصر SLA، وفهم الامتثال وإدارة التكاليف.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">🧪</span><h4>8. بناء حل تطبيقي</h4></div><p>تطبيق ضوابط مترابطة لتأمين منصة تعليم إلكتروني وتحليل حالات من بيئات صحية وتجارية.</p></article>
+        </div>
+      </section>
+
+      <section id="security-basics">
+        <span class="section-tag">المحور الأول: الأساس الأمني <span class="source-tag">ص 3</span></span>
+        <h2>🛡️ 1. مفهوم أمن الحوسبة السحابية ومثلث CIA</h2>
+        <p><strong>أمن الحوسبة السحابية (Cloud Computing Security)</strong> هو مجموعة السياسات والإجراءات والتقنيات والضوابط التي تحمي البيانات والتطبيقات والأنظمة والموارد المستضافة في البيئات السحابية من التهديدات والهجمات، ومن الوصول أو التعديل أو الحذف أو التسريب غير المصرح به.</p>
+        <p>لا يقتصر الأمن على منع الاختراق؛ بل يشمل بقاء البيانات صحيحة، وإمكانية الوصول إلى الخدمات عند الحاجة، واستمرار موثوقية التشغيل. لذلك يضم التشفير وإدارة الصلاحيات والمصادقة متعددة العوامل والمراقبة والنسخ الاحتياطي وإدارة المخاطر.</p>
+        <div class="concept-card"><h4>💡 القاعدة الجوهرية: مثلث أمن المعلومات (CIA Triad)</h4><p>يمكن تنظيم أهداف الحماية الأساسية في ثلاثة محاور متكاملة؛ أي خلل في أحدها قد يسبب إخفاقاً أمنياً حتى لو كان المحوران الآخران سليمين.</p></div>
+        <div class="cards-grid">
+          <article class="card"><div class="card-header"><span class="card-icon">🔒</span><h4>السرية (Confidentiality)</h4></div><p>حماية البيانات من الاطلاع غير المصرح به. مثال: ألا يتمكن موظف الاستقبال من قراءة السجلات الطبية التفصيلية إذا لم تكن مطلوبة لعمله.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">🧩</span><h4>السلامة (Integrity)</h4></div><p>ضمان عدم تعديل البيانات أو العبث بها دون تصريح. مثال: منع تغيير درجات الطالب أو سجلات الدفع من حساب لا يملك صلاحية التعديل.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">⚡</span><h4>التوافر (Availability)</h4></div><p>ضمان إمكانية الوصول إلى البيانات والخدمات عند الحاجة. مثال: استمرار منصة الاختبارات في العمل وعدم توقفها أمام المستخدمين بسبب عطل أو هجوم.</p></article>
+        </div>
+        <div class="flow-container"><h4>ربط الهدف الأمني بنوع الضرر</h4><div class="flow-steps">
+          <div class="flow-node">Confidentiality<small>منع كشف البيانات</small></div><div class="flow-arrow">⇄</div>
+          <div class="flow-node">Integrity<small>منع التعديل غير المصرح</small></div><div class="flow-arrow">⇄</div>
+          <div class="flow-node">Availability<small>منع التعطيل وفقد الوصول</small></div>
+        </div></div>
+        <div class="info-box success"><strong>للتذكر:</strong> قراءة شخص غير مخوّل للملف تمس السرية؛ تعديل سجل دون إذن يمس السلامة؛ توقف المنصة وقت الاختبار يمس التوافر.</div>
+      </section>
+
+      <section id="threats">
+        <span class="section-tag">المحور الأول: التهديدات الأمنية <span class="source-tag">ص 3–11</span></span>
+        <h2>⚠️ 2. أبرز التهديدات الأمنية في الحوسبة السحابية</h2>
+        <p>التهديد هو حدث أو نشاط قد يستغل ضعفاً في الهوية أو الإعداد أو البرنامج أو البنية التشغيلية للتأثير في البيانات أو الخدمات. فهم طبيعة كل تهديد يساعد على اختيار إجراء حماية مناسب بدلاً من استخدام حل واحد لكل المشكلات.</p>
+        <h3>2.1 الوصول غير المصرح به (Unauthorized Access)</h3>
+        <p>يحدث عندما يتمكن شخص من الدخول إلى نظام أو بيانات لا يملك الصلاحيات اللازمة لها. من أسبابه سرقة كلمة المرور أو ضعف إعدادات الدخول أو عدم ضبط صلاحيات الحساب.</p>
+        <div class="scenario-card"><h4>مثال جامعي</h4><p>يحصل شخص على كلمة مرور موظف في نظام شؤون الطلاب، ثم يدخل إلى النظام ويطّلع على بيانات الطلاب أو يحاول تعديلها. الحساب صحيح تقنياً، لكن الشخص الذي يستخدمه ليس صاحب الهوية أو لا يملك الإذن للعملية المطلوبة.</p></div>
+        <p><strong>وسائل الحماية:</strong> استخدام كلمات مرور قوية، وتفعيل المصادقة متعددة العوامل (MFA)، وتحديد صلاحيات المستخدمين، ومراقبة محاولات الدخول. ويمكن للنظام إيقاف الحساب مؤقتاً وإرسال تنبيه بعد تكرار إدخال كلمة مرور خاطئة.</p>
+
+        <h3>2.2 تسريب البيانات (Data Breach)</h3>
+        <p>هو كشف بيانات سرية أو حساسة أو إتاحتها لأشخاص غير مصرح لهم، سواء بسبب اختراق إلكتروني أو خطأ بشري أو ضعف في إجراءات الحماية أو ضبط غير صحيح للخدمة.</p>
+        <div class="scenario-card"><h4>مثال من بيئة الأعمال</h4><p>تخزن شركة بيانات العملاء في قاعدة بيانات سحابية، لكن إعداداً خاطئاً يجعل قاعدة البيانات متاحة للعامة، فيستطيع أشخاص الاطلاع على أسماء العملاء وأرقام هواتفهم ومعلوماتهم.</p></div>
+        <div class="cards-grid">
+          <article class="card"><div class="card-header"><span class="card-icon">🔐</span><h4>تشفير البيانات (Data Encryption)</h4></div><p>تحويل البيانات إلى صيغة غير مفهومة لمن لا يمتلك مفتاح فك التشفير. فحتى إذا حصل غير المصرح له على ملف مشفر، لا تكون محتوياته مقروءة مباشرة دون المفتاح المناسب.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">👤</span><h4>التحكم في الوصول (Access Control)</h4></div><p>منح المستخدم البيانات التي يحتاج إليها فقط. الطبيب يطلع على السجلات الطبية المرتبطة بعمله، وموظف الحسابات يطلع على الفواتير والمدفوعات فقط.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">💾</span><h4>النسخ الاحتياطي (Data Backup)</h4></div><p>الاحتفاظ بنسخ إضافية وآمنة لاستعادة البيانات عند الفقد أو التلف أو الهجوم. مثال: نسخ مشفرة للبيانات المالية في موقع منفصل عن النظام الرئيسي.</p></article>
+        </div>
+
+        <h3>2.3 البرمجيات الخبيثة (Malware)</h3>
+        <p>هي برامج أو تطبيقات تُصمم لإلحاق الضرر بالأنظمة والأجهزة والشبكات، أو اختراقها، أو سرقة المعلومات، أو تعطيل الخدمات. وقد تؤدي في البيئة السحابية إلى تسريب البيانات أو تشفيرها أو اختراق الحسابات والأنظمة؛ لذا تبرز أهمية برامج الحماية والتحديثات الأمنية ومراقبة الأنشطة المشبوهة.</p>
+        <div class="table-responsive"><table><thead><tr><th>النوع</th><th>الفكرة الأساسية</th><th>مثال تطبيقي</th></tr></thead><tbody>
+          <tr><td><strong>الفيروسات (Viruses)</strong></td><td>برامج ضارة ترتبط بملفات أو برامج، وقد تتكاثر عند تشغيلها وتسبب إتلاف البيانات أو تعطيل النظام.</td><td>فتح ملف مصاب يؤدي إلى انتقال الإصابة إلى ملفات أخرى وربما حذفها أو إتلافها.</td></tr>
+          <tr><td><strong>أحصنة طروادة (Trojans)</strong></td><td>تبدو للمستخدم كبرنامج طبيعي أو مفيد، لكنها تخفي وظائف ضارة مثل سرقة المعلومات أو فتح منفذ وصول.</td><td>تنزيل برنامج تحرير صور يبدو موثوقاً لكنه يحتوي على تعليمات لسرقة كلمات المرور.</td></tr>
+          <tr><td><strong>برامج التجسس (Spyware)</strong></td><td>تراقب نشاط المستخدم وتجمع معلومات عنه دون علمه أو موافقته.</td><td>تطبيق غير موثوق يجمع بيانات المستخدم أو بيانات الدخول ويرسلها إلى جهة خارجية.</td></tr>
+          <tr><td><strong>برامج الفدية (Ransomware)</strong></td><td>تشفّر الملفات أو تمنع الوصول إليها ثم تطلب مبلغاً مالياً مقابل استعادة الوصول.</td><td>تشفير ملفات العملاء والسجلات المحاسبية وظهور مطالبة مالية لفك التشفير.</td></tr>
+        </tbody></table></div>
+
+        <h3>2.4 هجمات حجب الخدمة (DoS / DDoS)</h3>
+        <p>هجمات تستهدف تعطيل موقع أو خادم أو نظام أو شبكة عبر إرسال عدد كبير جداً من الطلبات أو البيانات خلال فترة قصيرة حتى تتجاوز قدرة النظام على المعالجة والاستجابة. النتيجة المعتادة هي بطء الخدمة أو توقفها عن خدمة المستخدمين الحقيقيين؛ والهدف المباشر هنا هو تعطيل التوافر وليس بالضرورة سرقة البيانات.</p>
+        <div class="cards-grid">
+          <article class="card"><div class="card-header"><span class="card-icon">🖥️</span><h4>DoS - Denial of Service</h4></div><p>هجوم مصدره غالباً جهاز واحد أو مصدر واحد يرسل عدداً كبيراً من الطلبات إلى خادم مستهدف بهدف استهلاك موارده ومنعه من الاستجابة.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">🌐</span><h4>DDoS - Distributed Denial of Service</h4></div><p>هجوم موزع يستخدم عدداً كبيراً من الأجهزة المصابة أو المخترقة لإرسال طلبات متزامنة من مصادر متعددة، ما يجعل اكتشافه والتعامل معه أكثر صعوبة.</p></article>
+        </div>
+        <h4>كيف يتطور أثر هجوم حجب الخدمة؟</h4>
+        <ol class="step-list">
+          <li>تصل أعداد كبيرة من الطلبات إلى الخادم المستهدف.</li><li>يحاول الخادم استقبال الطلبات ومعالجتها.</li><li>تُستهلك موارد المعالج والذاكرة وسعة الشبكة.</li><li>تقل قدرة الخادم على استقبال طلبات المستخدمين الحقيقيين.</li><li>تصبح الخدمة بطيئة جداً أو تتوقف عن العمل.</li>
+        </ol>
+        <div class="scenario-card"><h4>مثال: فترة تسجيل المقررات</h4><p>تتعرض منصة جامعة لهجوم DDoS أثناء تسجيل المقررات. قد تظهر صفحات بطيئة، ويفشل الطلاب في تسجيل الدخول أو تسجيل المقررات، وتتوقف بعض الخدمات الإلكترونية، وتتأثر الأعمال الإدارية والأكاديمية.</p></div>
+        <p><strong>وسائل الحماية الواردة في المحاضرة:</strong> أنظمة كشف التسلل (IDS) لمراقبة الحركة واكتشاف النشاط غير الطبيعي، وتصفية حركة المرور (Traffic Filtering)، وخدمات الحماية من DDoS لامتصاص الحركة الضارة وتخفيفها، وموزعات الأحمال (Load Balancing)، وجدران الحماية (Firewalls) للتحكم في الحركة وفق قواعد أمنية.</p>
+        <div class="table-responsive"><table><thead><tr><th>وجه المقارنة</th><th>DoS</th><th>DDoS</th></tr></thead><tbody>
+          <tr><td>مصدر الهجوم</td><td>غالباً مصدر واحد</td><td>مصادر متعددة</td></tr><tr><td>الأجهزة المستخدمة</td><td>غالباً جهاز واحد</td><td>أجهزة كثيرة</td></tr><tr><td>حجم الهجوم</td><td>قد يكون محدوداً نسبياً</td><td>قد يكون كبيراً جداً</td></tr><tr><td>الاكتشاف</td><td>أسهل نسبياً</td><td>أكثر صعوبة</td></tr><tr><td>التعامل</td><td>قد تكفي إجراءات أبسط نسبياً</td><td>قد يحتاج إلى حماية متخصصة</td></tr>
+        </tbody></table></div>
+
+        <h3>2.5 سوء ضبط الإعدادات الأمنية (Security Misconfiguration)</h3>
+        <p>هو حدوث أخطاء في إعداد أو تهيئة الأنظمة والأجهزة وقواعد البيانات والشبكات والتطبيقات بما يجعلها غير محمية بالشكل الكافي. قد ينتج عن ترك الإعدادات الافتراضية، أو إعطاء المستخدمين صلاحيات أكثر من حاجتهم، أو تعطيل وسائل الحماية، أو إتاحة البيانات للعامة دون قصد.</p>
+        <div class="scenario-card"><h4>مثال: مساحة تخزين سحابية عامة</h4><p>ينشئ مسؤول مساحة تخزين لحفظ ملفات الشركة ويجعل الوصول إليها ممكناً لأي شخص يمتلك الرابط. قد يؤدي ذلك إلى كشف الملفات المالية وبيانات العملاء والموظفين والرواتب، واستغلال المعلومات في الاحتيال والإضرار بسمعة الشركة.</p></div>
+        <div class="table-responsive"><table><thead><tr><th>صورة الخطأ</th><th>التفسير</th><th>الإجراء الوقائي</th></tr></thead><tbody>
+          <tr><td>Default Passwords</td><td>ترك كلمات المرور الافتراضية كما هي.</td><td>تغيير بيانات الدخول الافتراضية واعتماد كلمات مرور قوية.</td></tr>
+          <tr><td>Excessive Permissions</td><td>منح الموظف صلاحيات لا يحتاج إليها.</td><td>تطبيق PoLP وربط الصلاحيات بالدور الوظيفي.</td></tr>
+          <tr><td>Public Access</td><td>جعل قاعدة بيانات أو مساحة تخزين متاحة للعامة.</td><td>تعطيل الوصول العام غير الضروري والتحقق من إعدادات المشاركة.</td></tr>
+          <tr><td>Disabled Security Controls</td><td>تعطيل جدار حماية أو آلية مراقبة وحماية.</td><td>تفعيل الضوابط المطلوبة واختبار عملها.</td></tr>
+          <tr><td>Outdated Security Settings</td><td>استخدام إعدادات قديمة لا تلائم متطلبات الحماية.</td><td>مراجعة الإعدادات وتحديث خطوط الأساس الأمنية.</td></tr>
+        </tbody></table></div>
+        <p><strong>طرق الحماية:</strong> مراجعة إعدادات الموارد السحابية (Cloud Configuration Review)، وإلغاء الصلاحيات العامة غير الضرورية (Disable Unnecessary Public Access)، واعتماد خطوط أساس آمنة (Security Baselines)، واستخدام أدوات الفحص الأمني الآلي (Automated Security Scanning Tools).</p>
+        <div class="info-box"><strong>مثال صحي:</strong> إذا كان جميع موظفي المستشفى يستطيعون الاطلاع على السجلات الطبية، فهذا تجاوز للصلاحيات. يُصحح ذلك بتحديد صلاحيات مختلفة وفق الوظيفة؛ الطبيب يرى المعلومات الطبية اللازمة لرعاية مرضاه، والمحاسب يرى البيانات المالية المطلوبة فقط.</div>
+        <h3>2.6 التمييز بين سوء الإعداد والبرمجيات الخبيثة</h3>
+        <div class="table-responsive"><table><thead><tr><th>وجه المقارنة</th><th>سوء ضبط الإعدادات الأمنية</th><th>البرمجيات الخبيثة</th></tr></thead><tbody>
+          <tr><td>طبيعة المشكلة</td><td>أخطاء في إعداد النظام</td><td>برامج ضارة</td></tr><tr><td>سبب الحدوث</td><td>إعدادات غير آمنة</td><td>تثبيت أو تشغيل برنامج خبيث</td></tr><tr><td>مثال</td><td>إتاحة قاعدة بيانات للعامة</td><td>برنامج يسرق كلمات المرور</td></tr><tr><td>المعالجة</td><td>تصحيح الإعدادات والصلاحيات</td><td>اكتشاف البرمجية وإزالتها ومعالجة أثرها</td></tr>
+        </tbody></table></div>
+        <div class="info-box warning"><strong>تنبيه مفاهيمي:</strong> قد يحدث الاختراق بسبب إعداد بسيط غير آمن، دون الحاجة إلى برمجية معقدة أو استغلال ثغرة متقدمة. لذلك تعد مراجعة الإعدادات والصلاحيات عملاً أمنياً مستمراً لا خطوة تُنفذ مرة واحدة.</div>
+      </section>
+
+      <section id="iam">
+        <span class="section-tag">المحور الثاني: تقنيات الوصول <span class="source-tag">ص 12–14</span></span>
+        <h2>🪪 3. إدارة الهوية والوصول (Identity and Access Management - IAM)</h2>
+        <p><strong>إدارة الهوية والوصول (IAM)</strong> مجموعة الأدوات والسياسات التي تحدد هوية المستخدم، وتتحقق من شخصيته، ثم تحدد الموارد التي يسمح له باستخدامها والعمليات التي يستطيع تنفيذها. وهي تجيب عن ثلاثة أسئلة متتابعة لا ينبغي الخلط بينها.</p>
+        <div class="table-responsive"><table><thead><tr><th>السؤال</th><th>المفهوم</th><th>المعنى</th><th>مثال</th></tr></thead><tbody>
+          <tr><td>من أنت؟</td><td><strong>Identification</strong><span class="pill">تحديد الهوية</span></td><td>تقديم مُعرّف يميز المستخدم.</td><td>اسم المستخدم أو البريد الإلكتروني.</td></tr>
+          <tr><td>هل أنت صاحب هذه الهوية؟</td><td><strong>Authentication</strong><span class="pill">المصادقة</span></td><td>التحقق من صحة الهوية.</td><td>كلمة مرور أو رمز تحقق أو بصمة.</td></tr>
+          <tr><td>ما الذي يسمح لك بفعله؟</td><td><strong>Authorization</strong><span class="pill">التفويض</span></td><td>تحديد الأفعال والموارد المسموح بها بعد التحقق.</td><td>قراءة سجل أو إدخال درجة أو إدارة مستخدم.</td></tr>
+        </tbody></table></div>
+        <h3>3.1 المصادقة (Authentication)</h3>
+        <p>هي عملية التأكد من أن الشخص الذي يحاول الدخول هو المستخدم الحقيقي. وتختلف وسائلها بحسب نوع العامل المستخدم للتحقق.</p>
+        <div class="cards-grid">
+          <article class="card"><div class="card-header"><span class="card-icon">🔑</span><h4>Password</h4></div><p>كلمة المرور: إدخال سر مرتبط بالحساب.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">📲</span><h4>Verification Code</h4></div><p>رمز تحقق يصل إلى الهاتف أو وسيلة تحقق أخرى.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">👆</span><h4>Fingerprint Authentication</h4></div><p>التحقق باستخدام بصمة الإصبع.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">🙂</span><h4>Face Recognition</h4></div><p>التحقق من وجه المستخدم.</p></article>
+        </div>
+        <div class="concept-card"><h4>المصادقة متعددة العوامل (Multi-Factor Authentication - MFA)</h4><p>تطلب من المستخدم تقديم أكثر من وسيلة تحقق، مثل كلمة المرور مع رمز إضافي يصل إلى هاتفه. في مثال المستشفى، لا يسمح النظام للموظف بالدخول بعد إدخال كلمة المرور فقط؛ بل يجب إكمال خطوة رمز التحقق أيضاً، فتقل فائدة كلمة المرور المسروقة وحدها.</p></div>
+        <h3>3.2 التفويض وتحديد الصلاحيات (Authorization)</h3>
+        <p>بعد التأكد من هوية المستخدم، يقرر النظام ما يمكنه الوصول إليه وما يمكنه تنفيذه. قد يستخدم جميع العاملين النظام نفسه، لكن تختلف الصلاحيات باختلاف الوظيفة.</p>
+        <div class="table-responsive"><table><thead><tr><th>المستخدم</th><th>الصلاحيات الممنوحة</th></tr></thead><tbody>
+          <tr><td>مدير النظام (System Administrator)</td><td>إدارة المستخدمين والإعدادات والأنظمة.</td></tr><tr><td>موظف القبول والتسجيل</td><td>الاطلاع على بيانات الطلاب وتحديث بيانات التسجيل.</td></tr><tr><td>عضو هيئة التدريس</td><td>الاطلاع على قوائم الطلاب وإدخال الدرجات.</td></tr><tr><td>الطالب</td><td>الاطلاع على بياناته وجدوله ونتائجه فقط.</td></tr>
+        </tbody></table></div>
+        <h3>3.3 مبدأ أقل صلاحية (Principle of Least Privilege - PoLP)</h3>
+        <p>يعني منح المستخدم الحد الأدنى من الصلاحيات اللازمة لأداء مهامه، دون إضافة صلاحيات لا يحتاج إليها.</p>
+        <div class="scenario-card"><h4>مثال محاسبي</h4><p>يحتاج موظف المحاسبة إلى الاطلاع على الفواتير وإدخال القيود المحاسبية، لكنه لا يحتاج إلى تعديل حسابات المستخدمين أو قراءة ملفات الموارد البشرية؛ لذلك يمنح صلاحيات المحاسبة فقط.</p></div>
+        <p><strong>أهمية PoLP:</strong> تقليل إساءة استخدام الصلاحيات، والحد من الضرر إذا اختُرق حساب موظف، وحماية البيانات الحساسة، وتسهيل الرقابة على أنشطة المستخدمين.</p>
+        <h3>3.4 التحكم في الوصول بناءً على الأدوار (Role-Based Access Control - RBAC)</h3>
+        <p>أسلوب لإدارة الصلاحيات تُحدد فيه مجموعة صلاحيات لكل وظيفة أو دور، ثم يُربط المستخدم بالدور المناسب بدلاً من تعريف كل صلاحية لكل مستخدم على حدة.</p>
+        <div class="flow-container"><h4>آلية RBAC باختصار</h4><div class="flow-steps"><div class="flow-node">المستخدم<small>موظف أو طالب</small></div><div class="flow-arrow">←</div><div class="flow-node">الدور الوظيفي<small>Manager / Accountant / Sales / Inventory</small></div><div class="flow-arrow">←</div><div class="flow-node">الصلاحيات<small>عمليات وموارد محددة</small></div></div></div>
+        <p>في شركة تجارية يمكن إنشاء أدوار مثل مدير (Manager)، ومحاسب (Accountant)، وموظف مبيعات (Sales Employee)، ومسؤول مخزون (Inventory Officer). عندما يُضاف موظف إلى دور مناسب يحصل على الصلاحيات المعرفة لهذا الدور، ما يسهل الإدارة مع زيادة عدد المستخدمين.</p>
+        <div class="info-box success"><strong>التمييز الامتحاني:</strong> Identification يحدد الاسم أو المعرّف؛ Authentication يثبت أن المستخدم هو صاحب الهوية؛ Authorization يحدد ما يمكنه فعله. أما PoLP فهو مبدأ لتقليل الصلاحيات، وRBAC أسلوب لتنظيم الصلاحيات حسب الدور.</div>
+      </section>
+
+      <section id="encryption">
+        <span class="section-tag">المحور الثاني: حماية البيانات <span class="source-tag">ص 14–17</span></span>
+        <h2>🔐 4. تشفير البيانات في الحوسبة السحابية وإدارة المفاتيح</h2>
+        <p><strong>التشفير (Data Encryption)</strong> عملية تحويل البيانات من شكل مقروء إلى صيغة غير مفهومة، بحيث لا يستطيع الاطلاع عليها إلا من يمتلك مفتاح فك التشفير المناسب (Decryption Key). الغرض هو تقليل أثر اعتراض البيانات أو الحصول على نسخة منها دون تصريح.</p>
+        <h3>4.1 التشفير خلال مراحل دورة حياة البيانات</h3>
+        <div class="table-responsive"><table><thead><tr><th>النوع</th><th>متى تتم الحماية؟</th><th>ما الذي يحميه؟</th><th>مثال</th></tr></thead><tbody>
+          <tr><td><strong>Encryption at Rest</strong></td><td>أثناء التخزين</td><td>البيانات المحفوظة على الأقراص أو قواعد البيانات أو وحدات التخزين السحابية.</td><td>تشفير ملفات شهادات الطلاب المخزنة في مساحة سحابية.</td></tr>
+          <tr><td><strong>Encryption in Transit</strong></td><td>أثناء النقل</td><td>البيانات المنتقلة بين جهاز المستخدم والخادم أو بين خادمين.</td><td>استخدام HTTPS المعتمد على TLS لحماية الاتصال.</td></tr>
+          <tr><td><strong>Encryption in Use</strong></td><td>أثناء المعالجة</td><td>البيانات أثناء تنفيذ العمليات الحسابية والتحليلية عليها.</td><td>استخدام Confidential Computing لمعالجة بيانات عملاء داخل بيئة آمنة.</td></tr>
+        </tbody></table></div>
+        <h3>4.2 التشفير أثناء النقل: HTTPS وTLS</h3>
+        <p><strong>HTTPS (Hypertext Transfer Protocol Secure)</strong> هو بروتوكول اتصال آمن بين المتصفح والخادم، ويعتمد على بروتوكولات تشفير مثل <strong>TLS (Transport Layer Security)</strong>. عند تسجيل الطالب بياناته في منصة الجامعة، يساعد الاتصال المشفر على حمايتها من الاعتراض أثناء انتقالها عبر الشبكة.</p>
+        <h3>4.3 التشفير أثناء المعالجة والحوسبة السرية</h3>
+        <p><strong>الحوسبة السرية (Confidential Computing)</strong> تقنية تعتمد على إنشاء بيئة معالجة آمنة ومعزولة داخل المعالج تُعرف باسم <strong>Trusted Execution Environment (TEE)</strong>. تعالج البيانات داخل هذه البيئة مع حماية إضافية أثناء التنفيذ، وتقييد وصول النظام والعمليات الأخرى إليها.</p>
+        <div class="scenario-card"><h4>مثال تطبيقي: تحليل بيانات بنك لدى مزود سحابي</h4><ol><li>يرسل البنك البيانات إلى الخادم السحابي لإجراء التحليل.</li><li>تُنفذ العمليات داخل بيئة آمنة ومعزولة (TEE).</li><li>تُقيّد قدرة مكونات النظام غير المصرح لها على الاطلاع على البيانات أثناء المعالجة.</li><li>يحصل البنك على نتائج التحليل مع تقليل تعرّض البيانات الأصلية.</li></ol><p><strong>كيف تتحقق الحماية؟</strong> بعزل البيانات والعمليات، وتقييد وصول النظام والبرامج الأخرى، واستخدام التشفير وآليات التحقق من سلامة بيئة التنفيذ.</p></div>
+        <h3>4.4 إدارة مفاتيح التشفير (Key Management)</h3>
+        <p>لا يكفي تشفير البيانات إذا كان مفتاح فك التشفير مكشوفاً أو متاحاً لأشخاص غير مناسبين؛ لأن امتلاك المفتاح الصحيح قد يسمح بقراءة البيانات المشفرة. لذلك تستخدم المؤسسات خدمة إدارة مفاتيح التشفير (Key Management Service - KMS) لإنشاء المفاتيح وتخزينها وإدارتها والتحكم في استخدامها.</p>
+        <div class="table-responsive"><table><thead><tr><th>وظيفة KMS</th><th>المصطلح</th><th>التفسير</th></tr></thead><tbody>
+          <tr><td>إنشاء المفاتيح</td><td>Key Generation</td><td>إنشاء مفاتيح تشفير قوية وآمنة.</td></tr><tr><td>تخزين المفاتيح</td><td>Key Storage</td><td>حفظها في بيئة آمنة ومنفصلة عن البيانات المشفرة.</td></tr><tr><td>التحكم في الوصول</td><td>Access Control</td><td>تحديد الأشخاص والأنظمة المسموح لها باستخدام المفاتيح.</td></tr><tr><td>تدوير المفاتيح</td><td>Key Rotation</td><td>تغيير المفاتيح دورياً وفق السياسة الأمنية.</td></tr><tr><td>إلغاء المفاتيح</td><td>Key Revocation</td><td>إيقاف صلاحية مفتاح عند الاشتباه في اختراقه أو انتهاء الحاجة إليه.</td></tr><tr><td>مراقبة الاستخدام</td><td>Key Monitoring</td><td>تسجيل استخدام المفاتيح ومتابعة الأنشطة المرتبطة بها.</td></tr>
+        </tbody></table></div>
+        <div class="scenario-card"><h4>مثال على إدارة المفاتيح داخل شركة</h4><p>تشفّر الشركة أسماء العملاء وأرقامهم وبياناتهم المالية، ثم تحفظ مفتاح التشفير في KMS، وتسمح لمسؤولين وأنظمة محددة باستخدامه فقط. يطلب التطبيق استعمال المفتاح وفق الصلاحيات. وعند مغادرة مسؤول الشركة تُلغى صلاحياته لمنعه من استخدام المفاتيح.</p></div>
+        <div class="info-box warning"><strong>نقطة دقيقة:</strong> التشفير يحمي قابلية قراءة البيانات، لكنه لا يعوّض التحكم في الوصول ولا سلامة إعدادات التخزين ولا حماية مفاتيح التشفير. الحماية الفعلية تتطلب هذه الضوابط معاً.</div>
+      </section>
+
+      <section id="backup">
+        <span class="section-tag">المحور الثاني: الاستمرارية <span class="source-tag">ص 18–19</span></span>
+        <h2>💾 5. النسخ الاحتياطي واستعادة البيانات والتعافي من الكوارث</h2>
+        <p><strong>النسخ الاحتياطي (Backup)</strong> هو إنشاء نسخ إضافية من البيانات والملفات وقواعد البيانات لاستخدامها عند فقدان البيانات الأصلية أو تلفها أو حذفها أو تعرضها لهجوم. أما <strong>استعادة البيانات (Data Recovery)</strong> فهي إعادة البيانات أو الأنظمة إلى حالة صالحة للاستخدام بعد حدوث مشكلة.</p>
+        <h3>5.1 أنواع النسخ الاحتياطي (Backup Types)</h3>
+        <div class="table-responsive"><table><thead><tr><th>النوع</th><th>طريقة العمل</th><th>ما الذي ينبغي تذكره؟</th></tr></thead><tbody>
+          <tr><td><strong>Full Backup</strong><br>نسخ كامل</td><td>نسخ جميع البيانات المحددة.</td><td>نسخة كاملة لنطاق البيانات المختار.</td></tr>
+          <tr><td><strong>Incremental Backup</strong><br>نسخ تزايدي</td><td>نسخ البيانات التي تغيرت منذ آخر نسخة احتياطية.</td><td>يرتبط بآخر نسخة احتياطية نُفذت، سواء كانت كاملة أو تزايدية وفق تسلسل النسخ.</td></tr>
+          <tr><td><strong>Differential Backup</strong><br>نسخ تفاضلي</td><td>نسخ البيانات التي تغيرت منذ آخر نسخة كاملة.</td><td>مرجعه آخر نسخة كاملة (Full Backup).</td></tr>
+        </tbody></table></div>
+        <div class="concept-card"><h4>الفرق الذي يتكرر في الاختبارات</h4><p>Incremental = التغييرات منذ آخر نسخة احتياطية. Differential = التغييرات منذ آخر نسخة كاملة. لا تخلط بين نقطة المرجع في النوعين.</p></div>
+        <h3>5.2 النسخ الاحتياطي المحلي والسحابي</h3>
+        <div class="cards-grid"><article class="card"><div class="card-header"><span class="card-icon">🗄️</span><h4>Local Backup</h4></div><p>الاحتفاظ بالنسخة داخل المؤسسة، مثل خادم أو وحدة تخزين خارجية.</p></article><article class="card"><div class="card-header"><span class="card-icon">☁️</span><h4>Cloud Backup</h4></div><p>إرسال نسخة إلى مساحة تخزين سحابية منفصلة عن النظام الأساسي.</p></article></div>
+        <h3>5.3 التعافي من الكوارث (Disaster Recovery - DR)</h3>
+        <p>هو مجموعة الخطط والإجراءات التقنية والإدارية التي تهدف إلى إعادة تشغيل الأنظمة والخدمات واستعادة البيانات بعد كارثة أو حادث كبير.</p>
+        <p><strong>أمثلة للكوارث:</strong> تعطل مركز البيانات، أو حريق، أو انقطاع كهربائي واسع، أو هجوم إلكتروني، أو تلف أجهزة التخزين، أو انقطاع الاتصال بمركز البيانات الأساسي.</p>
+        <div class="scenario-card"><h4>مثال مصرفي</h4><p>يعمل النظام المصرفي في مركز بيانات رئيسي، مع مركز بيانات بديل مهيأ للتشغيل. إذا توقف المركز الأساسي نتيجة عطل كبير، يمكن تحويل الخدمات إلى المركز البديل وفق خطة التعافي من الكوارث.</p></div>
+        <div class="table-responsive"><table><thead><tr><th>المفهوم</th><th>يركز على ماذا؟</th><th>النتيجة المطلوبة</th></tr></thead><tbody><tr><td>Backup</td><td>الاحتفاظ بنسخ إضافية من البيانات.</td><td>وجود نسخة يمكن الرجوع إليها عند الفقد أو التلف.</td></tr><tr><td>Disaster Recovery</td><td>استعادة الأنظمة والخدمات والبيانات واستمرار العمل.</td><td>إعادة الخدمة إلى العمل بعد حادث كبير.</td></tr></tbody></table></div>
+        <div class="info-box success"><strong>العلاقة:</strong> النسخ الاحتياطي جزء من خطة التعافي من الكوارث، لكنه لا يمثل الخطة كاملة؛ فالتعافي يتناول أيضاً استعادة الأنظمة وتشغيل الخدمات وتحويل العمل إلى البدائل.</div>
+        <h3>5.4 مصطلحان مستخدمان في التطبيق: RPO وRTO</h3>
+        <p>تطلب المحاضرة تحديد RPO وRTO المناسبين للمنصة، لكنها لا تقدم تعريفاً تفصيلياً لهذين المصطلحين. ولتفسيرهما عند تصميم خطة التعافي:</p>
+        <div class="cards-grid"><article class="card"><div class="card-header"><span class="card-icon">🕒</span><h4>RTO - Recovery Time Objective</h4></div><p>المدة الزمنية المستهدفة القصوى لاستعادة الخدمة بعد توقفها. يجيب عن سؤال: كم من الوقت يمكن أن تبقى الخدمة متوقفة؟</p></article><article class="card"><div class="card-header"><span class="card-icon">⏱️</span><h4>RPO - Recovery Point Objective</h4></div><p>الحد الأقصى المقبول لفقد البيانات محسوباً بالزمن. يجيب عن سؤال: إلى أي نقطة زمنية يجب أن نستطيع استعادة البيانات؟</p></article></div>
+        <div class="info-box warning"><strong>تمييز مهم:</strong> RTO يتعلق بزمن استعادة الخدمة، بينما RPO يتعلق بمدى حداثة البيانات المستعادة أو مقدار الفقد الزمني المقبول. هذان توضيحان اصطلاحيان مكملان لعبارة التطبيق في المصدر.</div>
+      </section>
+
+      <div class="lecture-divider-banner" id="lecture-05">
+        <div>
+          <span class="ldb-badge">LECTURE 05 • المحاضرة الخامسة</span>
+          <h2>📗 المحاضرة الخامسة: مراقبة الأنظمة السحابية، إدارة الحوادث، الحوكمة وإدارة الخدمات</h2>
+          <p>مراقبة الأداء والسجلات والتنبيهات، إدارة الحوادث والاستجابة الأمنية، المسؤولية المشتركة، اتفاقية مستوى الخدمة (SLA)، الحوكمة والامتثال، وإدارة التكاليف.</p>
+        </div>
+      </div>
+
+      <section id="monitoring">
+        <span class="section-tag">المحور الثالث: المراقبة <span class="source-tag">ص 20–22</span></span>
+        <h2>📡 6. مراقبة الأنظمة السحابية (Cloud Monitoring)</h2>
+        <p>تعني متابعة أداء الخوادم والتطبيقات وقواعد البيانات والشبكات، واكتشاف الأعطال أو الأنشطة غير الطبيعية، وإصدار تنبيهات تساعد المسؤولين على اتخاذ الإجراء المناسب. المراقبة ليست مجرد معرفة هل النظام يعمل أم لا؛ بل تشمل كفاءته وأمنه واستهلاك موارده.</p>
+        <h3>6.1 مؤشرات مراقبة الأداء (Performance Monitoring)</h3>
+        <div class="table-responsive"><table><thead><tr><th>المؤشر</th><th>المصطلح</th><th>ماذا يقيس؟</th></tr></thead><tbody>
+          <tr><td>استخدام المعالج</td><td>CPU Utilization</td><td>نسبة استهلاك وحدة المعالجة.</td></tr><tr><td>استخدام الذاكرة</td><td>Memory Utilization</td><td>مقدار الذاكرة المستخدمة.</td></tr><tr><td>مساحة التخزين</td><td>Storage Usage</td><td>حجم مساحة التخزين المستهلكة.</td></tr><tr><td>سرعة الاستجابة</td><td>Response Time</td><td>الزمن الذي يستغرقه النظام للاستجابة.</td></tr><tr><td>حركة الشبكة</td><td>Network Traffic</td><td>حجم البيانات المرسلة والمستقبلة.</td></tr><tr><td>معدل الأخطاء</td><td>Error Rate</td><td>عدد الأخطاء مقارنة بالطلبات أو العمليات.</td></tr>
+        </tbody></table></div>
+        <div class="scenario-card"><h4>مثال: ارتفاع عدد مستخدمي منصة تعليمية</h4><p>تستضيف المنصة 5,000 طالب، ويرتفع العدد أثناء الاختبارات إلى 15,000 طالب. تراقب إدارة تقنية المعلومات استهلاك CPU والذاكرة وزمن الاستجابة والأخطاء عند تسجيل الدخول. إذا تجاوز استهلاك المعالج مستوى محدداً، يرسل النظام تنبيهاً؛ وقد يكون الإجراء زيادة موارد الخادم أو توزيع الطلبات على خوادم إضافية.</p></div>
+        <h3>6.2 السجلات الإلكترونية (Logs)</h3>
+        <p>السجلات ملفات أو بيانات تسجل الأحداث والعمليات التي تحدث داخل النظام. تساعد على معرفة ماذا حدث، ومتى حدث، والحساب أو المورد المرتبط بالحدث.</p>
+        <div class="table-responsive"><table><thead><tr><th>نوع السجل</th><th>ما الذي يوثقه؟</th></tr></thead><tbody>
+          <tr><td>Login Logs</td><td>محاولات تسجيل الدخول ونتائجها.</td></tr><tr><td>Access Logs</td><td>الوصول إلى الملفات أو الموارد.</td></tr><tr><td>Error Logs</td><td>أخطاء النظام والتطبيقات.</td></tr><tr><td>Audit Logs</td><td>التعديلات والعمليات التي تتطلب التتبع والمراجعة.</td></tr><tr><td>Administrative Logs</td><td>الأنشطة الإدارية وتغييرات الإعدادات.</td></tr>
+        </tbody></table></div>
+        <p><strong>مثال:</strong> إذا أدخل شخص كلمة مرور خاطئة عشر مرات في نظام المحاسبة، يسجل النظام المحاولات وأوقاتها والحساب المستهدف ومعلومات الاتصال المتاحة. يستطيع المسؤول مراجعة السجلات لتحديد هل الأمر محاولة اختراق أم خطأ من موظف.</p>
+        <h3>6.3 التنبيهات الآلية (Automated Alerts)</h3>
+        <p>هي إشعارات يرسلها النظام تلقائياً عند تحقق حالة تتطلب الانتباه أو التدخل. مثال ذلك تحديد حد لاستخدام الذاكرة عند 85% لفترة معينة، ثم إرسال تنبيه عند تجاوزه.</p>
+        <div class="cards-grid"><article class="card"><div class="card-header"><span class="card-icon">✉️</span><h4>قنوات التنبيه</h4></div><ul><li>البريد الإلكتروني (Email)</li><li>الرسائل النصية (SMS)</li><li>تطبيقات الإشعارات (Notification Applications)</li><li>لوحات المراقبة (Monitoring Dashboards)</li></ul></article><article class="card"><div class="card-header"><span class="card-icon">📊</span><h4>أدوات المراقبة</h4></div><ul><li>Amazon CloudWatch لخدمات AWS</li><li>Microsoft Azure Monitor لخدمات Azure</li><li>Google Cloud Monitoring لخدمات Google Cloud</li><li>Prometheus لجمع مؤشرات الأداء</li><li>Grafana لعرض المؤشرات والرسوم البيانية</li></ul></article></div>
+        <div class="info-box success"><strong>الربط التشغيلي:</strong> المؤشرات تكشف تراجع الأداء، والسجلات تساعد على تفسير الأحداث، والتنبيهات تختصر زمن اكتشاف الحالة وإبلاغ المسؤول. اجتماع هذه المكونات يساعد على معالجة المشكلة قبل أن تشمل جميع المستخدمين.</div>
+      </section>
+
+      <section id="incident-response">
+        <span class="section-tag">المحور الثالث: إدارة الحوادث <span class="source-tag">ص 22–23</span></span>
+        <h2>🚨 7. إدارة الحوادث والاستجابة الأمنية (Incident Management and Security Response)</h2>
+        <p>قد تتعرض الأنظمة السحابية لحوادث أمنية أو تشغيلية مثل اختراق حساب موظف أو تسريب بيانات أو توقف خدمة. تعني إدارة الحوادث تحديد المشكلة وتحليلها واحتواء آثارها ومعالجتها، ثم اتخاذ إجراءات تقلل احتمال تكرارها.</p>
+        <h3>مراحل التعامل مع الحوادث</h3>
+        <ol class="step-list">
+          <li><strong>اكتشاف الحادث (Detection):</strong> ملاحظة نشاط غير طبيعي من خلال أدوات المراقبة أو التنبيهات أو بلاغات المستخدمين.</li>
+          <li><strong>تحليل الحادث (Analysis):</strong> تحديد نوع الحادث ومصدره والأنظمة والبيانات المتأثرة.</li>
+          <li><strong>احتواء الحادث (Containment):</strong> الحد من انتشاره، مثل تعطيل الحساب المخترق أو عزل النظام المتأثر.</li>
+          <li><strong>معالجة الحادث (Eradication):</strong> إزالة سبب المشكلة، مثل حذف البرمجية الخبيثة أو إصلاح الثغرة الأمنية.</li>
+          <li><strong>استعادة النظام (Recovery):</strong> إعادة الأنظمة والخدمات إلى العمل والتحقق من سلامتها.</li>
+          <li><strong>التقييم والتعلم (Lessons Learned):</strong> توثيق الحادث وتحليل أسبابه وتطوير الإجراءات لمنع تكراره.</li>
+        </ol>
+        <div class="flow-container"><h4>تسلسل دورة الاستجابة</h4><div class="flow-steps"><div class="flow-node">Detection<small>اكتشاف</small></div><div class="flow-arrow">→</div><div class="flow-node">Analysis<small>تحليل</small></div><div class="flow-arrow">→</div><div class="flow-node">Containment<small>احتواء</small></div><div class="flow-arrow">→</div><div class="flow-node">Eradication<small>معالجة السبب</small></div><div class="flow-arrow">→</div><div class="flow-node">Recovery<small>استعادة</small></div><div class="flow-arrow">→</div><div class="flow-node">Lessons Learned<small>تعلم وتحسين</small></div></div></div>
+        <div class="scenario-card"><h4>حالة: حساب موظف يستخدم في أوقات غير معتادة</h4><p>تكتشف الجامعة أن حساب موظف يدخل إلى نظام شؤون الطلاب في أوقات غير معتادة. تراجع إدارة تقنية المعلومات سجلات الدخول، وتتحقق من وجود نشاط غير مصرح به، وتعطل الحساب مؤقتاً، وتعيد ضبط كلمة المرور، وتراجع العمليات التي نُفذت باستخدام الحساب، ثم تعيد تفعيله بعد التأكد من تأمينه.</p></div>
+        <div class="info-box warning"><strong>لا تخلط بين المراحل:</strong> الاحتواء يحد من انتشار الحادث وآثاره، أما المعالجة فتزيل السبب، والاستعادة تعيد النظام إلى التشغيل، والتقييم يحوّل الحادث إلى تحسينات تمنع تكراره.</div>
+      </section>
+
+      <section id="shared-responsibility">
+        <span class="section-tag">المحور الرابع: إدارة الخدمات <span class="source-tag">ص 24–25</span></span>
+        <h2>🤝 8. نموذج المسؤولية المشتركة في أمن السحابة (Shared Responsibility Model)</h2>
+        <p>لا تقع مسؤولية أمن البيئة السحابية بالكامل على مزود الخدمة، ولا تتحملها المؤسسة وحدها؛ بل تتوزع المسؤوليات بين الطرفين. يحدد النموذج من يحمي البنية التحتية، ومن يدير الحسابات والبيانات والإعدادات داخل الخدمة.</p>
+        <div class="cards-grid">
+          <article class="card"><div class="card-header"><span class="card-icon">🏢</span><h4>مزود الخدمة (Cloud Provider)</h4></div><ul><li>حماية مراكز البيانات (Data Centers).</li><li>حماية الأجهزة والخوادم الفعلية (Physical Servers).</li><li>حماية البنية الأساسية للشبكة (Network Infrastructure).</li><li>صيانة الأجهزة وتحديث البنية التحتية.</li><li>توفير آليات الحماية للخدمات التي يقدمها.</li></ul></article>
+          <article class="card"><div class="card-header"><span class="card-icon">🏫</span><h4>العميل أو المؤسسة (Cloud Customer)</h4></div><ul><li>إدارة حسابات المستخدمين والصلاحيات.</li><li>اختيار كلمات مرور قوية.</li><li>حماية البيانات المخزنة.</li><li>ضبط إعدادات الأمان.</li><li>تحديث التطبيقات التي تديرها.</li><li>إدارة النسخ الاحتياطية وفق المتطلبات.</li><li>مراقبة أنشطة المستخدمين.</li></ul></article>
+        </div>
+        <div class="table-responsive"><table><thead><tr><th>المهمة</th><th>المسؤول المعتاد وفق مثال المحاضرة</th></tr></thead><tbody>
+          <tr><td>حماية المبنى الذي توجد فيه الخوادم</td><td>مزود الخدمة</td></tr><tr><td>صيانة الخوادم الفعلية</td><td>مزود الخدمة</td></tr><tr><td>إدارة حسابات موظفي الجامعة</td><td>الجامعة</td></tr><tr><td>تحديد صلاحيات أعضاء هيئة التدريس</td><td>الجامعة</td></tr><tr><td>حماية بيانات الطلاب داخل النظام</td><td>مسؤولية مشتركة بحسب الخدمة</td></tr><tr><td>ضبط إعدادات التطبيق</td><td>الجامعة أو الجهة المشغلة للتطبيق</td></tr>
+        </tbody></table></div>
+        <div class="info-box warning"><strong>ملاحظة مهمة من المصدر:</strong> تختلف التفاصيل حسب نوع الخدمة السحابية والعقد مع المزود. في SaaS يدير المزود عادةً قدراً أكبر من التطبيقات والبنية التقنية، بينما تظل إدارة المستخدمين والبيانات والإعدادات المتاحة للعميل ضمن مسؤولياته.</div>
+        <p>مثال ذلك أن الجامعة لا تتحكم في أمن مبنى مركز البيانات أو صيانة الخوادم الفيزيائية، لكنها لا تستطيع إلقاء مسؤولية كلمات مرور موظفيها وصلاحياتهم على المزود؛ فهذه قرارات تشغيلية تخصها.</p>
+      </section>
+
+      <section id="sla">
+        <span class="section-tag">المحور الرابع: اتفاقيات الخدمة <span class="source-tag">ص 25–26</span></span>
+        <h2>📄 9. اتفاقية مستوى الخدمة (Service Level Agreement - SLA)</h2>
+        <p><strong>SLA</strong> اتفاق رسمي بين مزود الخدمة السحابية والعميل يوضح مستوى الخدمة المتوقع، والتزامات كل طرف، ومؤشرات الأداء والتوافر، والإجراءات عند عدم الالتزام بالشروط المتفق عليها.</p>
+        <div class="table-responsive"><table><thead><tr><th>العنصر</th><th>المصطلح الإنجليزي</th><th>التوضيح</th></tr></thead><tbody>
+          <tr><td>توافر الخدمة</td><td>Service Availability</td><td>النسبة المستهدفة لعمل الخدمة.</td></tr><tr><td>زمن الاستجابة</td><td>Response Time</td><td>الزمن المطلوب للاستجابة للطلبات.</td></tr><tr><td>الدعم الفني</td><td>Technical Support</td><td>كيفية تقديم المساعدة عند حدوث مشكلة.</td></tr><tr><td>معالجة الأعطال</td><td>Incident Resolution</td><td>آلية التعامل مع الأعطال وإصلاحها.</td></tr><tr><td>حماية البيانات</td><td>Data Protection</td><td>الالتزامات المتعلقة بحماية البيانات.</td></tr><tr><td>التعويضات</td><td>Service Credits</td><td>تعويضات أو أرصدة قد تمنح وفق شروط العقد عند الإخلال بمستوى الخدمة.</td></tr>
+        </tbody></table></div>
+        <h3>مثال تطبيقي: نسبة توافر الخدمة 99.9%</h3>
+        <p>إذا نص الاتفاق على أن نسبة التوافر المستهدفة هي 99.9%، فهذا يعني أن نسبة التوقف المسموح بها حسابياً خلال فترة القياس تساوي 0.1%، مع مراعاة طريقة القياس والاستثناءات المحددة في العقد.</p>
+        <div class="callout-grid"><div class="callout"><strong>99.9%</strong><span>نسبة التوافر المستهدفة</span></div><div class="callout"><strong>720</strong><span>ساعة في شهر افتراضي مدته 30 يوماً</span></div><div class="callout"><strong>43.2</strong><span>دقيقة توقف نظري مقابل 0.1%</span></div></div>
+        <div class="concept-card"><h4>طريقة الحساب التوضيحية</h4><p class="ltr-box mono">720 hours × 0.1% = 0.72 hour = 43.2 minutes</p><p>هذا حساب توضيحي بافتراض شهر من 30 يوماً واحتساب جميع فترات التوقف. قد تختلف النتيجة التعاقدية بحسب الاستثناءات وطريقة القياس المعتمدة في SLA.</p></div>
+        <p><strong>لماذا تراجع المؤسسة SLA؟</strong> لأن انخفاض توافر الخدمة قد يعطل تسجيل الطلاب أو استقبال طلبات العملاء أو وصول موظفي البنك إلى الأنظمة. لذلك يجب أن تقرأ المؤسسة مستوى التوافر والدعم والتعامل مع الحوادث والتزامات حماية البيانات والتعويضات قبل الاعتماد على الخدمة.</p>
+      </section>
+
+      <section id="governance">
+        <span class="section-tag">المحور الرابع: الحوكمة والامتثال <span class="source-tag">ص 26–27</span></span>
+        <h2>⚖️ 10. الحوكمة السحابية وإدارة الامتثال (Cloud Governance and Compliance)</h2>
+        <h3>10.1 الحوكمة السحابية (Cloud Governance)</h3>
+        <p>هي وضع السياسات والقواعد والإجراءات التي تنظم استخدام المؤسسة للخدمات السحابية، وتحدد من يحق له استخدام الموارد، وكيف تدار التكاليف، وكيف تحمى البيانات، ومن المسؤول عن القرارات التقنية.</p>
+        <div class="cards-grid">
+          <article class="card"><div class="card-header"><span class="card-icon">🚫</span><h4>منع الاستخدام العشوائي</h4></div><p>تقليل إنشاء الخدمات والحسابات غير المنظمة أو غير المعتمدة.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">👥</span><h4>تحديد المسؤوليات والصلاحيات</h4></div><p>توضيح من يوافق على الموارد ومن يديرها ومن يراجع استخدامها.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">🗂️</span><h4>تنظيم البيانات</h4></div><p>وضع قواعد لتخزين البيانات وتصنيفها والتعامل معها.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">💰</span><h4>ضبط الإنفاق</h4></div><p>متابعة الموارد المستخدمة والتكلفة ومنع الهدر.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">📜</span><h4>ضمان الالتزام</h4></div><p>مواءمة استخدام السحابة مع السياسات والأنظمة والمعايير ذات الصلة.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">🧭</span><h4>توحيد معايير الإدارة</h4></div><p>تطبيق معايير أمن وإدارة موارد متسقة داخل المؤسسة.</p></article>
+        </div>
+        <div class="scenario-card"><h4>مثال جامعي</h4><p>تستخدم جامعة عدة خدمات سحابية، فتضع سياسة تمنع تخزين ملفات الطلاب في حسابات شخصية، وتشترط إدارة الأنظمة الرسمية من حسابات مؤسسية، وتجعل منح الصلاحيات خاضعاً لموافقة الجهة المختصة.</p></div>
+        <h3>10.2 الامتثال (Compliance)</h3>
+        <p>هو التزام المؤسسة بالمعايير والأنظمة واللوائح ذات الصلة باستخدام البيانات والخدمات التقنية. وتورد المحاضرة أمثلة لأطر ومعايير معروفة، مع ارتباط كل منها بمجال اهتمام معين.</p>
+        <div class="table-responsive"><table><thead><tr><th>المعيار أو الإطار</th><th>المصطلح</th><th>مجال الاهتمام كما تعرضه المحاضرة</th></tr></thead><tbody>
+          <tr><td>ISO/IEC 27001</td><td>Information Security Management</td><td>نظام إدارة أمن المعلومات.</td></tr><tr><td>ISO/IEC 27017</td><td>Cloud Security Controls</td><td>ضوابط أمن الخدمات السحابية.</td></tr><tr><td>ISO/IEC 27018</td><td>Protection of PII in Public Clouds</td><td>حماية المعلومات الشخصية في السحابة العامة.</td></tr><tr><td>GDPR</td><td>General Data Protection Regulation</td><td>حماية البيانات الشخصية ضمن نطاق تطبيق اللائحة.</td></tr><tr><td>PCI DSS</td><td>Payment Card Industry Data Security Standard</td><td>حماية بيانات بطاقات الدفع.</td></tr>
+        </tbody></table></div>
+        <div class="scenario-card"><h4>مثال: شركة دفع إلكتروني</h4><p>شركة تقدم خدمات الدفع وتخزن بيانات متعلقة بعمليات الدفع. يجب عليها مراعاة متطلبات حماية بيانات البطاقات وفق معيار PCI DSS بحسب نطاق انطباقه على أنظمتها وخدماتها.</p></div>
+        <div class="info-box warning"><strong>تمييز:</strong> الحوكمة تحدد كيف تُدار الخدمات والقرارات والموارد داخل المؤسسة؛ أما الامتثال فيتعلق بمدى التزام المؤسسة بالمتطلبات والمعايير واللوائح المنطبقة.</div>
+      </section>
+
+      <section id="cost">
+        <span class="section-tag">المحور الرابع: الاقتصاد السحابي <span class="source-tag">ص 28–29</span></span>
+        <h2>💰 11. إدارة تكاليف الخدمات السحابية (Cloud Cost Management)</h2>
+        <p>تتيح الحوسبة السحابية استخدام الموارد عند الحاجة، لكن هذا لا يعني أن استخدامها مجاني أو أن تكلفته ثابتة. تعتمد التكلفة على مقدار الموارد والخدمات المستخدمة ومدة تشغيلها وحجم البيانات المنقولة.</p>
+        <h3>العوامل المؤثرة في التكلفة</h3>
+        <div class="cards-grid">
+          <article class="card"><div class="card-header"><span class="card-icon">🖥️</span><h4>عدد الخوادم الافتراضية</h4></div><p>كلما زاد عدد الموارد الحاسوبية المشغلة زادت التكلفة وفق نموذج التسعير.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">⚙️</span><h4>الذاكرة والمعالجة</h4></div><p>حجم الذاكرة وقوة المعالجة المطلوبة يؤثران في تكلفة الموارد.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">💽</span><h4>مساحة التخزين</h4></div><p>حجم التخزين المستهلك ونوع الخدمة المختارة من عناصر التكلفة.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">🌐</span><h4>نقل البيانات</h4></div><p>حجم البيانات المنقولة (Data Transfer) قد يدخل في حساب التكلفة.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">🗃️</span><h4>الخدمات وقواعد البيانات</h4></div><p>عدد الخدمات وقواعد البيانات المستخدمة وطبيعتها.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">⏳</span><h4>مدة التشغيل</h4></div><p>المدة التي تبقى فيها الموارد السحابية قيد التشغيل.</p></article>
+        </div>
+        <h3>الدفع حسب الاستخدام (Pay-as-you-go)</h3>
+        <p>نموذج تُحسب فيه تكلفة الخدمات بناءً على مقدار الاستخدام الفعلي أو وفق آلية التسعير المحددة للخدمة.</p>
+        <div class="scenario-card"><h4>مثال متجر إلكتروني</h4><p>يزداد عدد زوار متجر إلكتروني في المواسم والعروض. بدلاً من تشغيل موارد ضخمة طوال العام، يمكنه استخدام موارد إضافية عند ارتفاع الطلب ثم تقليلها عند انخفاضه، بما يساعد على التحكم في التكلفة.</p></div>
+        <h3>أدوات إدارة التكلفة المذكورة في المحاضرة</h3>
+        <div class="table-responsive"><table><thead><tr><th>الأداة</th><th>الاستخدام</th></tr></thead><tbody><tr><td>AWS Cost Explorer</td><td>استعراض إنفاق خدمات AWS وتحليل اتجاهاته.</td></tr><tr><td>Microsoft Cost Management</td><td>متابعة تكلفة موارد وخدمات Azure.</td></tr><tr><td>Google Cloud Billing Reports</td><td>تقارير الفوترة والإنفاق في Google Cloud.</td></tr></tbody></table></div>
+        <p>تساعد هذه الأدوات على معرفة مقدار الإنفاق، ومقارنته بالفترات السابقة، وتحديد الخدمات الأعلى تكلفة.</p>
+      </section>
+
+      <section id="lab">
+        <span class="section-tag">المحور الخامس: التطبيق العملي <span class="source-tag">ص 29–30</span></span>
+        <h2>🧪 12. تطبيق عملي: تأمين منصة تعليم إلكتروني لجامعة</h2>
+        <div class="scenario-card"><h4>وصف الحالة</h4><p>جامعة تستخدم منصة تعليم إلكتروني سحابية تضم 10,000 طالب و500 عضو هيئة تدريس، وتحتوي على المحاضرات والاختبارات والدرجات والبيانات الأكاديمية. المطلوب وضع إجراءات أمنية وإدارية مترابطة لحماية المنصة.</p></div>
+        <ol class="step-list">
+          <li><strong>إدارة المستخدمين:</strong> إنشاء حسابات مستقلة للطلاب وأعضاء هيئة التدريس والإداريين. الطالب يشاهد مقرراته ونتائجه الخاصة؛ عضو هيئة التدريس يدير المقررات ويدخل الدرجات؛ مسؤول النظام يدير إعدادات المنصة والمستخدمين.</li>
+          <li><strong>تأمين الدخول:</strong> تفعيل MFA للحسابات الإدارية، واستخدام كلمات مرور قوية، وتحديد ومراقبة محاولات تسجيل الدخول الفاشلة.</li>
+          <li><strong>حماية البيانات:</strong> تشفير ملفات الطلاب والبيانات الأكاديمية أثناء التخزين، واستخدام HTTPS لحماية البيانات أثناء انتقالها بين المستخدم والمنصة.</li>
+          <li><strong>النسخ الاحتياطي:</strong> إعداد نسخ منتظمة لقواعد البيانات والملفات، والاحتفاظ بنسخة مستقلة، واختبار إمكانية استعادتها.</li>
+          <li><strong>مراقبة الأداء والأمن:</strong> متابعة عدد المستخدمين واستهلاك الموارد، ومراجعة سجلات الدخول والتعديلات، وإعداد تنبيهات عند اكتشاف نشاط غير معتاد.</li>
+          <li><strong>خطة التعافي:</strong> تحديد RPO وRTO المناسبين وتجهيز خطة لإعادة تشغيل الخدمات واستعادة البيانات عند وقوع عطل كبير.</li>
+          <li><strong>اتفاقية الخدمة والحوكمة:</strong> مراجعة SLA، وتحديد مسؤوليات الجامعة ومزود الخدمة، ووضع سياسة لاستخدام الحسابات والبيانات والموارد السحابية.</li>
+        </ol>
+        <div class="flow-container"><h4>ترابط الضوابط في حل واحد</h4><div class="flow-steps"><div class="flow-node">IAM<small>من يدخل؟</small></div><div class="flow-arrow">→</div><div class="flow-node">Encryption<small>كيف تحمى البيانات؟</small></div><div class="flow-arrow">→</div><div class="flow-node">Backup / DR<small>كيف نستعيدها؟</small></div><div class="flow-arrow">→</div><div class="flow-node">Monitoring<small>كيف نكتشف الخلل؟</small></div><div class="flow-arrow">→</div><div class="flow-node">Governance / SLA<small>من المسؤول وما مستوى الخدمة؟</small></div></div></div>
+      </section>
+
+      <section id="activities">
+        <span class="section-tag">التطبيق والتحليل <span class="source-tag">ص 30–32</span></span>
+        <h2>🎯 13. الأنشطة التطبيقية وبنك الحلول</h2>
+        <h3>النشاط الأول: صلاحيات زائدة في مستشفى</h3>
+        <div class="scenario-card"><p>تستخدم مستشفى نظاماً سحابياً لحفظ ملفات المرضى ونتائج المختبرات والمواعيد. اكتشفت أن موظفاً يقتصر عمله على حجز المواعيد يستطيع الاطلاع على جميع الملفات الطبية.</p><p><strong>المطلوب:</strong> تحديد المشكلة الأمنية، والمبدأ غير المطبق، وكيفية استخدام RBAC لمعالجتها، والإجراءات اللازمة لمنع تكرارها.</p></div>
+        <details class="accordion"><summary>الحل التحليلي المقترح للنشاط الأول</summary><div class="accordion-body"><ol><li>المشكلة هي منح صلاحيات أوسع من الحاجة (Excessive Permissions)، ما يهدد سرية البيانات الطبية.</li><li>المبدأ غير المطبق هو أقل صلاحية (PoLP).</li><li>إنشاء دور لموظف المواعيد يمنحه الوصول إلى بيانات الجدولة اللازمة فقط، ودور للطبيب للوصول إلى السجلات الطبية المرتبطة بعمله، ودور للمحاسب للبيانات المالية فقط.</li><li>مراجعة الصلاحيات دورياً، وإلغاء الوصول غير الضروري، وتسجيل عمليات الوصول والتعديل، ومراقبة الاستخدام.</li></ol></div></details>
+
+        <h3>النشاط الثاني: توقف منصة اختبار إلكتروني</h3>
+        <div class="scenario-card"><p>تستخدم جامعة منصة سحابية للاختبارات الإلكترونية، وتوقفت المنصة أثناء اختبار نهائي لعدد كبير من الطلاب.</p><p><strong>المطلوب:</strong> تحديد الأدوات التي تكشف سبب التوقف، ودور Cloud Monitoring، والنسخ الاحتياطي والتعافي من الكوارث، وأهمية تحديد RTO وRPO مسبقاً.</p></div>
+        <details class="accordion"><summary>الحل التحليلي المقترح للنشاط الثاني</summary><div class="accordion-body"><ol><li>مراجعة مؤشرات CPU والذاكرة والتخزين وحركة الشبكة وزمن الاستجابة ومعدل الأخطاء.</li><li>تحليل Logs مثل Error Logs وLogin Logs وAccess Logs، ومراجعة التنبيهات التي صدرت وقت التوقف.</li><li>استخدام المراقبة لتحديد ما إذا كان السبب نفاد الموارد أو خللاً في التطبيق أو مشكلة اتصال أو نشاطاً غير طبيعي.</li><li>النسخ الاحتياطي يوفر نسخة قابلة للاستعادة من البيانات؛ وخطة DR تحدد كيفية إعادة تشغيل الخدمة واستمرار العمل. RTO يحدد مدة الاستعادة المستهدفة، وRPO يحدد مقدار الفقد الزمني المقبول للبيانات.</li></ol></div></details>
+
+        <h3>النشاط الثالث: حماية بيانات شركة تجارية</h3>
+        <div class="scenario-card"><p>لدى شركة بيانات عملاء وفواتير ومعلومات مالية مخزنة في السحابة. ناقش الإجراءات المناسبة مع توضيح دور التشفير وإدارة الصلاحيات والنسخ الاحتياطي ومراقبة السجلات.</p></div>
+        <details class="accordion"><summary>الحل التحليلي المقترح للنشاط الثالث</summary><div class="accordion-body"><ol><li>تشفير البيانات أثناء التخزين وأثناء النقل، واستخدام KMS لإدارة المفاتيح والتحكم في الوصول إليها وتدويرها ومراقبة استخدامها.</li><li>تطبيق IAM وRBAC ومبدأ PoLP لمنح كل موظف ما يحتاج إليه فقط.</li><li>إعداد نسخ كاملة وتزايدية أو تفاضلية حسب سياسة النسخ، والاحتفاظ بنسخة منفصلة واختبار الاستعادة.</li><li>مراجعة Access Logs وAudit Logs وError Logs، وإعداد تنبيهات لمحاولات الدخول غير المعتادة أو الوصول العام أو ارتفاع استهلاك الموارد.</li><li>إدراج مسؤوليات حماية البيانات ومستوى الخدمة ضمن اتفاقية SLA وسياسات الحوكمة.</li></ol></div></details>
+        <h3>أسئلة المراجعة والتقويم الواردة في الملف</h3>
+        <ol class="step-list">
+          <li>ما المقصود بأمن الحوسبة السحابية؟</li><li>ما الفرق بين السرية والسلامة والتوافر؟</li><li>ما الفرق بين Authentication وAuthorization؟</li><li>ما المقصود بمبدأ أقل صلاحية؟</li><li>ما الفرق بين تشفير البيانات أثناء التخزين وأثناء النقل؟</li><li>ما الفرق بين Full Backup وIncremental Backup؟</li><li>وضح الفرق بين RPO وRTO بمثال.</li><li>ما المقصود بالتعافي من الكوارث؟</li><li>ما أهمية مراقبة الأنظمة السحابية؟</li><li>وضح المقصود بنموذج المسؤولية المشتركة.</li><li>ما أهمية اتفاقية مستوى الخدمة SLA؟</li><li>كيف تسهم الحوكمة السحابية في تنظيم استخدام موارد المؤسسة؟</li>
+        </ol>
+      </section>
+
+      <section id="summary">
+        <span class="section-tag">المراجعة المركزة</span>
+        <h2>📌 14. الملخص الختامي السريع</h2>
+        <div class="cards-grid">
+          <article class="card"><div class="card-header"><span class="card-icon">🛡️</span><h4>الأمن وCIA</h4></div><p>أمن السحابة يحمي البيانات والأنظمة. CIA = السرية (Confidentiality) + السلامة (Integrity) + التوافر (Availability).</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">⚠️</span><h4>التهديدات</h4></div><p>Unauthorized Access، Data Breach، Malware بأنواعها، DoS/DDoS، وSecurity Misconfiguration.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">🪪</span><h4>IAM</h4></div><p>Identification يحدد الهوية، Authentication يتحقق منها، Authorization يقرر الصلاحيات. PoLP يقلل الامتيازات وRBAC ينظمها حسب الدور.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">🔐</span><h4>التشفير</h4></div><p>At Rest للتخزين، In Transit للنقل، In Use للمعالجة. KMS يدير إنشاء المفاتيح وتخزينها والتحكم فيها وتدويرها وإلغائها ومراقبتها.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">💾</span><h4>النسخ والتعافي</h4></div><p>Full ينسخ الكل، Incremental ينسخ التغييرات منذ آخر نسخة، Differential منذ آخر Full. Backup جزء من DR وليس مرادفاً له.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">📡</span><h4>Monitoring & Incidents</h4></div><p>المؤشرات تقيس الأداء، Logs تسجل الأحداث، Alerts تنبه المسؤول. الاستجابة: اكتشاف، تحليل، احتواء، معالجة، استعادة، تعلم.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">🤝</span><h4>المسؤولية وSLA</h4></div><p>المزود يحمي البنية الأساسية، والعميل يدير حساباته وبياناته وإعداداته وفق الخدمة. SLA يحدد مستوى الخدمة والتزامات الأطراف.</p></article>
+          <article class="card"><div class="card-header"><span class="card-icon">⚖️</span><h4>الحوكمة والتكلفة</h4></div><p>الحوكمة تنظم الاستخدام والمسؤوليات والتكاليف، والامتثال يراعي المعايير واللوائح، والدفع حسب الاستخدام يتطلب مراقبة الإنفاق.</p></article>
+        </div>
+        <div class="info-box success"><strong>الخلاصة الكبرى:</strong> حماية البيئة السحابية ليست أداة منفردة؛ إنها منظومة تجمع الهوية والصلاحيات والتشفير والنسخ الاحتياطي والمراقبة والاستجابة والحوكمة، مع تحديد واضح لمسؤولية المزود والعميل.</div>
+      </section>
+
+      <section id="flashcards">
+        <span class="section-tag">الاستذكار النشط</span>
+        <h2>🗂️ 15. بطاقات الاستذكار السريعة (Flashcards)</h2>
+        <p>انقر على البطاقة لقلبها وإظهار الإجابة أو التعريف. استخدمها لاختبار الاسترجاع قبل مراجعة النص.</p>
+        <div class="flashcards-grid">
+          <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-face flashcard-front">ما عناصر CIA Triad؟<small>انقر لقلب البطاقة ↻</small></span><span class="flashcard-face flashcard-back">Confidentiality: السرية.<br>Integrity: السلامة.<br>Availability: التوافر.</span></span></button>
+          <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-face flashcard-front">ما الفرق بين Authentication وAuthorization؟<small>انقر لقلب البطاقة ↻</small></span><span class="flashcard-face flashcard-back">Authentication يتحقق من هوية المستخدم. Authorization يحدد ما يسمح له بالوصول إليه أو تنفيذه.</span></span></button>
+          <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-face flashcard-front">ما هو مبدأ PoLP؟<small>انقر لقلب البطاقة ↻</small></span><span class="flashcard-face flashcard-back">منح المستخدم الحد الأدنى من الصلاحيات اللازمة لأداء مهامه فقط.</span></span></button>
+          <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-face flashcard-front">ما وظيفة RBAC؟<small>انقر لقلب البطاقة ↻</small></span><span class="flashcard-face flashcard-back">ربط المستخدمين بأدوار وظيفية ذات صلاحيات محددة مسبقاً، بدلاً من ضبط كل مستخدم منفرداً.</span></span></button>
+          <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-face flashcard-front">ما الفرق بين At Rest وIn Transit؟<small>انقر لقلب البطاقة ↻</small></span><span class="flashcard-face flashcard-back">At Rest يحمي البيانات المخزنة. In Transit يحمي البيانات أثناء انتقالها عبر الشبكة.</span></span></button>
+          <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-face flashcard-front">ما المقصود بـ KMS؟<small>انقر لقلب البطاقة ↻</small></span><span class="flashcard-face flashcard-back">خدمة لإدارة مفاتيح التشفير: إنشاؤها وتخزينها والتحكم بها وتدويرها وإلغاؤها ومراقبة استخدامها.</span></span></button>
+          <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-face flashcard-front">ما الفرق بين Incremental وDifferential؟<small>انقر لقلب البطاقة ↻</small></span><span class="flashcard-face flashcard-back">Incremental ينسخ ما تغير منذ آخر نسخة. Differential ينسخ ما تغير منذ آخر نسخة كاملة.</span></span></button>
+          <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-face flashcard-front">هل Backup هو نفسه DR؟<small>انقر لقلب البطاقة ↻</small></span><span class="flashcard-face flashcard-back">لا. Backup يحتفظ بنسخ بيانات، أما DR فيخطط لاستعادة الأنظمة والخدمات واستمرار العمل. النسخ الاحتياطي جزء من DR.</span></span></button>
+          <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-face flashcard-front">ما الفرق بين RTO وRPO؟<small>انقر لقلب البطاقة ↻</small></span><span class="flashcard-face flashcard-back">RTO: الزمن المستهدف لاستعادة الخدمة. RPO: مقدار فقد البيانات المقبول مقاساً بالزمن.</span></span></button>
+          <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-face flashcard-front">ما مراحل الاستجابة للحوادث؟<small>انقر لقلب البطاقة ↻</small></span><span class="flashcard-face flashcard-back">Detection → Analysis → Containment → Eradication → Recovery → Lessons Learned.</span></span></button>
+          <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-face flashcard-front">من يحمي ماذا في السحابة؟<small>انقر لقلب البطاقة ↻</small></span><span class="flashcard-face flashcard-back">المزود يحمي البنية الأساسية وفق الخدمة، والعميل يدير هوياته وبياناته وصلاحياته وإعداداته المتاحة له.</span></span></button>
+          <button class="flashcard" type="button"><span class="flashcard-inner"><span class="flashcard-face flashcard-front">ما الذي تتضمنه SLA؟<small>انقر لقلب البطاقة ↻</small></span><span class="flashcard-face flashcard-back">التوافر، زمن الاستجابة، الدعم الفني، معالجة الأعطال، حماية البيانات، والتعويضات وفق العقد.</span></span></button>
+        </div>
+      </section>
+
+      <section id="quiz">
+        <span class="section-tag">الاختبار والتقييم الذاتي</span>
+        <h2>📝 16. الاختبار التقييمي التفاعلي</h2>
+        <p>اختبر فهمك للمحاور الأساسية. اختر إجابة واحدة لكل سؤال، ثم اقرأ التفسير قبل الانتقال إلى السؤال التالي.</p>
+        <div class="quiz-container"><div id="quizApp" aria-live="polite"></div></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- التذييل الموحد المركزي -->
+  <script src="../components/footer.js"></script>
+  <button class="back-top" id="backTop" type="button" aria-label="العودة إلى الأعلى">↑</button>
+
+  <script>
+    (() => {
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+      // Key concept accordion
+      const keyConcept = $('#keyConcept');
+      if (keyConcept) {
+        const trigger = $('button', keyConcept);
+        trigger.addEventListener('click', () => {
+          const open = keyConcept.classList.toggle('open');
+          trigger.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      // Bookmark state is stored locally in this browser.
+      const bookmarkBtn = $('#bookmarkBtn');
+      const bookmarkKey = 'secod-cloud-lecture-04-05-bookmarked';
+      const syncBookmark = () => {
+        const saved = localStorage.getItem(bookmarkKey) === 'true';
+        bookmarkBtn.setAttribute('aria-pressed', String(saved));
+        const label = $('span', bookmarkBtn);
+        if (label) label.textContent = saved ? 'محفوظ' : 'حفظ';
+      };
+      try { syncBookmark(); } catch (_) {}
+      bookmarkBtn.addEventListener('click', () => {
+        try {
+          const next = localStorage.getItem(bookmarkKey) !== 'true';
+          localStorage.setItem(bookmarkKey, String(next));
+          syncBookmark();
+        } catch (_) { alert('تعذر حفظ الحالة في التخزين المحلي لهذا المتصفح.'); }
+      });
+
+      // Share current page, with clipboard fallback.
+      $('#shareBtn').addEventListener('click', async () => {
+        const payload = { title: document.title, text: 'المحاضرتان الرابعة والخامسة - أمن الحوسبة السحابية وحماية البيانات وإدارتها', url: location.href };
+        try {
+          if (navigator.share) await navigator.share(payload);
+          else if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(location.href);
+            alert('تم نسخ رابط المحاضرة.');
+          } else {
+            prompt('انسخ رابط المحاضرة:', location.href);
+          }
+        } catch (err) { if (err && err.name !== 'AbortError') prompt('رابط المحاضرة:', location.href); }
+      });
+
+      // Font scale cycles through three readable sizes.
+      let fontScale = 1;
+      $('#fontBtn').addEventListener('click', () => {
+        fontScale = fontScale >= 1.14 ? .94 : fontScale >= 1 ? 1.14 : 1;
+        document.documentElement.style.setProperty('--reading-scale', String(fontScale));
+      });
+
+      // Reading mode, theme and fullscreen.
+      $('#readingBtn').addEventListener('click', (event) => {
+        const active = document.body.classList.toggle('reading-mode');
+        event.currentTarget.setAttribute('aria-pressed', String(active));
+      });
+      $('#themeBtn').addEventListener('click', (event) => {
+        const active = document.body.classList.toggle('dark-mode');
+        document.documentElement.setAttribute('data-theme', active ? 'dark' : 'light');
+        event.currentTarget.setAttribute('aria-pressed', String(active));
+        event.currentTarget.innerHTML = active ? '☀ <span>فاتح</span>' : '☾ <span>المظهر</span>';
+      });
+      $('#fullscreenBtn').addEventListener('click', async () => {
+        try {
+          if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+          else await document.exitFullscreen();
+        } catch (_) { alert('وضع ملء الشاشة غير متاح في هذا المتصفح أو السياق.'); }
+      });
+
+      // Reading progress and back-to-top.
+      const progress = $('#readingProgressFill');
+      const backTop = $('#backTop');
+      const updateScroll = () => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+        progress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+        backTop.classList.toggle('show', window.scrollY > 550);
+      };
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      updateScroll();
+      backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Active table-of-contents item follows the visible section.
+      const tocLinks = $$('.sidebar a');
+      const sections = tocLinks.map(link => $(link.getAttribute('href'))).filter(Boolean);
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            tocLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+          });
+        }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
+        sections.forEach(section => observer.observe(section));
+      }
+
+      // Flashcards support click, keyboard and touch through native buttons.
+      $$('.flashcard').forEach(card => {
+        card.addEventListener('click', () => card.classList.toggle('flipped'));
+        card.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); card.classList.toggle('flipped'); }
+        });
+      });
+
+      // Self-contained interactive quiz.
+      const quizData = [
+        { q: 'أي عنصر من مثلث CIA يرتبط بمنع الاطلاع غير المصرح به على البيانات؟', o: ['Confidentiality', 'Integrity', 'Availability', 'Scalability'], a: 0, e: 'السرية (Confidentiality) تحمي البيانات من الوصول أو الاطلاع غير المصرح به.' },
+        { q: 'حصل شخص على كلمة مرور موظف ودخل إلى نظام شؤون الطلاب دون إذن. ما التهديد الأقرب؟', o: ['Cloud Cost Management', 'Unauthorized Access', 'Data Backup', 'Key Rotation'], a: 1, e: 'الوصول غير المصرح به يحدث عندما يدخل شخص إلى نظام أو بيانات دون امتلاك الصلاحية المناسبة.' },
+        { q: 'ما الفرق الأساسي بين DoS وDDoS وفق المحاضرة؟', o: ['DoS يشفر البيانات وDDoS يحذفها', 'DDoS مصدره واحد دائماً', 'DDoS يستخدم مصادر متعددة غالباً', 'لا يوجد فرق بينهما'], a: 2, e: 'DoS يأتي غالباً من مصدر واحد، بينما DDoS يعتمد على أجهزة أو مصادر متعددة ترسل طلبات متزامنة.' },
+        { q: 'أي إجراء يعالج مشكلة مساحة تخزين سحابية أصبحت متاحة للعامة بسبب إعداد خاطئ؟', o: ['تعطيل السجلات', 'مراجعة الإعدادات وإلغاء الوصول العام غير الضروري', 'زيادة حجم المعالج', 'تغيير اسم قاعدة البيانات فقط'], a: 1, e: 'هذه حالة Security Misconfiguration؛ تعالج بمراجعة الإعدادات وتأمين الوصول العام وتطبيق Security Baselines.' },
+        { q: 'ما السؤال الذي تجيب عنه Authorization؟', o: ['من أنت؟', 'هل أنت صاحب الهوية؟', 'ما الموارد والعمليات المسموح لك بها؟', 'ما عنوان الخادم؟'], a: 2, e: 'Authorization هو تحديد الصلاحيات الممنوحة للمستخدم بعد التحقق من هويته.' },
+        { q: 'موظف المحاسبة يحتاج للفواتير ولا يحتاج لإدارة الحسابات. أي مبدأ ينطبق؟', o: ['Principle of Least Privilege', 'Public Access', 'DDoS Protection', 'Pay-as-you-go'], a: 0, e: 'مبدأ أقل صلاحية PoLP يمنح المستخدم الحد الأدنى اللازم لأداء مهامه.' },
+        { q: 'أي نوع تشفير يحمي البيانات عند انتقالها من متصفح الطالب إلى الخادم؟', o: ['Encryption at Rest', 'Encryption in Transit', 'Encryption in Use', 'Key Revocation'], a: 1, e: 'Encryption in Transit يحمي البيانات أثناء النقل، ويستخدم HTTPS/TLS في مثال المحاضرة.' },
+        { q: 'ما وظيفة KMS الأساسية؟', o: ['موازنة حركة الشبكة', 'إدارة مفاتيح التشفير', 'توزيع عناوين IP', 'استضافة صفحات الويب فقط'], a: 1, e: 'KMS تساعد في إنشاء المفاتيح وتخزينها والتحكم باستخدامها وتدويرها وإلغائها ومراقبتها.' },
+        { q: 'أي عبارة تصف Differential Backup؟', o: ['ينسخ جميع البيانات في كل مرة', 'ينسخ التغييرات منذ آخر نسخة كاملة', 'ينسخ التغييرات منذ آخر نسخة تزايدية فقط', 'لا يحتفظ بأي بيانات'], a: 1, e: 'النسخ التفاضلي ينسخ التغييرات منذ آخر نسخة كاملة Full Backup.' },
+        { q: 'أي مما يلي ليس مرحلة من مراحل إدارة الحوادث الواردة في المحاضرة؟', o: ['Detection', 'Containment', 'Eradication', 'Monetization'], a: 3, e: 'المراحل هي الاكتشاف والتحليل والاحتواء والمعالجة والاستعادة والتقييم والتعلم.' },
+        { q: 'أي مسؤولية تقع عادة على العميل في نموذج المسؤولية المشتركة؟', o: ['حماية مبنى مركز البيانات', 'صيانة الخوادم الفعلية', 'إدارة حسابات المستخدمين وصلاحياتهم', 'تأمين معدات الشبكة الفيزيائية للمزود'], a: 2, e: 'العميل مسؤول عن إدارة حساباته وصلاحياته وبياناته وإعداداته ضمن الخدمة، بينما يتولى المزود البنية التحتية وفق الخدمة.' },
+        { q: 'إذا كان التوافر المستهدف 99.9% خلال شهر افتراضي 30 يوماً، فما التوقف النظري المقابل؟', o: ['4.32 دقائق', '43.2 دقيقة', '7.2 ساعات', '72 ساعة'], a: 1, e: 'عدد ساعات الشهر 720؛ والتوقف النظري 0.1% × 720 = 0.72 ساعة = 43.2 دقيقة، مع مراعاة العقد وطريقة القياس.' }
+      ];
+      const quizApp = $('#quizApp');
+      let index = 0, score = 0, answered = false;
+      const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+      function renderQuiz() {
+        if (index >= quizData.length) {
+          const percent = Math.round(score / quizData.length * 100);
+          quizApp.innerHTML = `<div class="quiz-result"><span class="section-tag">اكتمل الاختبار</span><h3>نتيجتك النهائية</h3><strong>${score} / ${quizData.length}</strong><p>${percent}% إجابات صحيحة</p><p>${percent >= 85 ? 'استيعاب قوي للمفاهيم الأساسية.' : percent >= 65 ? 'مستوى جيد؛ راجع الأسئلة التي أخطأت فيها.' : 'أعد مراجعة المحاور ثم جرّب الاختبار مرة أخرى.'}</p><button class="primary-btn" id="restartQuiz" type="button">إعادة الاختبار</button></div>`;
+          $('#restartQuiz').addEventListener('click', () => { index = 0; score = 0; answered = false; renderQuiz(); });
+          return;
+        }
+        const item = quizData[index];
+        quizApp.innerHTML = `<div class="quiz-top"><span>السؤال ${index + 1} من ${quizData.length}</span><span>الإجابات الصحيحة: ${score}</span></div><div class="quiz-progress"><span style="width:${(index / quizData.length) * 100}%"></span></div><p class="quiz-question">${escapeHTML(item.q)}</p><div class="quiz-options">${item.o.map((option, i) => `<button class="quiz-option" type="button" data-index="${i}">${escapeHTML(option)}</button>`).join('')}</div><div class="quiz-feedback" id="quizFeedback"></div><div class="quiz-controls"><button class="secondary-btn" id="restartQuiz" type="button">إعادة من البداية</button><button class="primary-btn" id="nextQuestion" type="button" disabled>${index === quizData.length - 1 ? 'عرض النتيجة' : 'السؤال التالي'}</button></div>`;
+        $$('.quiz-option', quizApp).forEach(button => button.addEventListener('click', () => {
+          if (answered) return;
+          answered = true;
+          const selected = Number(button.dataset.index);
+          const good = selected === item.a;
+          if (good) score++;
+          $$('.quiz-option', quizApp).forEach((option, i) => {
+            option.disabled = true;
+            if (i === item.a) option.classList.add('correct');
+            else if (i === selected) option.classList.add('wrong');
+          });
+          const feedback = $('#quizFeedback');
+          feedback.className = `quiz-feedback show ${good ? 'good' : 'bad'}`;
+          feedback.innerHTML = `<strong>${good ? 'إجابة صحيحة.' : 'إجابة غير صحيحة.'}</strong> ${escapeHTML(item.e)}`;
+          $('#nextQuestion').disabled = false;
+          $('.quiz-top span:last-child', quizApp).textContent = `الإجابات الصحيحة: ${score}`;
+        }));
+        $('#nextQuestion').addEventListener('click', () => { if (!answered) return; index++; answered = false; renderQuiz(); });
+        $('#restartQuiz').addEventListener('click', () => { index = 0; score = 0; answered = false; renderQuiz(); });
+      }
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
